@@ -140,9 +140,6 @@ u {
 	color: var(--color-theme-1);
 }
 
-.dark a:hover {
-	color: var(--color-theme-2);
-}
 
 
 html {
@@ -183,3 +180,31 @@ html {
   background-color: #ffffffb3;
 }
 
+
+@media (hover: hover) {
+	body :is(a[href], summary, button:enabled):hover {
+		color: var(--color-theme-1);
+		cursor: pointer;
+	}
+
+	/* Filled controls keep a contrasting label, including the exam actions. */
+	body button:is(.rounded-full, .rounded-l-full, .rounded-r-full, dialog button):enabled:hover {
+		outline: 2px solid var(--color-theme-1);
+		outline-offset: 2px;
+		background-color: var(--color-theme-1);
+		color: white;
+	}
+
+	body button.answer-box:enabled:hover {
+		border-color: var(--color-theme-1);
+		box-shadow: inset 0 0 0 1px var(--color-theme-1);
+	}
+
+	.corner-toggle label:hover input + div {
+		background-color: var(--color-theme-1);
+	}
+
+	.corner a:hover img {
+		filter: brightness(0) saturate(100%) invert(34%) sepia(100%) saturate(4300%) hue-rotate(10deg) brightness(105%);
+	}
+}

@@ -27,10 +27,10 @@
 		<p class="text-3xl leading-snug font-bold">{answered} von {total} beantwortet</p>
 		<p class="my-5 text-sm">Beim Abbruch der gesamten Prüfung gehen alle Antworten verloren.</p>
 		<div class="flex w-full max-w-xs flex-col gap-3">
-			<button class="bg-blue-600 hover:bg-blue-700" on:click={() => dialog.close()}
+			<button class="bg-blue-600" on:click={() => dialog.close()}
 				>Weiterprüfen</button
 			>
-			<button class="bg-green-600 hover:bg-green-700" on:click={submit}>
+			<button class="bg-green-600" on:click={submit}>
 				{last ? 'Abgeben und Ergebnis ansehen' : 'Abgeben und zum nächsten Teil →'}
 			</button>
 			<button class="bg-[color:var(--color-theme-1)]" on:click={onQuit}

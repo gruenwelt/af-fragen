@@ -64,6 +64,7 @@
 
 <style>
 	h1 {
+		color: var(--color-theme-1);
 		font-size: clamp(1.4rem, 6vw, 2rem);
 		font-weight: 600;
 		letter-spacing: -0.035em;
