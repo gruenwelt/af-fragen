@@ -178,7 +178,7 @@
 		<article class="my-5 rounded-lg border border-gray-200 bg-white p-4 shadow-md">
 			{#each plan as key}
 				<div class="row">
-					<i>{key}</i><b>{names[key]}</b><span>25 Fragen</span><span>{minutes(key)} min</span>
+					<i>{key}</i><span class="flex-1">{names[key]}</span><span class="count">25 Fragen</span><span>{minutes(key)} min</span>
 				</div>
 			{/each}
 			<p>Mindestens 19 von 25 richtig pro Teil. Die Auswertung folgt am Schluss.</p>
@@ -364,10 +364,6 @@
 	.row + .row {
 		border-top: 1px solid #e6edf2;
 	}
-	.row b {
-		flex: 1;
-		font-weight: 600;
-	}
 	i {
 		font-style: normal;
 		font-weight: bold;
@@ -406,7 +402,7 @@
 		.row {
 			gap: 5px;
 		}
-		.row span:first-of-type {
+		.row .count {
 			display: none;
 		}
 		.exam p {
