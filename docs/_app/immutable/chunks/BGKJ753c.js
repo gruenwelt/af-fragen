@@ -1,0 +1,1 @@
+import{t as e}from"./P3Pd_6ND.js";var t=e({getShuffledAnswers:()=>n});function n(e){return[...[`a`,`b`,`c`,`d`].map((t,n)=>({answer:t,html:e[`answer${t.toUpperCase()}Html`],picture:e[`picture_${t}`],originalIndex:n}))].sort(()=>Math.random()-.5)}export{t as n,n as t};

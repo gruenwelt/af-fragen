@@ -1,0 +1,1 @@
+import{t as e}from"./P3Pd_6ND.js";var t=e({filterQuestionsByClass:()=>n});function n(e,t){return[`1`,`2`,`3`,`B`,`V`].includes(t)?e.filter(e=>e.topLevelClass===t):e}export{n,t};

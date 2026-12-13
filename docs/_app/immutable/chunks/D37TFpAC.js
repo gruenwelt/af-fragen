@@ -1,1 +1,0 @@
-function e(e){return[...[`a`,`b`,`c`,`d`].map((t,n)=>({answer:t,html:e[`answer${t.toUpperCase()}Html`],picture:e[`picture_${t}`],originalIndex:n}))].sort(()=>Math.random()-.5)}export{e as getShuffledAnswers};

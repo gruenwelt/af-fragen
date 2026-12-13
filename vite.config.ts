@@ -3,7 +3,9 @@ import devtoolsJson from 'vite-plugin-devtools-json';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import adapter from '@sveltejs/adapter-static';
+import { randomUUID } from 'node:crypto';
+
+const revision = randomUUID();
 
 export default defineConfig({
 	plugins: [
@@ -14,27 +16,14 @@ export default defineConfig({
 			registerType: 'autoUpdate',
 			workbox: {
 				maximumFileSizeToCacheInBytes: 3145728,
-				globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}', 'svgs-2x/*.svg'],
+				globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}'],
 				navigateFallback: '/offline.html',
-				additionalManifestEntries: [
-					{ url: '/', revision: null },
-					{ url: '/fragen', revision: null },
-					{ url: '/info', revision: null }
-				],
+				// SvelteKit emits route HTML after Workbox scans the assets.
+				additionalManifestEntries: ['/', '/fragen', '/pruefung', '/info'].map((url) => ({ url, revision })),
+				ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^exam$/, /^class$/],
 				runtimeCaching: [
 					{
-						urlPattern: /^https:\/\/funkfragen\.de\/.*$/,
-						handler: 'NetworkFirst',
-						options: {
-							cacheName: 'pages-cache',
-							expiration: {
-								maxEntries: 50,
-								maxAgeSeconds: 86400 // 1 day
-							}
-						}
-					},
-					{
-						urlPattern: /\.(?:js|css|woff2|svg|png|jpg|jpeg|webp|ico)$/,
+						urlPattern: ({ sameOrigin, request }) => sameOrigin && request.destination === 'image',
 						handler: 'CacheFirst',
 						options: {
 							cacheName: 'assets-cache',
@@ -46,13 +35,6 @@ export default defineConfig({
 					}
 				]
 			},
-			includeAssets: [
-				'favicon.svg',
-				'favicon.ico',
-				'robots.txt',
-				'apple-touch-icon.png',
-				'svgs-2x/*.svg'
-			],
 			manifest: {
 				name: 'Funkfragen.de',
 				short_name: 'Funkfragen',

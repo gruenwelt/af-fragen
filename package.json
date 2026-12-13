@@ -4,9 +4,9 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"prebuild": "node scripts/pdf_to_image.js",
+		"generate-pdf": "node scripts/pdf_to_image.js",
 		"dev": "vite dev",
-		"build": "npm run prebuild && node scripts/scale-svgs.js && node scripts/render-katex.js && npm run generate-tree && vite build && touch docs/.nojekyll",
+		"build": "node scripts/scale-svgs.js && node scripts/render-katex.js && npm run generate-tree && vite build && node scripts/check-build.js",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -14,7 +14,7 @@
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint .",
 		"generate-tree": "node scripts/generate_question_tree.js",
-		"deploy": "npm run build && mkdir -p docs && cp -a build/. docs/ && touch docs/.nojekyll"
+		"deploy": "npm run build && node scripts/stage-pages.js"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.5",
@@ -22,7 +22,6 @@
 		"@fontsource/fira-mono": "^5.0.0",
 		"@fontsource/inter": "^5.0.0",
 		"@neoconfetti/svelte": "^2.0.0",
-		"@sveltejs/adapter-auto": "^6.0.0",
 		"@sveltejs/adapter-static": "^3.0.8",
 		"@sveltejs/kit": "^2.70.1",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
@@ -47,8 +46,18 @@
 		"vite-plugin-pwa": "^1.3.0"
 	},
 	"dependencies": {
-		"katex": "^0.16.22",
-		"pdfjs-dist": "^5.4.54",
+		"katex": "^0.19.1",
 		"svgson": "^5.3.1"
+	},
+	"overrides": {
+		"@tailwindcss/typography": {
+			"postcss-selector-parser": "^6.1.5"
+		},
+		"workbox-build": {
+			"glob": "^14.0.9"
+		},
+		"@sveltejs/kit": {
+			"cookie": "^0.7.2"
+		}
 	}
 }

@@ -4,8 +4,16 @@ import path from 'path';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-	preprocess: preprocess(),
+	preprocess: preprocess({ typescript: { compilerOptions: { verbatimModuleSyntax: true } } }),
 	kit: {
+		csp: {
+			mode: 'hash',
+			directives: {
+				'script-src': ['self', 'https://cloud.umami.is'],
+				'object-src': ['none'],
+				'base-uri': ['self']
+			}
+		},
 		adapter: adapter({
 			fallback: 'index.html'
 		}),

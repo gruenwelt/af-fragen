@@ -7,5 +7,5 @@ export const exams = [
 	{ key: 'EA', label: 'E→A', sections: 'A' }
 ];
 export function selectedExam(key: string | null) {
-	return exams.find((exam) => exam.key === key) ?? exams[1];
+	return exams.find((exam) => exam.key === key) ?? exams[0];
 }

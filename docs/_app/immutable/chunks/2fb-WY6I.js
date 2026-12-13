@@ -1,1 +1,0 @@
-import{pt as e}from"./CVkrMFxR.js";var t=e({filterQuestionsByClass:()=>n});function n(e,t){return[`1`,`2`,`3`,`B`,`V`].includes(t)?e.filter(e=>e.topLevelClass===t):e}export{n,t};

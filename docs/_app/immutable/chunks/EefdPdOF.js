@@ -1,0 +1,1 @@
+var e=[{key:`N`,label:`N`,sections:`VBN`},{key:`E`,label:`E`,sections:`VBNE`},{key:`A`,label:`A`,sections:`VBNEA`},{key:`NE`,label:`N→E`,sections:`E`},{key:`NA`,label:`N→A`,sections:`EA`},{key:`EA`,label:`E→A`,sections:`A`}];function t(t){return e.find(e=>e.key===t)??e[0]}export{t as n,e as t};

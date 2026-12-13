@@ -1,1 +1,0 @@
-const e=[{key:"N",label:"N",sections:"VBN"},{key:"E",label:"E",sections:"VBNE"},{key:"A",label:"A",sections:"VBNEA"},{key:"NE",label:"N→E",sections:"E"},{key:"NA",label:"N→A",sections:"EA"},{key:"EA",label:"E→A",sections:"A"}];function n(s){return e.find(l=>l.key===s)??e[1]}export{e,n as s};
