@@ -208,3 +208,28 @@ html {
 		filter: brightness(0) saturate(100%) invert(34%) sepia(100%) saturate(4300%) hue-rotate(10deg) brightness(105%);
 	}
 }
+
+article details > summary {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	list-style: none;
+}
+
+article details > summary::-webkit-details-marker {
+	display: none;
+}
+
+/* Match the 12 × 6 px navigation triangle. */
+article details > summary::before {
+	content: '';
+	flex: 0 0 12px;
+	height: 6px;
+	background: var(--color-theme-1);
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+	transform: rotate(-90deg);
+}
+
+article details[open] > summary::before {
+	transform: none;
+}

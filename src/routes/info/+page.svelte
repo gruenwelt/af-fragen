@@ -86,9 +86,6 @@
 		cursor: pointer;
 		font-weight: 600;
 	}
-	summary::marker {
-		color: var(--color-theme-1);
-	}
 	details p, section p, ul {
 		margin-bottom: 1rem;
 	}
