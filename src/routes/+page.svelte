@@ -141,7 +141,7 @@ function handleNext() {
 // ==============================
 // Session Setup
 // ==============================
-const handleStartSession = createHandleStartSession({
+$: handleStartSession = createHandleStartSession({
   questionLimit,
   questions,
   allQuestions,
@@ -173,8 +173,9 @@ runSessionOnMount(
 );
 
 
+$: sessionSize = limitedQuestions.length || questionLimit;
 $: {
-  ({ winCount, passPercentage, passed } = getSessionMetrics(sessionAnswers, questionLimit));
+  ({ winCount, passPercentage, passed } = getSessionMetrics(sessionAnswers, sessionSize));
 }
 $: isMobileValue = $isMobile;
 $: selectedClass = getSelectedClass();
@@ -237,7 +238,11 @@ $: {
       {limitedQuestions}
       {currentIndex}
       {winCount}
-      {questionLimit}
+      questionLimit={sessionSize}
+      onTimeout={() => {
+        sessionEnded = true;
+        showResults = true;
+      }}
       isDarkMode={$isDarkMode}
       {QuestionCard}
       {shuffledAnswers}
@@ -257,7 +262,8 @@ $: {
 {#if showResults}
   <ResultsOverlay
     {winCount}
-    {questionLimit}
+    questionLimit={sessionSize}
+    timedOut={sessionEnded}
     on:close={() => showResults = false}
     on:restart={() => {
       wasAlreadyCompletePreviously = false;

@@ -4,6 +4,8 @@
   export let winCount: number;
   export let questionLimit: number;
 
+  export let timedOut = false;
+
   const dispatch = createEventDispatcher();
 
   $: passPercentage = Math.round((winCount / questionLimit) * 100);
@@ -12,6 +14,9 @@
 
 <div class="fixed inset-0 z-[999] flex items-center justify-center px-4 bg-black/30 backdrop-blur-sm transition-opacity duration-300">
   <div class="bg-white rounded-lg shadow-lg p-6 max-w-md w-full text-center transform transition-all duration-300 scale-100 opacity-100 min-h-[416px] flex flex-col justify-center items-center">
+    {#if timedOut}
+      <p>Die Prüfungszeit ist abgelaufen.</p>
+    {/if}
     {#if passed}
       <p class="text-lg font-bold mt-6 mb-8 leading-relaxed">🎉 Super gemacht! Du hast bestanden!</p>
     {:else if passPercentage >= 60}
@@ -27,12 +32,14 @@
     </p>
 
     <div class="flex justify-around mt-10 gap-6">
-      <button
-        class="px-6 py-3 min-w-[8rem] sm:min-w-[12rem] rounded-full text-base font-medium shadow transition-all cursor-pointer bg-blue-600 hover:bg-blue-700 text-white"
-        on:click={() => dispatch('close')}
-      >
-        Rückblick
-      </button>
+      {#if !timedOut}
+        <button
+          class="px-6 py-3 min-w-[8rem] sm:min-w-[12rem] rounded-full text-base font-medium shadow transition-all cursor-pointer bg-blue-600 hover:bg-blue-700 text-white"
+          on:click={() => dispatch('close')}
+        >
+          Rückblick
+        </button>
+      {/if}
       <button
         class="px-6 py-3 min-w-[8rem] sm:min-w-[12rem] rounded-full text-base font-medium shadow transition-all cursor-pointer bg-[color:var(--color-theme-1)] text-white"
         on:click={() => dispatch('restart')}
