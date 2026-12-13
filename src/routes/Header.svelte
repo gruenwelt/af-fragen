@@ -1,4 +1,5 @@
 <script lang="ts">
+import { exams, selectedExam } from '$lib/exams';
 import { page } from '$app/stores';
 import { browser } from '$app/environment';
 import { base } from '$app/paths';
@@ -26,7 +27,10 @@ let currentSearch = '';
 let currentPath = '';
 let selectedClass = '';
 
-$: currentSearch = browser ? $page.url.search : '';
+$: isExam = currentPath === base + '/pruefung';
+$: exam = selectedExam(browser ? $page.url.searchParams.get('exam') : null);
+$: currentSearch = browser && !isExam ? $page.url.search : '';
+$: if (isExam) showPopup = true;
 $: currentPath = browser ? $page.url.pathname : '';
 $: selectedClass = browser ? new URLSearchParams(currentSearch).get('class') ?? 'V' : 'V';
 $: isInfoPage = browser && currentPath === base + '/info';
@@ -43,7 +47,24 @@ if (browser) {
 	});
 }
   
+const practice = [
+ {key:'V',label:'V'}, {key:'B',label:'B'}, {key:'1',label:'N'},
+ {key:'2',label:'N→E'}, {key:'3',label:'E→A'}
+];
 </script>
+
+{#snippet classLinks()}
+ {#each isExam ? exams : practice as option}
+  {@const active = isExam ? exam.key === option.key : !isInfoPage && selectedClass === option.key}
+  <li aria-current={active ? 'page' : undefined}>
+   {#if !isExam && (isInfoPage || ($sessionStarted && !active))}
+    <span class="opacity-50 cursor-not-allowed flex h-full items-center font-bold text-[0.8rem] uppercase tracking-wider">{option.label}</span>
+   {:else}
+    <a href={currentPath + '?' + (isExam ? 'exam' : 'class') + '=' + option.key}>{option.label}</a>
+   {/if}
+  </li>
+ {/each}
+{/snippet}
   
 
 {#if isDesktop === undefined}
@@ -63,41 +84,7 @@ if (browser) {
 	<nav aria-label="Klassenauswahl">
 		<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navClassH}px;" bind:clientHeight={navClassH}></div>
 		<ul style="--gap:{gap}em">
-			<li aria-current={!isInfoPage && selectedClass === 'V' ? 'page' : undefined}>
-				{#if ($sessionStarted && selectedClass !== 'V') || isInfoPage}
-					<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">V</span>
-				{:else}
-					<a href={`${currentPath}?class=V`}>V</a>
-				{/if}
-			</li>
-			<li aria-current={!isInfoPage && selectedClass === 'B' ? 'page' : undefined}>
-				{#if ($sessionStarted && selectedClass !== 'B') || isInfoPage}
-					<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">B</span>
-				{:else}
-					<a href={`${currentPath}?class=B`}>B</a>
-				{/if}
-			</li>
-			<li aria-current={!isInfoPage && selectedClass === '1' ? 'page' : undefined}>
-				{#if (($sessionStarted && selectedClass !== '1') || isInfoPage)}
-					<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">N</span>
-				{:else}
-					<a href={`${currentPath}?class=1`}>N</a>
-				{/if}
-			</li>
-			<li aria-current={!isInfoPage && selectedClass === '2' ? 'page' : undefined}>
-				{#if (($sessionStarted && selectedClass !== '2') || isInfoPage)}
-					<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">N→E</span>
-				{:else}
-					<a href={`${currentPath}?class=2`}>N→E</a>
-				{/if}
-			</li>
-			<li aria-current={!isInfoPage && selectedClass === '3' ? 'page' : undefined}>
-				{#if (($sessionStarted && selectedClass !== '3') || isInfoPage)}
-					<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">E→A</span>
-				{:else}
-					<a href={`${currentPath}?class=3`}>E→A</a>
-				{/if}
-			</li>
+			{@render classLinks()}
 		</ul>
 	</nav>
 
@@ -107,6 +94,9 @@ if (browser) {
 		<ul style="--gap:{gap}em">
 			<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
 				<a href={`${base}/${currentSearch}`}>Üben</a>
+			</li>
+			<li aria-current={isExam ? 'page' : undefined}>
+				<a href={isExam ? $page.url.href : base + '/pruefung'}>Prüfung</a>
 			</li>
 			<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
 				<a href={`${base}/fragen${currentSearch}`}>Fragen</a>
@@ -143,11 +133,16 @@ if (browser) {
 				<ul style="--gap:{gap}em">
 					<li>
 						<button class="hamburger" on:click={() => showPopup = !showPopup} aria-label="Toggle menu">
-							☰
+							<svg aria-hidden="true" width="0.8em" height="0.8em" viewBox="0 0 16 16">
+								<path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="2" />
+							</svg>
 						</button>
 					</li>
 					<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
 						<a href={`${base}/${currentSearch}`}>Üben</a>
+					</li>
+					<li aria-current={isExam ? 'page' : undefined}>
+						<a href={isExam ? $page.url.href : base + '/pruefung'}>Prüfung</a>
 					</li>
 					<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
 						<a href={`${base}/fragen${currentSearch}`}>Fragen</a>
@@ -163,41 +158,7 @@ if (browser) {
 				<nav aria-label="Klassenauswahl" style="margin-top: 1px;">
 					<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navClassH}px;" bind:clientHeight={navClassH}></div>
 					<ul style="--gap:{gap}em">
-						<li aria-current={!isInfoPage && selectedClass === 'V' ? 'page' : undefined}>
-							{#if ($sessionStarted && selectedClass !== 'V') || isInfoPage}
-								<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">V</span>
-							{:else}
-								<a href={`${currentPath}?class=V`}>V</a>
-							{/if}
-						</li>
-						<li aria-current={!isInfoPage && selectedClass === 'B' ? 'page' : undefined}>
-							{#if ($sessionStarted && selectedClass !== 'B') || isInfoPage}
-								<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">B</span>
-							{:else}
-								<a href={`${currentPath}?class=B`}>B</a>
-							{/if}
-						</li>
-						<li aria-current={!isInfoPage && selectedClass === '1' ? 'page' : undefined}>
-							{#if ($sessionStarted && selectedClass !== '1') || isInfoPage}
-								<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">N</span>
-							{:else}
-								<a href={`${currentPath}?class=1`}>N</a>
-							{/if}
-						</li>
-						<li aria-current={!isInfoPage && selectedClass === '2' ? 'page' : undefined}>
-							{#if ($sessionStarted && selectedClass !== '2') || isInfoPage}
-								<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">N→E</span>
-							{:else}
-								<a href={`${currentPath}?class=2`}>N→E</a>
-							{/if}
-						</li>
-						<li aria-current={!isInfoPage && selectedClass === '3' ? 'page' : undefined}>
-							{#if ($sessionStarted && selectedClass !== '3') || isInfoPage}
-								<span class="opacity-50 cursor-not-allowed flex h-full items-center text-[color:var(--color-text)] font-bold text-[0.8rem] uppercase tracking-wider">E→A</span>
-							{:else}
-								<a href={`${currentPath}?class=3`}>E→A</a>
-							{/if}
-						</li>
+						{@render classLinks()}
 					</ul>
 				</nav>
 			</div>
@@ -331,7 +292,7 @@ if (browser) {
 	  text-transform: none;
 	  display: flex;
 	  align-items: center;
-	  transform: translateY(5.5px);
+	  height: 100%;
 	  cursor: pointer;
 	}
 
@@ -368,5 +329,16 @@ if (browser) {
     width: fit-content;
     margin: 0 auto;
   }
+}
+@media (max-width: 860px) {
+  nav ul {gap: 0.8rem;}
+}
+@media (max-width: 500px) {
+  nav ul {gap: 2.3vw; padding-inline: 0;}
+  nav a {font-size: clamp(10px, 3vw, 12.8px); letter-spacing: .04em;}
+  .shape {--sz: 10px !important;}
+  .corner img {width: 25px; height: 25px;}
+  .corner-toggle {padding: 0; transform: scale(.8);}
+  button.hamburger {font-size: 1.1rem;}
 }
 </style>

@@ -1,6 +1,7 @@
 
 
 <script lang="ts">
+  import StartButton from "./StartButton.svelte";
   export let questionLimit: number;
   export let onSetLimit: (limit: number) => void;
   export let onStartSession: () => void;
@@ -23,13 +24,9 @@
         </button>
       {/each}
     </div>
-    <button
-      class="px-10 py-4 text-2xl rounded-full bg-green-600 text-white shadow relative cursor-pointer"
-      style="border-radius: 9999px"
-      on:click={onStartSession}
-    >
+    <StartButton {onStartSession}>
       <span class="sr-only">Los geht’s! (Test starten)</span>
       <span aria-hidden="true">Los geht’s!</span>
-    </button>
+    </StartButton>
   </div>
 </div>

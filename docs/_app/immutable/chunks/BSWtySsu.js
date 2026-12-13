@@ -1,0 +1,1 @@
+import"./CWj6FrbW.js";import"./bry5JpR3.js";import{B as a,a as p}from"./DDdLtF9Y.js";var s=a('<div class="spinner-wrapper svelte-y64109"><div class="spinner svelte-y64109"></div></div>');function t(r){var i=s();p(r,i)}export{t as L};

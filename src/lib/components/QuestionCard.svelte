@@ -12,6 +12,7 @@
   export let isHighlighted: boolean = false; // Whether to visually highlight the question card
   export let shuffledAnswers: any[] = []; // Optional externally provided answer order
   export let selectedAnswerIndex: number | null = null; // Index of selected answer
+  export let examMode = false;
   export let correctIndex: number | null = null; // Index of correct answer
   export let onSelect: (idx: number) => void = () => {}; // Answer selection handler
 
@@ -93,8 +94,10 @@
           'answer-box',
           'answer-border',
           'answer-text',
-          (!onSelect || selectedAnswerIndex !== null) ? 'cursor-default' : 'cursor-pointer',
-          selectedAnswerIndex !== null
+          (!onSelect || (!examMode && selectedAnswerIndex !== null)) ? 'cursor-default' : 'cursor-pointer',
+          examMode
+            ? selectedAnswerIndex === idx ? 'exam-selected' : 'border-gray-200'
+            : selectedAnswerIndex !== null
             ? selectedAnswerIndex === idx
               ? correctIndex !== null
                 ? idx === correctIndex
@@ -106,7 +109,7 @@
               : 'border-gray-200'
             : 'border-gray-200'
         ].join(' ')}
-        disabled={!onSelect || selectedAnswerIndex !== null}
+        disabled={!onSelect || (!examMode && selectedAnswerIndex !== null)}
         on:click={() => onSelect(idx)}
         aria-pressed={selectedAnswerIndex === idx}
       >
@@ -173,6 +176,12 @@
 
   :global(.dark) footer.text-gray-500 {
     color: #aaa;
+  }
+
+  .answer-box.exam-selected {
+    border-color: var(--color-theme-2);
+    box-shadow: inset 0 0 0 1px var(--color-theme-2);
+    background-color: color-mix(in srgb, var(--color-theme-2) 14%, transparent);
   }
 
   /* Light mode styles */

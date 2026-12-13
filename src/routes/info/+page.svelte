@@ -1,5 +1,6 @@
 
 <script lang="ts">
+import { exams } from '$lib/exams';
 import SeoHead from '$lib/components/SeoHead.svelte';
 	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
@@ -51,14 +52,14 @@ onMount(() => {
 		3. Auflage, März 2024
 	</p>
 	<p>
-	<strong>Neu!: Offline-Nutzung der Web-App</strong>
+	<strong>Offline-Nutzung der Web-App</strong>
 	</p>
 	<p>
 	<u>Handy:</u><br>
 		1. Website im Browser öffnen<br>
 		2. „Zum Home-Bildschirm hinzufügen“<br>
 		3. App von dort öffnen, online bleiben<br>
-		4. „Los geht’s“ starten, zu „Fragen“ und „Info“ navigieren
+		4. „Los geht’s“ starten, „Prüfung“, „Fragen“ und „Info“ öffnen
 	</p>
 	<p>
 	<u>Desktop (Chrome):</u><br>
@@ -73,10 +74,47 @@ onMount(() => {
 	  <strong>Funktionalität der App</strong>
 	</p>
 	<p>
-	  Über die oberen Filter lassen sich die Prüfungsteile „Technische Kenntnisse“ (unterteilt in N, E und A), „Betriebliche Kenntnisse“ (B) und „Kenntnisse von Vorschriften“ (V) auswählen.<br><br>
+		Unter „Üben“ und „Fragen“ wählen Sie oben einen Prüfungsteil aus. V steht für Vorschriften,
+		B für betriebliche Kenntnisse und N, E oder A für den jeweiligen Technikteil.
+	</p>
+	<p>
+		<strong>Üben</strong><br>
+		Wählen Sie 25, 100 oder 200 Fragen und starten Sie mit „Los geht’s“. Die App mischt die
+		Fragen und die Antwortmöglichkeiten. Während der Übung bleibt der gewählte Prüfungsteil
+		festgelegt. Wenn Sie zu einem anderen Bereich der App wechseln, bleibt Ihr Übungsstand erhalten.
+	</p>
 
-	  Der Abschnitt „Üben“ zeigt eine zufällige Liste von Fragen basierend auf dem gewählten Prüfungsteil und der Anzahl der gewünschten Fragen (wählbar: 25 – dem Prüfungsformat entsprechend, 100 oder 200). Die Antwortmöglichkeiten sind hier in zufälliger Reihenfolge angeordnet. Sobald ein Übungstest gestartet wurde, kann die Auswahl nicht mehr geändert werden, da die Fragen zu Beginn des Tests einmalig entsprechend der gewählten Auswahl gefiltert werden und während der gesamten Sitzung konsistent bleiben. Navigiert man während des Tests zu anderen Bereichen, merkt sich die App den Stand des Tests, sodass man später dorthin zurückkehren kann. Daher ist während einer laufenden Sitzung die Auswahl anderer Teile deaktiviert.<br><br>
+	<section class="space-y-3 text-left">
+		<h2><strong>Prüfung simulieren</strong></h2>
+		<p>
+			Wählen Sie unter „Prüfung“ eine Klasse oder eine Zusatzprüfung aus. Mit den folgenden
+			Links gelangen Sie direkt zur jeweiligen Auswahl. Die Zeit läuft erst ab „Prüfung starten“.
+		</p>
+		<ul class="space-y-1">
+			{#each exams as exam}
+				<li>
+					<a href={base + '/pruefung?exam=' + exam.key} class="underline hover:text-[color:var(--color-theme-1)]">
+						{exam.key.length === 1 ? 'Klasse' : 'Zusatzprüfung'} {exam.label}</a>
+					– {exam.sections.split('').join(', ')} ({exam.sections.length * 25} Fragen)
+				</li>
+			{/each}
+		</ul>
+		<p>
+			Für jeden Teil haben Sie 45 Minuten Zeit, für Technik A 60 Minuten. Mit den Pfeilen
+			können Sie innerhalb eines Teils zurückblättern und Antworten ändern. Über das rote
+			Kreuz können Sie den Teil vorzeitig abgeben oder die gesamte Prüfung abbrechen.
+			Bei Ablauf der Zeit wird der aktuelle Teil automatisch abgegeben.
+		</p>
+		<p>
+			<strong>Auswertung</strong><br>
+			Zum Bestehen brauchen Sie <strong>in jedem Teil mindestens 19 von 25</strong> richtigen
+			Antworten. Nach dem letzten Teil können Sie die Ergebnisse aufklappen und die Lösungen
+			ansehen. Mit „Fehler wiederholen“ bearbeiten Sie nur falsch beantwortete und ausgelassene
+			Fragen erneut. Richtige Antworten bleiben erhalten. „Beenden“ führt zurück zur Auswahl.
+		</p>
+	</section>
 
+	<p>
 	  Der Abschnitt „Fragen“ listet alle Fragen des gewählten Prüfungsteils vollständig auf. Über die linke Seitenleiste kann zusätzlich navigiert werden – beim Klick wird automatisch zur ersten Frage der jeweiligen Gruppe gescrollt. Wie in den Originaldaten angegeben, ist hier stets die erste Antwort (oben oder oben-links) die richtige.<br><br>
 
 	  Die App funktioniert auch recht zuverlässig mit der integrierten Übersetzungsfunktion des Safari-Browsers.

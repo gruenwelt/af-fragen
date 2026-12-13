@@ -1,4 +1,5 @@
 <script lang="ts">
+  export let allowNextAtEnd = false;
   export let questionLimit: number;
   export let questionLimits = [25, 100, 200];
   export let currentIndex: number;
@@ -63,7 +64,7 @@
   <button
     class={`fixed right-4 top-[66%] md:top-1/2 transform -translate-y-1/2 w-20 h-20 rounded-full ${isDarkMode ? 'bg-[#1e1e1e]' : 'bg-[rgba(255,255,255,0.7)]'} shadow-lg z-50 text-4xl cursor-pointer`}
     on:click={() => dispatch('next')}
-    disabled={currentIndex >= questionLimit - 1}
+    disabled={!allowNextAtEnd && currentIndex >= questionLimit - 1}
   >
     →
   </button>

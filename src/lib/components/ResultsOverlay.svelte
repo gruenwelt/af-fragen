@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultsActions from './ResultsActions.svelte';
   import { createEventDispatcher } from 'svelte';
 
   export let winCount: number;
@@ -31,21 +32,9 @@
       {winCount} richtige Antworten ({passPercentage}%)
     </p>
 
-    <div class="flex justify-around mt-10 gap-6">
-      {#if !timedOut}
-        <button
-          class="px-6 py-3 min-w-[8rem] sm:min-w-[12rem] rounded-full text-base font-medium shadow transition-all cursor-pointer bg-blue-600 hover:bg-blue-700 text-white"
-          on:click={() => dispatch('close')}
-        >
-          Rückblick
-        </button>
-      {/if}
-      <button
-        class="px-6 py-3 min-w-[8rem] sm:min-w-[12rem] rounded-full text-base font-medium shadow transition-all cursor-pointer bg-[color:var(--color-theme-1)] text-white"
-        on:click={() => dispatch('restart')}
-      >
-        Beenden
-      </button>
-    </div>
+    <ResultsActions
+      onReview={timedOut ? undefined : () => dispatch('close')}
+      onFinish={() => dispatch('restart')}
+    />
   </div>
 </div>
