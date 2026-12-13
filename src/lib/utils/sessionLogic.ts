@@ -1,8 +1,8 @@
 import { tick } from 'svelte';
 import { get } from 'svelte/store';
 import { onMount } from 'svelte';
-import { page } from '$app/stores';
-import { browser } from '$app/environment';
+import { page } from '$lib/routing';
+import { browser } from '$app/env';
 
 
 import type {

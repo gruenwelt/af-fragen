@@ -1,0 +1,1 @@
+import{I as e,L as t,W as n,j as r}from"./CGbhNlpV.js";function i(i,a){var o=t(),s=n(o);r(s,()=>a.children),e(i,o)}export{i as t};

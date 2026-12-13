@@ -15,6 +15,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run check
+      - run: npm audit --audit-level=high
       - run: npm run deploy
       - run: test -f docs/.nojekyll && grep -Fxq funkfragen.de docs/CNAME

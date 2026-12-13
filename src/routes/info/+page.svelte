@@ -3,9 +3,9 @@
 import { exams } from '$lib/exams';
 import SeoHead from '$lib/components/SeoHead.svelte';
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { isMobile } from '$lib/stores/device';
-	import { page } from '$app/stores';
+	import { page } from '$lib/routing';
 	import { derived } from 'svelte/store';
 
 	const showNoIndex = derived(page, ($page) => {

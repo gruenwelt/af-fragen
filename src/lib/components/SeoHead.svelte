@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$lib/routing';
   import { get } from 'svelte/store';
   import { seoData } from '$lib/config/seoConfig';
 

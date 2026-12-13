@@ -3,9 +3,9 @@
 	// --- External Imports ---
 import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
 import { onMount, tick } from 'svelte';
-import { page } from '$app/stores';
+import { base, page } from '$lib/routing';
 import { derived } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 const showNoIndex = derived(page, ($page) => {
   // Guard: don't access searchParams when not in browser (e.g. during prerender)
   if (!browser) return false;
@@ -14,7 +14,6 @@ const showNoIndex = derived(page, ($page) => {
 $: showNoIndexTag = $showNoIndex
   ? `<meta name="robots" content="noindex" />`
   : '';
-import { base } from '$app/paths';
 	import { collectQuestions } from '$lib/utils/questionLoader';
 	import { filterQuestionsByClass } from '$lib/utils/filterByClass';
 

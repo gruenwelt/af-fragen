@@ -1,7 +1,7 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import { isDarkMode } from '$lib/stores/theme';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 import { onDestroy, onMount } from 'svelte';
 
   const dispatch = createEventDispatcher();

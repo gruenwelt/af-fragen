@@ -131,6 +131,6 @@
       on:prev={() => onPrev()}
       on:next={() => onNext()}
     />
-    <PdfPanel src="/Hilfsmittel_12062024-2.pdf" title="Hilfsmittel" />
+    <PdfPanel title="Hilfsmittel" />
   {/if}
 </div>

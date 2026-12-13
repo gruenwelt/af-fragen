@@ -5,8 +5,8 @@
   export let currentIndex: number;
   export let isDarkMode: boolean;
   export let sessionActive: boolean;
-  export let showToggle: boolean;
-  export let open: boolean;
+  export let showToggle: boolean = false;
+  export let open: boolean = false;
 
   import { createEventDispatcher } from 'svelte';
   const dispatch = createEventDispatcher();

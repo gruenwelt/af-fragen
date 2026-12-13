@@ -1,8 +1,7 @@
 <script lang="ts">
 import { exams, selectedExam } from '$lib/exams';
-import { page } from '$app/stores';
-import { browser } from '$app/environment';
-import { base } from '$app/paths';
+import { base, page } from '$lib/routing';
+import { browser } from '$app/env';
 import { sessionStarted } from '$lib/stores/session';
 import { isDarkMode } from '$lib/stores/theme';
 import { isMobile } from '$lib/stores/device';

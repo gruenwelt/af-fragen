@@ -8,7 +8,7 @@
 
 	import { registerSW } from 'virtual:pwa-register';
 
-	import { browser, dev } from '$app/environment';
+	import { browser, dev } from '$app/env';
 	const PROD_DOMAINS = ['funkfragen.de', 'www.funkfragen.de'];
 	const isProdDomain = typeof window !== 'undefined' && PROD_DOMAINS.includes(window.location.hostname);
 

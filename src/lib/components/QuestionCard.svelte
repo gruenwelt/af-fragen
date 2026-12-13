@@ -1,7 +1,7 @@
 <script lang="ts">
   // Environment and routing imports
-  import { browser } from '$app/environment';
-  import { page } from '$app/stores';
+  import { browser } from '$app/env';
+  import { page } from '$lib/routing';
   import { get } from 'svelte/store';
   import { onMount } from 'svelte';
   import 'katex/dist/katex.min.css';

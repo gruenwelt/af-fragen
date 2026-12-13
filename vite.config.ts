@@ -1,3 +1,4 @@
+import options from './kit-options.js';
 import { VitePWA } from 'vite-plugin-pwa';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import tailwindcss from '@tailwindcss/vite';
@@ -10,9 +11,10 @@ const revision = randomUUID();
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		sveltekit(),
+		sveltekit(options),
 		devtoolsJson(),
 		VitePWA({
+			outDir: '.svelte-kit/output/client',
 			registerType: 'autoUpdate',
 			workbox: {
 				maximumFileSizeToCacheInBytes: 3145728,

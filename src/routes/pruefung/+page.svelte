@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { isMobile } from '$lib/stores/device';
 	import ExamExit from '$lib/components/ExamExit.svelte';
 	let exitDialog: ExamExit;
@@ -10,7 +10,6 @@
 	import SessionFooter from '$lib/components/SessionFooter.svelte';
 	import PdfPanel from '$lib/components/PdfPanel.svelte';
 	import { isDarkMode } from '$lib/stores/theme';
-	import { base } from '$app/paths';
 	import { onDestroy } from 'svelte';
 	import { collectQuestions } from '$lib/utils/questionLoader';
 	import { getShuffledAnswers } from '$lib/utils/shufflingAnswers';
@@ -23,7 +22,7 @@
 		E: 'Technik E',
 		A: 'Technik A'
 	};
-	import { page } from '$app/stores';
+	import { base, page } from '$lib/routing';
 	import { beforeNavigate } from '$app/navigation';
 	import { selectedExam } from '$lib/exams';
 	$: exam = selectedExam(browser ? $page.url.searchParams.get('exam') : null);
