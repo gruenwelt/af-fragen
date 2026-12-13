@@ -6,12 +6,14 @@
 	export let onSubmit: () => void;
 	export let onQuit: () => void;
 	let dialog: HTMLDialogElement;
+	let heading: HTMLHeadingElement;
 	function submit() {
 		dialog.close();
 		onSubmit();
 	}
 	export function open() {
 		dialog.showModal();
+		heading.focus({ preventScroll: true });
 	}
 </script>
 
@@ -21,7 +23,7 @@
 	class="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg bg-white p-6 text-center text-inherit shadow-lg backdrop:bg-black/30 backdrop:backdrop-blur-sm"
 >
 	<div class="flex min-h-[368px] flex-col items-center justify-center">
-		<h2 id="exit-title" class="mb-6 text-lg font-bold">{title}</h2>
+		<h2 bind:this={heading} tabindex="-1" id="exit-title" class="outline-none mb-6 text-lg font-bold">{title}</h2>
 		<p class="text-3xl leading-snug font-bold">{answered} von {total} beantwortet</p>
 		<p class="my-5 text-sm">Beim Abbruch der gesamten Prüfung gehen alle Antworten verloren.</p>
 		<div class="flex w-full max-w-xs flex-col gap-3">

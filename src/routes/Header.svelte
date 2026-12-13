@@ -55,9 +55,9 @@ const practice = [
 
 {#snippet classLinks()}
  {#each isExam ? exams : practice as option}
-  {@const active = isExam ? exam.key === option.key : !isInfoPage && selectedClass === option.key}
+  {@const active = isExam ? exam.key === option.key : selectedClass === option.key}
   <li aria-current={active ? 'page' : undefined}>
-   {#if !isExam && (isInfoPage || ($sessionStarted && !active))}
+   {#if !isExam && $sessionStarted && !active}
     <span class="opacity-50 cursor-not-allowed flex h-full items-center font-bold text-[0.8rem] uppercase tracking-wider">{option.label}</span>
    {:else}
     <a href={currentPath + '?' + (isExam ? 'exam' : 'class') + '=' + option.key}>{option.label}</a>
@@ -79,14 +79,14 @@ const practice = [
 		</a>
 	</div>
 
-		<!-- Filter by class nav bar -->
-	<!-- This nav bar allows filtering by class via query parameter -->
-	<nav aria-label="Klassenauswahl">
-		<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navClassH}px;" bind:clientHeight={navClassH}></div>
-		<ul style="--gap:{gap}em">
-			{@render classLinks()}
-		</ul>
-	</nav>
+	{#if !isInfoPage}
+		<nav aria-label="Klassenauswahl">
+			<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navClassH}px;" bind:clientHeight={navClassH}></div>
+			<ul style="--gap:{gap}em">
+				{@render classLinks()}
+			</ul>
+		</nav>
+	{/if}
 
 
 	<nav aria-label="Hauptnavigation">
@@ -95,12 +95,12 @@ const practice = [
 			<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
 				<a href={`${base}/${currentSearch}`}>Üben</a>
 			</li>
+			<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
+				<a href={`${base}/fragen${currentSearch}`}>Fragen</a>
+			</li>
 			<li aria-current={isExam ? 'page' : undefined}>
 				<a href={isExam ? $page.url.href : base + '/pruefung'}>Prüfung</a>
 			</li>
-			<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
-				<a href={`${base}/fragen${currentSearch}`}>Fragen</a>
-			</li>	
 			<li aria-current={browser && currentPath === base + '/info' ? 'page' : undefined}>
 				<a href={`${base}/info${currentSearch}`}>Info</a>
 			</li>
@@ -131,29 +131,31 @@ const practice = [
 			<nav aria-label="Hauptnavigation">
 				<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navMainH}px;" bind:clientHeight={navMainH}></div>
 				<ul style="--gap:{gap}em">
-					<li>
-						<button class="hamburger" on:click={() => showPopup = !showPopup} aria-label="Toggle menu">
-							<svg aria-hidden="true" width="0.8em" height="0.8em" viewBox="0 0 16 16">
-								<path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="2" />
-							</svg>
-						</button>
-					</li>
+					{#if !isInfoPage}
+						<li>
+							<button class="hamburger" on:click={() => showPopup = !showPopup} aria-label="Toggle menu">
+								<svg aria-hidden="true" width="0.8em" height="0.8em" viewBox="0 0 16 16">
+									<path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="2" />
+								</svg>
+							</button>
+						</li>
+					{/if}
 					<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
 						<a href={`${base}/${currentSearch}`}>Üben</a>
+					</li>
+					<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
+						<a href={`${base}/fragen${currentSearch}`}>Fragen</a>
 					</li>
 					<li aria-current={isExam ? 'page' : undefined}>
 						<a href={isExam ? $page.url.href : base + '/pruefung'}>Prüfung</a>
 					</li>
-					<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
-						<a href={`${base}/fragen${currentSearch}`}>Fragen</a>
-					</li>	
 					<li aria-current={browser && currentPath === base + '/info' ? 'page' : undefined}>
 						<a href={`${base}/info${currentSearch}`}>Info</a>
 					</li>
 				</ul>
 			</nav>
 		</div>
-		{#if showPopup}
+		{#if showPopup && !isInfoPage}
 			<div style="width: 100%;">
 				<nav aria-label="Klassenauswahl" style="margin-top: 1px;">
 					<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navClassH}px;" bind:clientHeight={navClassH}></div>
@@ -331,6 +333,7 @@ const practice = [
   }
 }
 @media (max-width: 860px) {
+  nav[aria-label="Klassenauswahl"] ul { gap: min(5.5vw, 1.5rem); }
   nav ul {gap: 0.8rem;}
 }
 @media (max-width: 500px) {

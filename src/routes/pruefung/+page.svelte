@@ -371,7 +371,7 @@
 	i {
 		font-style: normal;
 		font-weight: bold;
-		color: #c23500;
+		color: var(--color-theme-1);
 		background: #fff1eb;
 		display: grid;
 		place-items: center;
@@ -395,15 +395,16 @@
 		padding: 12px 0;
 	}
 	@media (max-width: 620px) {
+		.exam.active,
+		.exam:has(.intro) {
+			padding-inline: 0.25rem;
+			max-width: none;
+		}
 		section {
 			padding: 12px;
 		}
 		.row {
 			gap: 5px;
-		}
-		.row span,
-		.row b {
-			font-size: 12px;
 		}
 		.row span:first-of-type {
 			display: none;
