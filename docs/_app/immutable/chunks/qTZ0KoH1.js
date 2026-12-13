@@ -1,0 +1,1 @@
+import{at as e}from"./CVkrMFxR.js";import"./x-SN0BW9.js";var t=`dark-mode`,n=e((()=>{if(typeof localStorage<`u`){let e=localStorage.getItem(t);return e!==null&&e===`true`}return!1})());n.subscribe(e=>{typeof document<`u`&&(document.documentElement.classList.toggle(`dark`,e),document.documentElement.classList.toggle(`light`,!e),localStorage.setItem(t,String(e)))});export{n as t};
