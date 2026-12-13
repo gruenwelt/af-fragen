@@ -22,6 +22,8 @@
   export let onNext: () => void;
   export let onShowResults: () => void;
 
+  export let onTimeout: () => void;
+
   // --- Timer state (25-question sessions only) ---
   let endAtMs: number | null = null;
   let remainingMs = 0;
@@ -35,9 +37,9 @@
     if (endAtMs == null) return;
     const now = Date.now();
     remainingMs = Math.max(0, endAtMs - now);
-    if (remainingMs === 0 && intervalId) {
-      clearInterval(intervalId);
-      intervalId = null;
+    if (remainingMs === 0) {
+      stopTimer();
+      onTimeout();
     }
   }
 
@@ -46,13 +48,12 @@
     if (endAtMs == null) {
       endAtMs = Date.now() + activeLimitMinutes * 60_000;
     }
+    if (intervalId === null) intervalId = setInterval(tickTimer, 1000);
     tickTimer();
-    if (intervalId) clearInterval(intervalId);
-    intervalId = setInterval(tickTimer, 1000);
   }
 
   function stopTimer() {
-    if (intervalId) {
+    if (intervalId !== null) {
       clearInterval(intervalId);
       intervalId = null;
     }
