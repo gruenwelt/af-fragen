@@ -65,13 +65,12 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
 </script>
 
 {#if open}
-  <div class="pdfpanel-overlay" aria-hidden="true">
+  <div class="pdfpanel-overlay">
     <button type="button" class="pdfpanel-backdrop" aria-label="Schließen" on:click={close}></button>
 
     <div
       class={`pdfpanel ${panelTone}`}
       role="dialog"
-      aria-modal="true"
       aria-label={title}
     >
       <button
@@ -131,7 +130,10 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
     on:click={() => { open = true; dispatch('toggle'); }}
     aria-label="PDF öffnen"
   >
-    ‹
+    <svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.5" style="transform: translateX(2px)" aria-hidden="true">
+      <rect x="2" y="3" width="18" height="18" rx="3" />
+      <path d="M2 9h18M2 15h18M8 9v12" />
+    </svg>
   </button>
 {/if}
 
@@ -146,6 +148,8 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
 
   :global(.pdfpanel-empty) { padding: 1rem; font-size: 0.9rem; opacity: 0.7; }
 
-  @media (min-width: 640px) { .pdfpanel { width: 720px; } }
-  @media (min-width: 1024px) { .pdfpanel { width: 960px; } }
+  @media (min-width: 861px) {
+    .pdfpanel-overlay { z-index: 40; inset: 3rem 0 0 auto; width: var(--pdf-width); }
+    .pdfpanel-backdrop { display: none; }
+  }
 </style>

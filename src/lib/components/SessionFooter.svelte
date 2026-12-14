@@ -61,3 +61,12 @@
     </div>
   </footer>
 {/if}
+
+<style>
+  @media (min-width: 861px) {
+    :global(main:has(.pdfpanel-overlay)) footer {
+      left: calc((100% - var(--pdf-width)) / 2);
+      max-width: min(36rem, 100% - var(--pdf-width) - 1rem);
+    }
+  }
+</style>

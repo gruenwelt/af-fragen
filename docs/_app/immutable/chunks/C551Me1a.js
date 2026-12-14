@@ -1,1 +1,0 @@
-import{F as e,L as t}from"./ByswboB1.js";import"./B7Ek-A8K.js";var n=t(`<div class="spinner-wrapper svelte-ds7hcv"><div class="spinner svelte-ds7hcv"></div></div>`);function r(t){var r=n();e(t,r)}export{r as t};

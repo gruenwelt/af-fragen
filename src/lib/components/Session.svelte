@@ -1,6 +1,7 @@
 <script lang="ts">
   import SessionFooter from '$lib/components/SessionFooter.svelte';
   import NavigationButtons from '$lib/components/Buttons.svelte';
+  import Calculator from '$lib/components/Calculator.svelte';
   import PdfPanel from '$lib/components/PdfPanel.svelte';
   import type { Question, ShuffledAnswer, SessionAnswer } from '$lib/types';
   import { onMount, onDestroy } from 'svelte';
@@ -131,6 +132,7 @@
       on:prev={() => onPrev()}
       on:next={() => onNext()}
     />
+    <Calculator />
     <PdfPanel title="Hilfsmittel" />
   {/if}
 </div>

@@ -8,6 +8,7 @@
 	import QuestionCard from '$lib/components/QuestionCard.svelte';
 	import NavigationButtons from '$lib/components/Buttons.svelte';
 	import SessionFooter from '$lib/components/SessionFooter.svelte';
+	import Calculator from '$lib/components/Calculator.svelte';
 	import PdfPanel from '$lib/components/PdfPanel.svelte';
 	import { isDarkMode } from '$lib/stores/theme';
 	import { onDestroy } from 'svelte';
@@ -224,6 +225,7 @@
 			}}
 			on:next={nextQuestion}
 		/>
+		<Calculator />
 		<PdfPanel title="Hilfsmittel" />
 		<ExamExit
 			bind:this={exitDialog}

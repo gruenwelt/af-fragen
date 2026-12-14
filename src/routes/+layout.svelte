@@ -109,4 +109,13 @@ if (typeof navigator !== 'undefined') {
 		box-sizing: border-box;
     overflow: auto;
 	}
+
+	@media (min-width: 861px) {
+		main:has(:global(.pdfpanel-overlay)) {
+			--pdf-width: min(48vw, 960px);
+			max-width: none;
+			width: calc(100% - var(--pdf-width));
+			margin-right: var(--pdf-width);
+		}
+	}
 </style>

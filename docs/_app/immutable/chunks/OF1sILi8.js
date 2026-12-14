@@ -1,1 +1,0 @@
-import{A as e,F as t,I as n,U as r}from"./ByswboB1.js";function i(i,a){var o=n(),s=r(o);e(s,()=>a.children),t(i,o)}export{i as t};

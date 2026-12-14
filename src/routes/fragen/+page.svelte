@@ -23,6 +23,7 @@ $: showNoIndexTag = $showNoIndex
 	let QuestionCard: typeof import('$lib/components/QuestionCard.svelte').default;
 	let Sidebar: typeof import('$lib/components/Sidebar.svelte').default;
 
+import Calculator from '$lib/components/Calculator.svelte';
 import PdfPanel from '$lib/components/PdfPanel.svelte';
 
 import { isMobile } from '$lib/stores/device';
@@ -171,6 +172,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 {#if isLoading}
 	<LoadingSpinner />
 {:else if headerReady}
+	<Calculator />
 	<PdfPanel title="Hilfsmittel" />
 	{#if !$isMobile && mobileReady}
 		<div class="flex max-w-5xl mx-auto p-4 gap-4 overflow-x-hidden flex-grow overflow-auto">
@@ -235,6 +237,10 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 {/if}
 
 <style>
+  @media (min-width: 861px) {
+    :global(main:has(.pdfpanel-overlay) .sidebar-container) { display: none; }
+    :global(main:has(.pdfpanel-overlay)) section { width: 100%; }
+  }
   :global(html.dark ::-webkit-scrollbar) {
     width: 8px;
   }
