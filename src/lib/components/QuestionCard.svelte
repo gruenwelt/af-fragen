@@ -1,4 +1,5 @@
 <script lang="ts">
+ import QuestionAudio from './QuestionAudio.svelte';
  import { splitPath } from "$lib/config/seoConfig";
  import { language, topics, translations } from '$lib/stores/language';
   $: lines = $translations[q.number];
@@ -85,6 +86,12 @@
   {/if}
 
   {#if $language !== 'de' && lines?.[0]}<div lang={$language} dir={$language === 'ar' ? 'rtl' : 'ltr'} class="translation">{@html lines[0]}</div>{/if}
+  {#if pathname === '/fragen'}
+    {@const spoken = $language === 'en' ? 'en' : 'de'}
+    {#key q.number + spoken}
+      <QuestionAudio lang={spoken} id={q.number} />
+    {/key}
+  {/if}
   <div class="h-4"></div>
 
   <div class={

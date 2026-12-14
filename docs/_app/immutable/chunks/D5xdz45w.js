@@ -1,0 +1,1 @@
+import{K as e,L as t,M as n,R as r}from"./6X-KI54b.js";function i(i,a){var o=r(),s=e(o);n(s,()=>a.children),t(i,o)}export{i as t};
