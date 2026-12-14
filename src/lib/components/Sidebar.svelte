@@ -28,10 +28,10 @@
 </script>
 
 {#if mobile}
-  <div class="relative">
+  <div class="relative min-[861px]:contents">
     {#if isVisible}
       <div
-        class="fixed inset-0 z-30 bg-black/30 backdrop-blur-sm transition-opacity"
+        class="drawer-backdrop fixed inset-0 z-30 bg-black/30 backdrop-blur-sm transition-opacity"
         on:click={closeSidebar}
         on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && closeSidebar()}
         role="button"
@@ -142,5 +142,8 @@
   }
   :global(.sidebar-container::-webkit-scrollbar) {
     display: none;
+  }
+  @media (min-width: 861px) {
+    .drawer-backdrop { right: var(--pdf-width); z-index: 65; }
   }
 </style>

@@ -135,6 +135,10 @@ async function initializeState() {
 	// let isMobile = false;
 	let mobileReady = false;
 
+let pdfOpen = false;
+let drawerOpen = false;
+$: if (!pdfOpen || $isMobile) drawerOpen = false;
+
 let showSidebar = false; // initially false, triggered reactively later
 // Show sidebar only after filteredQuestions are rendered, and only on desktop
 $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$isMobile) {
@@ -173,14 +177,21 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 	<LoadingSpinner />
 {:else if headerReady}
 	<Calculator />
-	<PdfPanel title="Hilfsmittel" />
+	<PdfPanel title="Hilfsmittel" bind:open={pdfOpen} />
 	{#if !$isMobile && mobileReady}
 		<div class="flex max-w-5xl mx-auto p-4 gap-4 overflow-x-hidden flex-grow overflow-auto">
 			{#if Sidebar && showSidebar}
 				<svelte:component
 					this={Sidebar}
+					mobile={pdfOpen}
+					visible={drawerOpen}
+					on:toggle={() => (drawerOpen = !drawerOpen)}
+					on:close={() => (drawerOpen = false)}
 					{treeData}
-					on:sectionclick={(e) => handleSectionClick(e.detail)}
+					on:sectionclick={(e) => {
+						drawerOpen = false;
+						handleSectionClick(e.detail);
+					}}
 				/>
 			{/if}
 
@@ -238,7 +249,10 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 
 <style>
   @media (min-width: 861px) {
-    :global(main:has(.pdfpanel-overlay) .sidebar-container) { display: none; }
+    :global(main:has(.pdfpanel-overlay) .sidebar-container) {
+      width: min(22rem, 100vw - var(--pdf-width) - 48px);
+      z-index: 70;
+    }
     :global(main:has(.pdfpanel-overlay)) section { width: 100%; }
   }
   :global(html.dark ::-webkit-scrollbar) {
