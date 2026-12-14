@@ -1,6 +1,6 @@
 <script lang="ts">
  import Language from '$lib/components/Language.svelte';
- import { english } from '$lib/stores/language';
+ import { t } from '$lib/stores/language';
 import { exams, selectedExam } from '$lib/exams';
 import { base, page } from '$lib/routing';
 import { browser } from '$app/env';
@@ -87,16 +87,16 @@ const practice = [
 		<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navMainH}px;" bind:clientHeight={navMainH}></div>
 		<ul style="--gap:{gap}em">
 			<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
-				<a href={`${base}/${currentSearch}`}>{$english ? "Practice" : "Üben"}</a>
+				<a href={`${base}/${currentSearch}`}>{$t("Practice", "Üben")}</a>
 			</li>
 			<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
-				<a href={`${base}/fragen${currentSearch}`}>{$english ? "Questions" : "Fragen"}</a>
+				<a href={`${base}/fragen${currentSearch}`}>{$t("Questions", "Fragen")}</a>
 			</li>
 			<li aria-current={isExam ? 'page' : undefined}>
-				<a href={isExam ? $page.url.href : base + '/pruefung'}>{$english ? "Exam" : "Prüfung"}</a>
+				<a href={isExam ? $page.url.href : base + '/pruefung'}>{$t("Exam", "Prüfung")}</a>
 			</li>
 			<li aria-current={browser && currentPath === base + '/info' ? 'page' : undefined}>
-				<a href={`${base}/info${currentSearch}`}>Info</a>
+				<a href={`${base}/info${currentSearch}`}>{$t("Info")}</a>
 			</li>
 
 		</ul>
@@ -131,16 +131,16 @@ const practice = [
 						</li>
 					{/if}
 					<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
-						<a href={`${base}/${currentSearch}`}>{$english ? "Practice" : "Üben"}</a>
+						<a href={`${base}/${currentSearch}`}>{$t("Practice", "Üben")}</a>
 					</li>
 					<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
-						<a href={`${base}/fragen${currentSearch}`}>{$english ? "Questions" : "Fragen"}</a>
+						<a href={`${base}/fragen${currentSearch}`}>{$t("Questions", "Fragen")}</a>
 					</li>
 					<li aria-current={isExam ? 'page' : undefined}>
-						<a href={isExam ? $page.url.href : base + '/pruefung'}>{$english ? "Exam" : "Prüfung"}</a>
+						<a href={isExam ? $page.url.href : base + '/pruefung'}>{$t("Exam", "Prüfung")}</a>
 					</li>
 					<li aria-current={browser && currentPath === base + '/info' ? 'page' : undefined}>
-						<a href={`${base}/info${currentSearch}`}>Info</a>
+						<a href={`${base}/info${currentSearch}`}>{$t("Info")}</a>
 					</li>
 				</ul>
 			</nav>

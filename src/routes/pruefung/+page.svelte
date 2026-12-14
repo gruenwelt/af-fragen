@@ -1,5 +1,5 @@
 <script lang="ts">
- import { english, translations } from '$lib/stores/language';
+ import { language, t, translations } from '$lib/stores/language';
 	import { browser } from '$app/env';
 	import { isMobile } from '$lib/stores/device';
 	import ExamExit from '$lib/components/ExamExit.svelte';
@@ -18,7 +18,7 @@
 	import 'katex/dist/katex.min.css';
 
 	let names: Record<string,string>;
- $: names = $english ? {V:'Regulations', B:'Operating procedures', N:'Technical N', E:'Technical E', A:'Technical A'} : {
+ $: names = $language !== 'de' ? {V:$t("Regulations"), B:$t("Operating procedures"), N:$t("Technical N"), E:$t("Technical E"), A:$t("Technical A")} : {
 		V: 'Vorschriften',
 		B: 'Betriebliche Kenntnisse',
 		N: 'Technik N',
@@ -29,7 +29,7 @@
 	import { beforeNavigate } from '$app/navigation';
 	import { selectedExam } from '$lib/exams';
 	$: exam = selectedExam(browser ? $page.url.searchParams.get('exam') : null);
-	$: title = ($english ? (exam.key.length === 1 ? 'Class ' : 'Upgrade ') : exam.key.length === 1 ? 'Klasse ' : 'Zusatzprüfung ') + exam.label;
+	$: title = ($language !== 'de' ? (exam.key.length === 1 ? $t("Class") + " " : $t("Upgrade") + " ") : exam.key.length === 1 ? 'Klasse ' : 'Zusatzprüfung ') + exam.label;
 	beforeNavigate(({ from, to, cancel }) => {
 		if (
 			from?.url.href !== to?.url.href &&
@@ -175,21 +175,21 @@
 	{#if mode === 'setup'}
 		<div class="intro">
 			<h1>{title}</h1>
-			<p>{plan.length * 25} {$english ? "questions" : "Fragen"} · {plan.reduce((sum, key) => sum + minutes(key), 0)}{$english ? " minutes" : " Minuten"}</p>
+			<p>{plan.length * 25} {$t("questions", "Fragen")} · {plan.reduce((sum, key) => sum + minutes(key), 0)}{$language !== 'de' ? " " + $t("minutes") : " Minuten"}</p>
 		</div>
 		<article class="my-5 rounded-lg border border-gray-200 bg-white p-4 shadow-md">
 			{#each plan as key}
 				<div class="row">
-					<i>{key}</i><span class="flex-1">{names[key]}</span><span class="count">25 {$english ? "questions" : "Fragen"}</span><span>{minutes(key)} min</span>
+					<i>{key}</i><span class="flex-1">{names[key]}</span><span class="count">25 {$t("questions", "Fragen")}</span><span>{minutes(key)} min</span>
 				</div>
 			{/each}
-			<p>{$english ? "You need at least 19 out of 25 correct in each section. Results appear at the end." : "Mindestens 19 von 25 richtig pro Teil. Die Auswertung folgt am Schluss."}</p>
+			<p>{$t("You need at least 19 out of 25 correct in each section. Results appear at the end.", "Mindestens 19 von 25 richtig pro Teil. Die Auswertung folgt am Schluss.")}</p>
 		</article>
 		<StartButton
 			onStartSession={() => {
 				results = [];
 				start(plan);
-			}}>{$english ? "Start exam" : "Prüfung starten"}</StartButton
+			}}>{$t("Start exam", "Prüfung starten")}</StartButton
 		>
 	{:else if mode === 'exam'}
 		{#key current.number}
@@ -240,33 +240,33 @@
 		/>
 	{:else if mode === 'pause'}
 		<section>
-			<h2>{remaining === 0 ? ($english ? 'Time is up · ' : 'Zeit abgelaufen · ') : ''}{names[id]}{$english ? " submitted" : " abgegeben"}</h2>
+			<h2>{remaining === 0 ? ($language !== 'de' ? $t("Time is up ·") + " " : 'Zeit abgelaufen · ') : ''}{names[id]}{$language !== 'de' ? " " + $t("submitted") : " abgegeben"}</h2>
 			<p>
-				{$english ? "Next up" : "Als Nächstes folgt"} {names[parts[step + 1]]} {$english ? "with" : "mit"} {retries.find(r => r.id === parts[step + 1])?.items.length ?? 25} {$english ? "questions" : "Fragen"} in {minutes(parts[step + 1])}{$english ? " minutes" : " Minuten"}.
+				{$t("Next up", "Als Nächstes folgt")} {names[parts[step + 1]]} {$t("with", "mit")} {retries.find(r => r.id === parts[step + 1])?.items.length ?? 25} {$t("questions", "Fragen")} {$language === "de" || $language === "en" ? "in" : "·"} {minutes(parts[step + 1])}{$language !== 'de' ? " " + $t("minutes") : " Minuten"}.
 			</p>
 		</section>
 		<StartButton
 			onStartSession={() => {
 				step++;
 				begin();
-			}}>{$english ? "Start next section" : "Nächsten Teil starten"} →</StartButton
+			}}>{$t("Start next section", "Nächsten Teil starten")} →</StartButton
 		>
 	{:else if mode === 'results'}
-		<h1>{title} · {failed.length ? ($english ? 'Failed' : 'Nicht bestanden') : ($english ? 'Passed' : 'Bestanden')}</h1>
+		<h1>{title} · {failed.length ? ($t("Failed", 'Nicht bestanden')) : ($t("Passed", 'Bestanden'))}</h1>
 		{#if failed.length === 1 && failed[0].score >= 17}<p>
-				{$english ? "The chair may allow an oral re-examination." : "Eine mündliche Nachprüfung ist nach Entscheidung des Vorsitzes möglich."}
+				{$t("The chair may allow an oral re-examination.", "Eine mündliche Nachprüfung ist nach Entscheidung des Vorsitzes möglich.")}
 			</p>{/if}
 		<article class="my-5 rounded-lg border border-gray-200 bg-white p-4 shadow-md">
 			{#each results as r}
 				<details>
 					<summary
 						>{names[r.id]} · {r.score}/25 · {r.score >= 19
-							? ($english ? 'Passed' : 'Bestanden')
-							: ($english ? 'Failed' : 'Nicht bestanden')}</summary
+							? ($t("Passed", 'Bestanden'))
+							: ($t("Failed", 'Nicht bestanden'))}</summary
 					>
 					{#each r.items as q}
 						{#if missed(q)}
-							<h3>{q.number} · {@html q.questionHtml}</h3>{#if $english}<p>{@html $translations[q.number]?.[0] ?? ""}</p>{/if}
+							<h3>{q.number} · {@html q.questionHtml}</h3>{#if $language !== 'de'}<p dir="auto">{@html $translations[q.number]?.[0] ?? ""}</p>{/if}
 							{#if q.picture_question}<img
 									src={'/svgs-2x/' + q.picture_question + '.svg'}
 									alt="Abbildung"
@@ -274,7 +274,7 @@
 							{#each q.answers as a, j}
 								{#if j === q.pick || a.originalIndex === 0}
 									<p>
-										{j !== q.pick ? ($english ? 'Correct' : 'Richtig') : a.originalIndex === 0 ? ($english ? 'Your answer (correct)' : 'Deine Antwort (richtig)') : ($english ? 'Your answer' : 'Deine Antwort')} — {@html a.html ?? ''}{#if $english}<br/>{@html $translations[q.number]?.[a.originalIndex+1] ?? ''}{/if}
+										{j !== q.pick ? ($t("Correct", 'Richtig')) : a.originalIndex === 0 ? ($t("Your answer (correct)", 'Deine Antwort (richtig)')) : ($t("Your answer", 'Deine Antwort'))} — {@html a.html ?? ''}{#if $language !== 'de'}<br/><bdi>{@html $translations[q.number]?.[a.originalIndex+1] ?? ''}</bdi>{/if}
 									</p>
 									{#if a.picture}<img src={'/svgs-2x/' + a.picture + '.svg'} alt="Antwort" />{/if}
 								{/if}
@@ -289,9 +289,9 @@
 				onFinish={quitExam}
 			/>
 		</article>
-	{:else if mode === 'error'}<p>{$english ? "Could not load questions." : "Fragen konnten nicht geladen werden."}</p>
-		<button on:click={() => (mode = 'setup')}>{$english ? "Back" : "Zurück"}</button>
-	{:else}<p>{$english ? "Loading questions…" : "Fragen werden geladen …"}</p>{/if}
+	{:else if mode === 'error'}<p>{$t("Could not load questions.", "Fragen konnten nicht geladen werden.")}</p>
+		<button on:click={() => (mode = 'setup')}>{$t("Back", "Zurück")}</button>
+	{:else}<p>{$t("Loading questions…", "Fragen werden geladen …")}</p>{/if}
 </div>
 
 <style>

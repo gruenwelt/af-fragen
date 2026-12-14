@@ -1,5 +1,5 @@
 <script lang="ts">
- import { english } from '$lib/stores/language';
+ import { language, t } from '$lib/stores/language';
 	import { tick } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { isDarkMode } from '$lib/stores/theme';
@@ -131,7 +131,7 @@
 		bind:this={panel}
 		role="dialog"
 		tabindex="-1"
-		aria-label={$english ? "Calculator" : "Taschenrechner"}
+		aria-label={$t("Calculator", "Taschenrechner")}
 		class:night={$isDarkMode}
 		style:left={x + 'px'}
 		style:top={y + 'px'}
@@ -142,23 +142,23 @@
 			<button
 				class="handle"
 				bind:this={handle}
-				title={$english ? "Drag or use the arrow keys to move" : "Zum Verschieben ziehen oder Pfeiltasten verwenden"}
+				title={$t("Drag or use the arrow keys to move", "Zum Verschieben ziehen oder Pfeiltasten verwenden")}
 				on:pointerdown={start}
 				on:pointermove={(e) => {
 					if (handle.hasPointerCapture(e.pointerId)) move(e.clientX - dx, e.clientY - dy);
 				}}
 			>
-				<span aria-hidden="true">⠿</span> {$english ? "Calculator" : "Rechner"}
+				<span aria-hidden="true">⠿</span> {$t("Calculator", "Rechner")}
 			</button>
-			<button aria-label={$english ? "Close calculator" : "Rechner schließen"} on:click={toggle}>×</button>
+			<button aria-label={$t("Close calculator", "Rechner schließen")} on:click={toggle}>×</button>
 		</div>
 		<output
-			><small>{operator ? String(left).replace('.', $english ? '.' : ',') + ' ' + operator : ''}</small
-			>{$english ? (display === 'Fehler' ? 'Error' : display) : display.replace('.', ',')}</output
+			><small>{operator ? String(left).replace('.', $language !== 'de' ? '.' : ',') + ' ' + operator : ''}</small
+			>{$language !== 'de' ? (display === 'Fehler' ? $t("Error") : display) : display.replace('.', ',')}</output
 		>
 		<div class="keys">
 			{#each keys as key}
-				<button class:equals={key === '='} on:click={() => press(key)}>{$english && key === ',' ? '.' : key}</button>
+				<button class:equals={key === '='} on:click={() => press(key)}>{$language !== 'de' && key === ',' ? '.' : key}</button>
 			{/each}
 		</div>
 	</div>
@@ -167,8 +167,8 @@
 		bind:this={launcher}
 		class="launch"
 		class:night={$isDarkMode}
-		aria-label={$english ? "Open calculator" : "Rechner öffnen"}
-		title={$english ? "Calculator" : "Rechner"}
+		aria-label={$t("Open calculator", "Rechner öffnen")}
+		title={$t("Calculator", "Rechner")}
 		on:click={toggle}
 	>
 		<svg

@@ -1,17 +1,18 @@
 <script lang="ts">
-	import { english } from '$lib/stores/language';
+	import { language, languages, isLanguage } from '$lib/stores/language';
 	import { onMount } from 'svelte';
 	let expanded = false;
 	let root: HTMLDivElement;
 	let trigger: HTMLButtonElement;
 	onMount(() => {
 		try {
-			english.set(localStorage.getItem('funkfragen-preferred-language') === 'en');
+			const stored = localStorage.getItem('funkfragen-preferred-language');
+			language.set(isLanguage(stored) ? stored : 'de');
 		} catch {
-			english.set(false);
+			language.set('de');
 		}
-		return english.subscribe((value) => {
-			document.documentElement.lang = value ? 'en' : 'de';
+		return language.subscribe((value) => {
+			document.documentElement.lang = value;
 			try {
 				localStorage.setItem('funkfragen-preferred-language', document.documentElement.lang);
 			} catch {}
@@ -35,7 +36,7 @@
 	<button
 		bind:this={trigger}
 		aria-label="Sprache / Language"
-		title="Deutsch / English"
+		title="Sprache / Language"
 		aria-expanded={expanded}
 		on:click={() => (expanded = !expanded)}
 	>
@@ -47,14 +48,14 @@
 	</button>
 	{#if expanded}
 		<section class="rounded-xl bg-white shadow-lg dark:bg-[#1e1e1e]">
-			{#each ['Deutsch', 'English'] as label, index}
+			{#each languages as item}
 				<button
-					lang={index ? 'en' : 'de'}
-					aria-pressed={$english === Boolean(index)}
+					lang={item.code}
+					aria-pressed={$language === item.code}
 					on:click={() => {
-						english.set(Boolean(index));
+						language.set(item.code);
 						close();
-					}}>{label}</button
+					}}>{item.name}</button
 				>
 			{/each}
 		</section>
@@ -102,7 +103,9 @@
 		left: 0;
 		top: 100%;
 		padding: 6px;
-		width: 148px;
+		width: 158px;
+		max-height: calc(100dvh - 60px);
+		overflow-y: auto;
 	}
 	section button {
 		width: 100%;

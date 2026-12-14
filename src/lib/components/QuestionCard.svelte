@@ -1,9 +1,7 @@
 <script lang="ts">
- import { english } from '$lib/stores/language';
-  import topics from '$lib/data/topics-en.json';
-  import { translations } from '$lib/stores/language';
+ import { language, topics, translations } from '$lib/stores/language';
   $: lines = $translations[q.number];
-  const topic = (name:string, en:boolean) => en ? (topics as Record<string,string>)[name] ?? name : name;
+
   // Environment and routing imports
   import { browser } from '$app/env';
   import { page } from '$lib/routing';
@@ -85,11 +83,11 @@
     <div class="text-center">{@html decodeHtmlEntities(q.questionHtml ?? '')}</div>
   {/if}
 
-  {#if $english && lines?.[0]}<div lang="en" class="translation">{@html lines[0]}</div>{/if}
+  {#if $language !== 'de' && lines?.[0]}<div lang={$language} dir={$language === 'ar' ? 'rtl' : 'ltr'} class="translation">{@html lines[0]}</div>{/if}
   <div class="h-4"></div>
 
   <div class={
-    $english || (q && isLongAnswer(q)) || (!isDesktop && shuffledAnswers.some(ans => ans.picture))
+    $language !== 'de' || (q && isLongAnswer(q)) || (!isDesktop && shuffledAnswers.some(ans => ans.picture))
       ? "grid grid-cols-1 gap-3"
       : "grid grid-cols-2 gap-3"
   }>
@@ -146,15 +144,15 @@
         {:else}
           <div class="text-center">{@html decodeHtmlEntities(ans.html ?? '')}</div>
         {/if}
-        {#if $english && translated}
-          <div lang="en" class="translation">{@html translated}</div>
+        {#if $language !== 'de' && translated}
+          <div lang={$language} dir={$language === 'ar' ? 'rtl' : 'ltr'} class="translation">{@html translated}</div>
         {/if}
       </button>
     {/each}
   </div>
 
-  <footer lang={$english ? 'en':'de'} class="mt-4 text-[0.6rem] text-gray-500 italic text-center">
-    {q.number} – {topic(q.section1, $english)}; {topic(q.section2, $english)}; {topic(q.section3, $english)}
+  <footer lang={$language} class="mt-4 text-[0.6rem] text-gray-500 italic text-center">
+    {q.number} – {$topics[q.section1] ?? q.section1}; {$topics[q.section2] ?? q.section2}; {$topics[q.section3] ?? q.section3}
   </footer>
 </article>
 

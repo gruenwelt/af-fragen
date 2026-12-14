@@ -1,54 +1,54 @@
 <script lang="ts">
- import { english } from "$lib/stores/language";
+ import { language, t } from "$lib/stores/language";
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { exams } from '$lib/exams';
 	import { base } from '$lib/routing';
 </script>
 
 <SeoHead />
-{#if $english}
-<article lang="en" class="mx-auto w-full max-w-2xl self-start py-5">
+{#if $language !== 'de'}
+<article lang={$language} dir={$language === 'ar' ? 'rtl' : 'ltr'} class="mx-auto w-full max-w-2xl self-start py-5">
  <h1>Funkfragen</h1>
- <p class="text-center">Prepare for the German amateur radio exam for free.<br/>Test your knowledge with a timed mock exam.</p>
+ <p class="text-center">{$t("Prepare for the German amateur radio exam for free.")}<br/>{$t("Test your knowledge with a timed mock exam.")}</p>
  <div class="my-5 space-y-4 rounded-lg border border-gray-200 bg-white p-5 shadow-md">
-  <p><a href={base + '/'}>Practice</a> – Choose a section and practise with 25, 100 or 200 randomly selected questions.</p>
-  <p><a href={base + '/fragen'}>Questions</a> – Browse the catalogue or choose a topic from the sidebar. The first answer is always correct here.</p>
-  <p><a href={base + '/pruefung'}>Exam</a> – Take a timed mock exam. You need <strong>19 out of 25</strong> correct answers in each section to pass.</p>
+  <p><a href={base + '/'}>{$t("Practice")}</a>{" " + $t("– Choose a section and practise with 25, 100 or 200 randomly selected questions.")}</p>
+  <p><a href={base + '/fragen'}>{$t("Questions")}</a>{" " + $t("– Browse the catalogue or choose a topic from the sidebar. The first answer is always correct here.")}</p>
+  <p><a href={base + '/pruefung'}>{$t("Exam")}</a>{" " + $t("– Take a timed mock exam. You need 19 out of 25 correct answers in each section to pass.")}</p>
  </div>
- <p>English translations are machine-generated study aids. Refer to the German text for the original wording.</p>
+ <p>{$t("Translations are machine-generated study aids. Refer to the German text for the original wording.")}</p>
  <details>
-  <summary>Licence classes and exam sections</summary>
-  <p>V covers regulations and B covers operating procedures. N, E and A are technical sections. For an upgrade, you only take the additional technical sections.</p>
+  <summary>{$t("Licence classes and exam sections")}</summary>
+  <p>{$t("V covers regulations and B covers operating procedures. N, E and A are technical sections. For an upgrade, you only take the additional technical sections.")}</p>
   <ul>{#each exams as exam}
-   <li><a href={base + '/pruefung?exam=' + exam.key}>{exam.key.length === 1 ? 'Class' : 'Upgrade'} {exam.label}</a>
-   <span>{exam.sections.split('').join(', ')}</span><span>{exam.sections.length * 25} questions</span></li>
+   <li><a href={base + '/pruefung?exam=' + exam.key}>{exam.key.length === 1 ? $t("Class") : $t("Upgrade")} {exam.label}</a>
+   <span>{exam.sections.split('').join(', ')}</span><span>{exam.sections.length * 25} {$t("questions")}</span></li>
   {/each}</ul>
  </details>
  <details>
-  <summary>Time limits and results</summary>
-  <p>Once you start the exam, you have 45 minutes per section, or 60 minutes for Technical A. Use the arrows to revisit questions and change answers.</p>
-  <p>Choose the red cross to submit a section or quit the exam. Each section is submitted automatically when time runs out.</p>
-  <p>After the final section, expand each result to see the solutions. “Retry mistakes” covers incorrect and skipped questions.</p>
+  <summary>{$t("Time limits and results")}</summary>
+  <p>{$t("Once you start the exam, you have 45 minutes per section, or 60 minutes for Technical A. Use the arrows to revisit questions and change answers.")}</p>
+  <p>{$t("Choose the red cross to submit a section or quit the exam. Each section is submitted automatically when time runs out.")}</p>
+  <p>{$t("After the final section, expand each result to see the solutions. “Retry mistakes” covers incorrect and skipped questions.")}</p>
  </details>
  <details>
-  <summary>Using the app offline</summary>
-  <p>Open Funkfragen online and wait for the content to load. Select English while online to load translations. Reconnect for updates.</p>
-  <p><strong>Phone</strong> – Choose “Add to Home Screen” in your browser and open the app once while online.</p>
-  <p><strong>Computer</strong> – Click the install icon in Chrome’s address bar.</p>
+  <summary>{$t("Using the app offline")}</summary>
+  <p>{$t("Open Funkfragen online and wait for the content to load. Select your language while online to load translations. Reconnect for updates.")}</p>
+  <p><strong>{$t("Phone")}</strong>{" " + $t("– Choose “Add to Home Screen” in your browser and open the app once while online.")}</p>
+  <p><strong>{$t("Computer")}</strong>{" " + $t("– Click the install icon in Chrome’s address bar.")}</p>
  </details>
  <details>
-  <summary>Question bank and study aids</summary>
-  <p>The questions come from the <a href="https://www.bundesnetzagentur.de/amateurfunk">Federal Network Agency</a> catalogue (third edition, March 2024), under the <a href="https://www.govdata.de/dl-de/by-2-0">Data Licence Germany – Attribution 2.0</a>. English translations have been added.</p>
-  <p>The official exam may use different wording. Answer order is randomised.</p>
-  <p>A formula sheet is provided for technical sections. You may bring a non-programmable calculator without text storage.</p>
-  <p><a href="https://www.darc.de/einsteiger/amateurfunkausbildung/#c37989">DARC</a> explains the exam process. Find lessons at <a href="https://www.50ohm.de/">50Ohm.de</a>.</p>
+  <summary>{$t("Question bank and study aids")}</summary>
+  <p>{$t("The questions come from the") + " "}<a href="https://www.bundesnetzagentur.de/amateurfunk">{$t("Federal Network Agency")}</a>{" " + $t("catalogue (third edition, March 2024), under the") + " "}<a href="https://www.govdata.de/dl-de/by-2-0">{$t("Data Licence Germany – Attribution 2.0")}</a>{$t(". Translations have been added.")}</p>
+  <p>{$t("The official exam may use different wording. Answer order is randomised.")}</p>
+  <p>{$t("A formula sheet is provided for technical sections. You may bring a non-programmable calculator without text storage.")}</p>
+  <p><a href="https://www.darc.de/einsteiger/amateurfunkausbildung/#c37989">DARC</a>{" " + $t("explains the exam process. Find lessons at") + " "}<a href="https://www.50ohm.de/">50Ohm.de</a>.</p>
  </details>
  <section>
-  <h2 class="py-4 font-semibold">About Funkfragen and privacy</h2>
-  <p>Funkfragen is an independent open-source project by <a href="https://www.linkedin.com/in/gw10/">Puneet P.</a> The <a href="https://github.com/gruenwelt/af-fragen">source code</a> is available on GitHub.</p>
-  <p>Thanks to <a href="https://www.afup.a36.de/">Junghard, DF1IAV</a> and <a href="https://www.youtube.com/@ArthurKonze">Arthur Konze</a> for their suggestions.</p>
-  <p>Funkfragen uses Umami Analytics for anonymous, cookie-free usage statistics.</p>
-  <p>Funkfragen is independent of the Federal Network Agency and DARC. We cannot guarantee that the information is accurate, complete or up to date. Use it at your own risk.</p>
+  <h2 class="py-4 font-semibold">{$t("About Funkfragen and privacy")}</h2>
+  <p>{$t("Funkfragen is an independent open-source project by") + " "}<a href="https://www.linkedin.com/in/gw10/">Puneet P.</a>{" " + $t("The") + " "}<a href="https://github.com/gruenwelt/af-fragen">{$t("source code")}</a>{" " + $t("is available on GitHub.")}</p>
+  <p>{$t("Thanks to") + " "}<a href="https://www.afup.a36.de/">Junghard, DF1IAV</a>{" " + $t("and") + " "}<a href="https://www.youtube.com/@ArthurKonze">Arthur Konze</a>{" " + $t("for their suggestions.")}</p>
+  <p>{$t("Funkfragen uses Umami Analytics for anonymous, cookie-free usage statistics.")}</p>
+  <p>{$t("Funkfragen is independent of the Federal Network Agency and DARC. We cannot guarantee that the information is accurate, complete or up to date. Use it at your own risk.")}</p>
  </section>
 </article>
 {:else}
