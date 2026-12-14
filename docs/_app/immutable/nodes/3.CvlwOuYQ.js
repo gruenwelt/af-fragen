@@ -1,1 +1,0 @@
-import{t as e}from"../chunks/P3Pd_6ND.js";import{t}from"../chunks/DRmRj3Ij.js";var n=e({prerender:()=>!0});export{t as component,n as universal};

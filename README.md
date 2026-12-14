@@ -62,9 +62,9 @@ npm run preview -- --host 0.0.0.0
 ## Übersetzungen
 
 Deutsch bleibt die Ausgangssprache. Die Lernhilfen in Türkisch, Arabisch, Ukrainisch,
-Russisch und Polnisch wurden aus der englischen Fassung mit lokalen Modellen von
+Russisch, Polnisch, Spanisch, Italienisch, Rumänisch, Französisch und vereinfachtem Chinesisch wurden aus der englischen Fassung mit lokalen Modellen von
 [Argos Translate](https://github.com/argosopentech/argospm-index) erstellt und teilweise
-manuell korrigiert. Maßgeblich ist der deutsche Fragenkatalog. Für Polnisch wurde ein
+manuell korrigiert. Maßgeblich ist der deutsche Fragenkatalog. Für Polnisch, Französisch, Rumänisch und Chinesisch wurde jeweils ein
 [OPUS-MT-Modell](https://github.com/Helsinki-NLP/Opus-MT) von Jörg Tiedemann und
 Santhosh Thottingal ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) verwendet.
 

@@ -1,3 +1,4 @@
+import { codes, routes, localPath } from './src/lib/config/seoConfig';
 import options from './kit-options.js';
 import { VitePWA } from 'vite-plugin-pwa';
 import devtoolsJson from 'vite-plugin-devtools-json';
@@ -21,7 +22,9 @@ export default defineConfig({
 				globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}'],
 				navigateFallback: '/offline.html',
 				// SvelteKit emits route HTML after Workbox scans the assets.
-				additionalManifestEntries: ['/', '/fragen', '/pruefung', '/info'].map((url) => ({ url, revision })),
+				additionalManifestEntries: codes.flatMap(code =>
+					routes.map(route => ({ url: localPath(code, route), revision }))
+				),
 				ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^exam$/, /^class$/],
 				runtimeCaching: [
 					{

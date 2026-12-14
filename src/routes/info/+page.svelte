@@ -2,7 +2,8 @@
  import { language, t } from "$lib/stores/language";
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { exams } from '$lib/exams';
-	import { base } from '$lib/routing';
+	import { localPath } from '$lib/config/seoConfig';
+	$: base = localPath($language, '');
 </script>
 
 <SeoHead />

@@ -1,0 +1,254 @@
+{
+  "de": {
+    "locale": "de_DE",
+    "pages": {
+      "/": {
+        "title": "Amateurfunkprüfung online üben · Funkfragen",
+        "description": "Bereite dich kostenlos auf die deutsche Amateurfunkprüfung der Klassen N, E und A vor. Übe mit offiziellen Fragen und überprüfe deine Antworten."
+      },
+      "/fragen": {
+        "title": "Fragenkatalog zur Amateurfunkprüfung · Funkfragen",
+        "description": "Durchsuche die offiziellen Prüfungsfragen mit Lösungen nach Thema, von Technik bis Betrieb und Vorschriften."
+      },
+      "/pruefung": {
+        "title": "Amateurfunkprüfung simulieren · Funkfragen",
+        "description": "Teste dein Wissen unter Zeitdruck und sieh für jeden Prüfungsteil, welche Fragen du wiederholen solltest."
+      },
+      "/info": {
+        "title": "Amateurfunkprüfung und Lernhilfen · Funkfragen",
+        "description": "Erfahre, wie die Prüfung aufgebaut ist, welche Hilfsmittel erlaubt sind und wie du offline lernst."
+      }
+    }
+  },
+  "en": {
+    "locale": "en_GB",
+    "pages": {
+      "/": {
+        "title": "German amateur radio exam practice · Funkfragen",
+        "description": "Prepare for Germany’s class N, E and A amateur radio exams for free. Practise with official German questions and English translations."
+      },
+      "/fragen": {
+        "title": "German amateur radio question bank · Funkfragen",
+        "description": "Browse official questions and answers by topic in German and English, covering radio technology, operating procedures and regulations."
+      },
+      "/pruefung": {
+        "title": "German amateur radio mock exam · Funkfragen",
+        "description": "Take a timed practice exam for class N, E or A and review your mistakes in each section with English translations."
+      },
+      "/info": {
+        "title": "German amateur radio exam guide · Funkfragen",
+        "description": "Learn how the exam works, which study aids are allowed and how to practise offline with Funkfragen."
+      }
+    }
+  },
+  "es": {
+    "locale": "es_ES",
+    "pages": {
+      "/": {
+        "title": "Prepara el examen de radioaficionado en Alemania · Funkfragen",
+        "description": "Practica gratis para las clases N, E y A con preguntas oficiales en alemán y traducciones al español."
+      },
+      "/fragen": {
+        "title": "Preguntas del examen alemán de radioaficionado · Funkfragen",
+        "description": "Consulta preguntas y respuestas por tema en alemán y español sobre técnica, operación y normativa."
+      },
+      "/pruefung": {
+        "title": "Simulacro de examen de radioaficionado · Funkfragen",
+        "description": "Haz una prueba cronometrada para las clases N, E o A en Alemania y repasa los errores de cada sección en español."
+      },
+      "/info": {
+        "title": "Guía del examen alemán de radioaficionado · Funkfragen",
+        "description": "Descubre cómo se organiza el examen, qué materiales se permiten y cómo estudiar sin conexión."
+      }
+    }
+  },
+  "fr": {
+    "locale": "fr_FR",
+    "pages": {
+      "/": {
+        "title": "Préparer l’examen radioamateur allemand · Funkfragen",
+        "description": "Entraînez-vous gratuitement pour les classes N, E et A avec les questions officielles allemandes traduites en français."
+      },
+      "/fragen": {
+        "title": "Questions de l’examen radioamateur allemand · Funkfragen",
+        "description": "Consultez les questions et réponses en allemand et en français par thème, de la technique à la réglementation."
+      },
+      "/pruefung": {
+        "title": "Examen blanc de radioamateur en Allemagne · Funkfragen",
+        "description": "Passez une épreuve chronométrée de classe N, E ou A et révisez vos erreurs en français pour chaque partie."
+      },
+      "/info": {
+        "title": "Guide de l’examen radioamateur allemand · Funkfragen",
+        "description": "Découvrez les épreuves, les aides autorisées et la marche à suivre pour réviser hors connexion."
+      }
+    }
+  },
+  "it": {
+    "locale": "it_IT",
+    "pages": {
+      "/": {
+        "title": "Preparazione all’esame di radioamatore in Germania · Funkfragen",
+        "description": "Esercitati gratis per le classi N, E e A con le domande ufficiali tedesche tradotte in italiano."
+      },
+      "/fragen": {
+        "title": "Domande dell’esame tedesco di radioamatore · Funkfragen",
+        "description": "Consulta domande e risposte in tedesco e italiano per argomento, dalla tecnica alle procedure operative e alla normativa."
+      },
+      "/pruefung": {
+        "title": "Simulazione dell’esame di radioamatore · Funkfragen",
+        "description": "Prova l’esame tedesco a tempo per la classe N, E o A e rivedi gli errori di ogni sezione in italiano."
+      },
+      "/info": {
+        "title": "Guida all’esame tedesco di radioamatore · Funkfragen",
+        "description": "Scopri come si svolge l’esame, quali strumenti sono ammessi e come studiare offline."
+      }
+    }
+  },
+  "pl": {
+    "locale": "pl_PL",
+    "pages": {
+      "/": {
+        "title": "Niemiecki egzamin krótkofalarski – ćwiczenia · Funkfragen",
+        "description": "Przygotuj się bezpłatnie do egzaminu klas N, E i A w Niemczech. Ćwicz z oficjalnymi pytaniami po niemiecku i polskimi tłumaczeniami."
+      },
+      "/fragen": {
+        "title": "Pytania na niemiecki egzamin krótkofalarski · Funkfragen",
+        "description": "Przeglądaj pytania i odpowiedzi po polsku i niemiecku według tematów z techniki, obsługi radiostacji i przepisów."
+      },
+      "/pruefung": {
+        "title": "Próbny egzamin krótkofalarski w Niemczech · Funkfragen",
+        "description": "Rozwiąż test na czas dla klasy N, E lub A i sprawdź błędy w każdej części po polsku."
+      },
+      "/info": {
+        "title": "Poradnik do niemieckiego egzaminu krótkofalarskiego · Funkfragen",
+        "description": "Poznaj zasady egzaminu, dozwolone pomoce i sposób nauki bez dostępu do internetu."
+      }
+    }
+  },
+  "ro": {
+    "locale": "ro_RO",
+    "pages": {
+      "/": {
+        "title": "Pregătire pentru examenul de radioamator din Germania · Funkfragen",
+        "description": "Exersează gratuit pentru clasele N, E și A cu întrebări oficiale în germană și traduceri în română."
+      },
+      "/fragen": {
+        "title": "Întrebări pentru examenul german de radioamator · Funkfragen",
+        "description": "Consultă întrebările și răspunsurile în română și germană pe teme de tehnică, operare și reglementări."
+      },
+      "/pruefung": {
+        "title": "Simularea examenului de radioamator din Germania · Funkfragen",
+        "description": "Rezolvă un test cronometrat pentru clasa N, E sau A și verifică în română greșelile din fiecare probă."
+      },
+      "/info": {
+        "title": "Ghid pentru examenul german de radioamator · Funkfragen",
+        "description": "Află cum se desfășoară examenul, ce materiale sunt permise și cum poți învăța offline."
+      }
+    }
+  },
+  "tr": {
+    "locale": "tr_TR",
+    "pages": {
+      "/": {
+        "title": "Almanya amatör telsizcilik sınavına hazırlık · Funkfragen",
+        "description": "Almanya’da N, E ve A sınıfı sınavlarına resmî Almanca sorular ve Türkçe çevirileriyle ücretsiz hazırlanın."
+      },
+      "/fragen": {
+        "title": "Almanya amatör telsizcilik sınav soruları · Funkfragen",
+        "description": "Teknik, işletme ve mevzuat konularındaki soru ve cevapları Almanca ve Türkçe inceleyin."
+      },
+      "/pruefung": {
+        "title": "Amatör telsizcilik deneme sınavı · Funkfragen",
+        "description": "Almanya’da N, E veya A sınıfı için süreli deneme sınavına girin ve her bölümdeki hatalarınızı Türkçe inceleyin."
+      },
+      "/info": {
+        "title": "Almanya amatör telsizcilik sınav rehberi · Funkfragen",
+        "description": "Sınav bölümlerini, izin verilen yardımcı araçları ve çevrimdışı çalışma yöntemlerini öğrenin."
+      }
+    }
+  },
+  "ru": {
+    "locale": "ru_RU",
+    "pages": {
+      "/": {
+        "title": "Подготовка к радиолюбительскому экзамену в Германии · Funkfragen",
+        "description": "Бесплатно готовьтесь к экзамену на классы N, E и A по официальным немецким вопросам с переводом на русский язык."
+      },
+      "/fragen": {
+        "title": "Вопросы радиолюбительского экзамена в Германии · Funkfragen",
+        "description": "Изучайте вопросы и ответы на немецком и русском языках по темам техники, радиообмена и правил радиосвязи."
+      },
+      "/pruefung": {
+        "title": "Пробный экзамен радиолюбителя в Германии · Funkfragen",
+        "description": "Пройдите тест на время для класса N, E или A и разберите ошибки в каждом разделе на русском языке."
+      },
+      "/info": {
+        "title": "Как проходит радиолюбительский экзамен в Германии · Funkfragen",
+        "description": "Узнайте, из каких частей состоит экзамен, чем можно пользоваться и как заниматься без интернета."
+      }
+    }
+  },
+  "uk": {
+    "locale": "uk_UA",
+    "pages": {
+      "/": {
+        "title": "Підготовка до радіоаматорського іспиту в Німеччині · Funkfragen",
+        "description": "Готуйтеся безкоштовно до іспиту на класи N, E та A за офіційними німецькими запитаннями з українським перекладом."
+      },
+      "/fragen": {
+        "title": "Запитання радіоаматорського іспиту в Німеччині · Funkfragen",
+        "description": "Переглядайте запитання та відповіді німецькою й українською за темами техніки, радіообміну та правил зв’язку."
+      },
+      "/pruefung": {
+        "title": "Пробний іспит радіоаматора в Німеччині · Funkfragen",
+        "description": "Пройдіть тест на час для класу N, E або A та розберіть помилки в кожному розділі українською."
+      },
+      "/info": {
+        "title": "Як проходить радіоаматорський іспит у Німеччині · Funkfragen",
+        "description": "Дізнайтеся про складові іспиту, дозволені засоби та навчання без доступу до інтернету."
+      }
+    }
+  },
+  "ar": {
+    "locale": "ar_AR",
+    "pages": {
+      "/": {
+        "title": "الاستعداد لامتحان هواة الراديو في ألمانيا · Funkfragen",
+        "description": "تدرّب مجانًا لامتحانات الفئات N وE وA باستخدام الأسئلة الرسمية الألمانية وترجمتها العربية."
+      },
+      "/fragen": {
+        "title": "أسئلة امتحان هواة الراديو في ألمانيا · Funkfragen",
+        "description": "تصفّح الأسئلة والأجوبة بالألمانية والعربية حسب الموضوع في التقنية والتشغيل واللوائح."
+      },
+      "/pruefung": {
+        "title": "امتحان تجريبي لهواة الراديو في ألمانيا · Funkfragen",
+        "description": "اختبر معلوماتك ضمن وقت محدد للفئة N أو E أو A وراجع أخطاء كل قسم بالعربية."
+      },
+      "/info": {
+        "title": "دليل امتحان هواة الراديو في ألمانيا · Funkfragen",
+        "description": "تعرّف على أقسام الامتحان والأدوات المسموح بها وكيفية الدراسة دون اتصال بالإنترنت."
+      }
+    }
+  },
+  "zh": {
+    "locale": "zh_CN",
+    "pages": {
+      "/": {
+        "title": "德国业余无线电考试在线练习 · Funkfragen",
+        "description": "免费备考德国 N、E 和 A 类业余无线电考试，使用官方德语试题和简体中文翻译进行练习。"
+      },
+      "/fragen": {
+        "title": "德国业余无线电考试题库 · Funkfragen",
+        "description": "按主题查阅德中双语试题和答案，涵盖无线电技术、操作规程和法规。"
+      },
+      "/pruefung": {
+        "title": "德国业余无线电模拟考试 · Funkfragen",
+        "description": "参加 N、E 或 A 类限时模拟考试，查看各部分成绩并用中文复习错题。"
+      },
+      "/info": {
+        "title": "德国业余无线电考试指南 · Funkfragen",
+        "description": "了解考试各部分的内容、允许使用的辅助工具以及如何离线学习。"
+      }
+    }
+  }
+}

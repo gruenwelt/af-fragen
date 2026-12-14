@@ -1,4 +1,6 @@
 <script lang="ts">
+ import SeoHead from "$lib/components/SeoHead.svelte";
+
  import { language, t, translations } from '$lib/stores/language';
 	import { browser } from '$app/env';
 	import { isMobile } from '$lib/stores/device';
@@ -170,7 +172,7 @@
 	onDestroy(() => clearInterval(clock));
 </script>
 
-<svelte:head><title>Prüfungssimulation · Funkfragen</title></svelte:head>
+<SeoHead />
 <div class="exam" class:active={mode === 'exam'} bind:this={root}>
 	{#if mode === 'setup'}
 		<div class="intro">

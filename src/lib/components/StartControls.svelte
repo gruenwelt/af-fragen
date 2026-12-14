@@ -8,7 +8,7 @@
   export let onStartSession: () => void;
 </script>
 
-<div class="w-screen flex justify-center items-center min-h-screen">
+<div class="w-full flex justify-center items-center">
   <div class="flex flex-col items-center text-center gap-6">
     <div class="flex gap-4">
       {#each [25, 100, 200] as limit}

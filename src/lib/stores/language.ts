@@ -4,11 +4,18 @@ import messages from '$lib/data/messages.json';
 export const languages = [
 	{ code: 'de', name: 'Deutsch' },
 	{ code: 'en', name: 'English' },
-	{ code: 'tr', name: 'Türkçe' },
-	{ code: 'ar', name: 'العربية' },
-	{ code: 'uk', name: 'Українська' },
-	{ code: 'ru', name: 'Русский' },
-	{ code: 'pl', name: 'Polski' }
+	...([
+		{ code: 'es', name: 'Español' },
+		{ code: 'fr', name: 'Français' },
+		{ code: 'it', name: 'Italiano' },
+		{ code: 'pl', name: 'Polski' },
+		{ code: 'ro', name: 'Română' },
+		{ code: 'tr', name: 'Türkçe' },
+		{ code: 'ru', name: 'Русский' },
+		{ code: 'uk', name: 'Українська' },
+		{ code: 'ar', name: 'العربية' },
+		{ code: 'zh', name: '简体中文' }
+	] as const).slice().sort((a, b) => a.name.localeCompare(b.name, 'de'))
 ] as const;
 
 type Language = (typeof languages)[number]['code'];

@@ -1,4 +1,5 @@
 <script lang="ts">
+ import { splitPath } from "$lib/config/seoConfig";
  import { language, topics, translations } from '$lib/stores/language';
   $: lines = $translations[q.number];
 
@@ -20,7 +21,7 @@
   export let onSelect: (idx: number) => void = () => {}; // Answer selection handler
 
   // Determine if we are in "Üben" mode (shuffle answers) or "Fragen" mode (preserve order)
-  const pathname = get(page).url.pathname;
+  const pathname = splitPath(get(page).url.pathname).route;
   const shuffleAnswers = !pathname.startsWith('/fragen');
 
   // Device size detection (desktop vs mobile)

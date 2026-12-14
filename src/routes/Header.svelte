@@ -1,6 +1,7 @@
 <script lang="ts">
+ import { localPath, splitPath } from "$lib/config/seoConfig";
  import Language from '$lib/components/Language.svelte';
- import { t } from '$lib/stores/language';
+ import { language, t } from '$lib/stores/language';
 import { exams, selectedExam } from '$lib/exams';
 import { base, page } from '$lib/routing';
 import { browser } from '$app/env';
@@ -25,11 +26,12 @@ let currentSearch = '';
 let currentPath = '';
 let selectedClass = '';
 
+$: navBase = base + localPath($language, '');
 $: isExam = currentPath === base + '/pruefung';
 $: exam = selectedExam(browser ? $page.url.searchParams.get('exam') : null);
 $: currentSearch = browser && !isExam ? $page.url.search : '';
 $: if (isExam) showPopup = true;
-$: currentPath = browser ? $page.url.pathname : '';
+$: currentPath = browser ? splitPath($page.url.pathname).route : '';
 $: selectedClass = browser ? new URLSearchParams(currentSearch).get('class') ?? 'V' : 'V';
 $: isInfoPage = browser && currentPath === base + '/info';
 $: $sessionStarted;
@@ -58,7 +60,7 @@ const practice = [
    {#if !isExam && $sessionStarted && !active}
     <span class="opacity-50 cursor-not-allowed flex h-full items-center font-bold text-[0.8rem] uppercase tracking-wider">{option.label}</span>
    {:else}
-    <a href={currentPath + '?' + (isExam ? 'exam' : 'class') + '=' + option.key}>{option.label}</a>
+    <a href={navBase + currentPath + '?' + (isExam ? 'exam' : 'class') + '=' + option.key}>{option.label}</a>
    {/if}
   </li>
  {/each}
@@ -87,16 +89,16 @@ const practice = [
 		<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navMainH}px;" bind:clientHeight={navMainH}></div>
 		<ul style="--gap:{gap}em">
 			<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
-				<a href={`${base}/${currentSearch}`}>{$t("Practice", "Üben")}</a>
+				<a href={`${navBase}/${currentSearch}`}>{$t("Practice", "Üben")}</a>
 			</li>
 			<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
-				<a href={`${base}/fragen${currentSearch}`}>{$t("Questions", "Fragen")}</a>
+				<a href={`${navBase}/fragen${currentSearch}`}>{$t("Questions", "Fragen")}</a>
 			</li>
 			<li aria-current={isExam ? 'page' : undefined}>
-				<a href={isExam ? $page.url.href : base + '/pruefung'}>{$t("Exam", "Prüfung")}</a>
+				<a href={isExam ? $page.url.href : navBase + '/pruefung'}>{$t("Exam", "Prüfung")}</a>
 			</li>
 			<li aria-current={browser && currentPath === base + '/info' ? 'page' : undefined}>
-				<a href={`${base}/info${currentSearch}`}>{$t("Info")}</a>
+				<a href={`${navBase}/info${currentSearch}`}>{$t("Info")}</a>
 			</li>
 
 		</ul>
@@ -131,16 +133,16 @@ const practice = [
 						</li>
 					{/if}
 					<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
-						<a href={`${base}/${currentSearch}`}>{$t("Practice", "Üben")}</a>
+						<a href={`${navBase}/${currentSearch}`}>{$t("Practice", "Üben")}</a>
 					</li>
 					<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
-						<a href={`${base}/fragen${currentSearch}`}>{$t("Questions", "Fragen")}</a>
+						<a href={`${navBase}/fragen${currentSearch}`}>{$t("Questions", "Fragen")}</a>
 					</li>
 					<li aria-current={isExam ? 'page' : undefined}>
-						<a href={isExam ? $page.url.href : base + '/pruefung'}>{$t("Exam", "Prüfung")}</a>
+						<a href={isExam ? $page.url.href : navBase + '/pruefung'}>{$t("Exam", "Prüfung")}</a>
 					</li>
 					<li aria-current={browser && currentPath === base + '/info' ? 'page' : undefined}>
-						<a href={`${base}/info${currentSearch}`}>{$t("Info")}</a>
+						<a href={`${navBase}/info${currentSearch}`}>{$t("Info")}</a>
 					</li>
 				</ul>
 			</nav>

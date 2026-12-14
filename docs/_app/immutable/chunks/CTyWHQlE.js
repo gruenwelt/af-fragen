@@ -1,0 +1,1 @@
+import{G as e,I as t,L as n,j as r}from"./BEM161RO.js";function i(i,a){var o=n(),s=e(o);r(s,()=>a.children),t(i,o)}export{i as t};

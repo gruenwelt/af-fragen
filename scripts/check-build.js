@@ -28,7 +28,8 @@ for (const [locale, labels] of Object.entries(messages)) {
 	for (const [id, lines] of Object.entries(questions)) {
 		assert.equal(lines.length, 5, locale + ' ' + id);
 		for (const [i, line] of lines.entries()) {
-			assert.equal(Boolean(line), Boolean(english[id][i]), locale + ' ' + id + ' ' + i);
+			// A word identical in English and German (e.g. Gold) can need translation elsewhere.
+			assert(typeof line === "string" && (line.trim() || !english[id][i]), locale + ' ' + id + ' ' + i);
 			assert.doesNotMatch(line, /<(?:script|iframe|img|object|embed)\b/i);
 		}
 	}
@@ -41,5 +42,25 @@ for (const locale of ['en', ...Object.keys(messages)]) {
 		if (english[id][0].includes('<u>')) {
 			assert.match(lines[0], /<u>[^<]+<\/u>/, locale + ' ' + id);
 		}
+	}
+}
+
+const sitemap = read('sitemap.xml');
+const locales = ['de', 'en', ...Object.keys(messages)];
+for (const code of locales) {
+	for (const route of ['/', '/fragen', '/pruefung', '/info']) {
+		const path = (code === 'de' ? '' : '/' + code) + route;
+		const url = 'https://funkfragen.de' + path;
+		const html = read(path.slice(1) + (route === '/' ? 'index' : '') + '.html');
+		assert(sitemap.includes('<loc>' + url + '</loc>'), path);
+		assert(worker.includes('"' + path + '"'), path);
+		assert(html.includes('<html lang="' + code + '"'), path);
+		assert(html.includes('rel="canonical" href="' + url + '"'), path);
+		assert.equal(html.match(/<title\b/g)?.length, 1, path);
+		assert.equal(html.match(/name="description"/g)?.length, 1, path);
+		for (const lang of [...locales, 'x-default']) assert(html.includes('hreflang="' + lang + '"'), path);
+		const schema = JSON.parse(html.match(/type="application\/ld\+json">(.+?)<\/script>/)[1]);
+		assert.equal(schema.inLanguage, code);
+		assert.equal(schema.url, url);
 	}
 }

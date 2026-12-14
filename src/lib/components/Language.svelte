@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { language, languages, isLanguage } from '$lib/stores/language';
+	import { splitPath, localPath } from '$lib/config/seoConfig';
+	import { replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	let expanded = false;
 	let root: HTMLDivElement;
@@ -13,6 +16,9 @@
 	}
 	function selectLanguage(code: (typeof languages)[number]['code']) {
 		language.set(code);
+		const url = new URL(page.url.href);
+		url.pathname = localPath(code, splitPath(url.pathname).route);
+		replaceState(url, page.state);
 		try {
 			localStorage.setItem(preference, code);
 		} catch {}
@@ -24,7 +30,7 @@
 			const legacy = localStorage.getItem('funkfragen-preferred-language');
 			if (!choice && legacy !== 'de' && isLanguage(legacy)) choice = legacy;
 		} catch {}
-		language.set(isLanguage(choice) ? choice : systemLanguage());
+		language.set(splitPath(location.pathname).code ?? (isLanguage(choice) ? choice : systemLanguage()));
 		return language.subscribe((code) => {
 			document.documentElement.lang = code;
 		});
