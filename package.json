@@ -17,7 +17,7 @@
 		"deploy": "npm run build && node scripts/stage-pages.js"
 	},
 	"devDependencies": {
-		"@eslint/compat": "^1.2.5",
+		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
 		"@fontsource/fira-mono": "^5.0.0",
 		"@fontsource/inter": "^5.0.0",
@@ -29,7 +29,7 @@
 		"@tailwindcss/typography": "^0.5.16",
 		"@tailwindcss/vite": "^4.3.3",
 		"@types/node": "^24.19.5",
-		"eslint": "^9.18.0",
+		"eslint": "^10.0.1",
 		"eslint-config-prettier": "^10.0.1",
 		"eslint-plugin-svelte": "^3.0.0",
 		"globals": "^17.15.0",

@@ -2,6 +2,14 @@
 <html lang="de">
   <head>
     <meta charset="utf-8" />
+    <script>
+      if (location.protocol === 'http:' && ['funkfragen.de', 'www.funkfragen.de'].includes(location.hostname)) {
+        const secureUrl = new URL(location.href);
+        secureUrl.protocol = 'https:';
+        secureUrl.hostname = 'funkfragen.de';
+        location.replace(secureUrl.href);
+      }
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" />
