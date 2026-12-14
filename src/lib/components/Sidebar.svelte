@@ -6,7 +6,7 @@
   export let visible = true;
   const dispatch = createEventDispatcher();
   let isVisible = visible;
-  let activeTitle: string | null = null;
+  let activeSection: object | null = null;
 
   $: isVisible = visible;
 
@@ -59,10 +59,10 @@
                             <li class="mt-4 break-words">
                               <button
                                 class={`w-full text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-[color:var(--color-theme-1)] focus-visible:outline-none ${
-                                  activeTitle === grandchild.title ? 'text-[color:var(--color-theme-1)]' : 'hover:text-[color:var(--color-theme-1)]'
+                                  activeSection === grandchild ? 'text-[color:var(--color-theme-1)]' : 'hover:text-[color:var(--color-theme-1)]'
                                 }`}
                                 on:click={() => {
-                                  activeTitle = grandchild.title;
+                                  activeSection = grandchild;
                                   dispatch('sectionclick', grandchild);
                                 }}
                               >
@@ -112,10 +112,10 @@
                         <li class="mt-4 break-words">
                           <button
                             class={`w-full text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-[color:var(--color-theme-1)] focus-visible:outline-none ${
-                              activeTitle === grandchild.title ? 'text-[color:var(--color-theme-1)]' : 'hover:text-[color:var(--color-theme-1)]'
+                              activeSection === grandchild ? 'text-[color:var(--color-theme-1)]' : 'hover:text-[color:var(--color-theme-1)]'
                             }`}
                             on:click={() => {
-                              activeTitle = grandchild.title;
+                              activeSection = grandchild;
                               dispatch('sectionclick', grandchild);
                             }}
                           >
