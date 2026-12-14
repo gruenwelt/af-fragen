@@ -1,43 +1,19 @@
 <script module lang="ts">
-	// The uploader sends AK201 last in each language. Share one readiness
-	// check across the catalogue, and retry on the next visit after a miss.
-	const checks = new Map<string, Promise<boolean>>();
-	function ready(lang: string) {
-		const previous = checks.get(lang);
-		if (previous) return previous;
-		const check = new Promise<boolean>((resolve) => {
-			const probe = new Audio();
-			probe.preload = 'metadata';
-			const finish = (ok: boolean) => {
-				clearTimeout(timer);
-				probe.onloadedmetadata = probe.onerror = null;
-				probe.removeAttribute('src');
-				probe.load();
-				if (!ok) checks.delete(lang);
-				resolve(ok);
-			};
-			const timer = setTimeout(() => finish(false), 12000);
-			probe.onloadedmetadata = () => finish(true);
-			probe.onerror = () => finish(false);
-			probe.src = `https://audio.funkfragen.de/study/${lang}/AK201-${lang}.mp3`;
-		});
-		checks.set(lang, check);
-		return check;
-	}
-
 	let playing: HTMLAudioElement | undefined;
 </script>
 
 <script lang="ts">
-	import { onDestroy, onMount } from 'svelte';
+	import { onDestroy, getContext } from 'svelte';
 
 	export let id: string;
 	export let lang: 'de' | 'en';
 	let player: HTMLAudioElement | undefined;
-	let available = false;
-	onMount(() => {
-		void ready(lang).then(ok => available = ok);
-	});
+	const book = getContext<{start(id:string):void; stop():void}>('audiobook');
+	function listen() {
+		playing?.pause();
+		book.start(id);
+	}
+	$: label = lang === 'de' ? 'Ab hier fortlaufend anhören' : 'Listen continuously from here';
 	let nearby = false;
 	let active = false;
 	let failed = false;
@@ -56,6 +32,7 @@
 	}
 
 	function start() {
+		book.stop();
 		if (playing !== player) playing?.pause();
 		playing = player;
 		active = true;
@@ -72,7 +49,6 @@
 	});
 </script>
 
-{#if available}
 <div use:observe {lang} class="mx-auto mt-3 flex h-[54px] w-full max-w-sm items-center justify-center">
 	{#if failed}
 		<button type="button" class="text-sm underline" on:click={() => failed = false}>
@@ -84,12 +60,19 @@
 			src={`https://audio.funkfragen.de/study/${lang}/${id}-${lang}.mp3`}
 			controls
 			preload="none"
-			class="w-full"
+			class="min-w-0 flex-1"
 			aria-label={lang === 'de' ? 'Frage und richtige Antwort anhören' : 'Listen to the question and correct answer'}
 			on:play={start}
 			on:pause={stop}
 			on:error={() => { stop(); failed = true; }}
 		></audio>
 	{/if}
+	<button type="button" class="ml-1 grid size-11 shrink-0 place-items-center rounded-full hover:text-[var(--color-theme-1)]"
+		title={label} aria-label={label} on:click={listen}>
+		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+			<path d="M3 16v-3a9 9 0 0 1 18 0v3"/>
+			<rect x="3" y="13" width="5" height="8" rx="2"/>
+			<rect x="16" y="13" width="5" height="8" rx="2"/>
+		</svg>
+	</button>
 </div>
-{/if}

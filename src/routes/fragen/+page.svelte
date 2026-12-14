@@ -2,7 +2,8 @@
 	let headerReady = false;
 	// --- External Imports ---
 import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-import { onMount, tick } from 'svelte';
+import Audiobook from '$lib/components/Audiobook.svelte';
+import { setContext, onMount, tick } from 'svelte';
 import { base, page } from '$lib/routing';
 import { derived } from 'svelte/store';
 import { browser } from '$app/env';
@@ -79,9 +80,15 @@ async function initializeState() {
 	// --- State & Reactive Vars ---
 
 	let questions: Question[] = [];
+	let book: Audiobook;
+	setContext('audiobook', {
+		start: (id: string) => book.start(id),
+		stop: () => book.stop()
+	});
 
 	// Filtered questions based on class query param (browser only after hydration)
 	let filteredQuestions: Question[] = [];
+	let loadingTimer: ReturnType<typeof setTimeout>;
 	let isLoading = false;
 
 	$: if (browser && $page.url) {
@@ -90,9 +97,11 @@ async function initializeState() {
 
 		const target = filterQuestionsByClass(questions, c);
 
-		setTimeout(() => {
+		clearTimeout(loadingTimer);
+		loadingTimer = setTimeout(() => {
 			filteredQuestions = target;
 			isLoading = false;
+			tick().then(() => book?.follow());
 		}, 300);
 	}
 
@@ -126,7 +135,7 @@ async function initializeState() {
 			const containerTop = container.getBoundingClientRect().top;
 			const targetTop = target.getBoundingClientRect().top;
 			const scrollOffset = targetTop - containerTop + container.scrollTop;
-			container.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+			container.scrollTo({ top: scrollOffset, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 		}
 	}
 
@@ -153,6 +162,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 	let highlightedNumbers: string[] = [];
 
 	function handleSectionClick(node: any) {
+		book.stop();
 		if (!node.question_numbers || node.question_numbers.length === 0) {
 			highlightedNumbers = [];
 			return;
@@ -172,6 +182,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 </script>
 
 <SeoHead />
+<Audiobook bind:this={book} {questions} {selectedClass} {scrollToQuestion} />
 
 {#if isLoading}
 	<LoadingSpinner />
