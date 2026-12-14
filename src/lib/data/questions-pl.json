@@ -1547,7 +1547,7 @@
     "Kondensator wirnika"
   ],
   "EC205": [
-    "W którym z poniższych zmiennych jest zależne od pojemności kondensatora płytowego &lt; u &gt; nie &lt; / u &gt;?",
+    "Od której z poniższych wielkości <u>nie</u> zależy pojemność kondensatora płaskiego?",
     "Napięcie",
     "Rozstaw miejsca",
     "Powierzchnia płyty",
@@ -4326,14 +4326,14 @@
     "Automatyczne dostosowywanie mocy przesyłowej"
   ],
   "AE413": [
-    "Używasz metody transmisji danych &lt; u &gt; bez korekty błędów &lt; / u &gt;. Jak można skorygować pakiety danych pomimo błędów sumy kontrolnej?",
+    "Przesyłasz dane <u>bez</u> korekcji błędów w przód. Jak można poprawić pakiety mimo błędów sumy kontrolnej?",
     "Przenoszenie",
     "Badanie powtarzające się",
     "Powielanie sumy kontrolnej",
     "Metoda I / Q"
   ],
   "AE412": [
-    "Transmisja cyfrowa jest chroniona przez pojedynczy bit testowy (bit parytetowy). Odbiornik nie wykrywa żadnych błędów podczas sprawdzania parytetu. Co to mówi o braku błędów przekazywanych danych i bitu testowego?",
+    "Transmisja cyfrowa wykorzystuje jeden bit parzystości. Kontrola parzystości <u>nie</u> wykryła błędu transmisji. Co można powiedzieć o błędach w danych i bicie parzystości?",
     "Transmisja była wolna od błędów lub wystąpiła parzysta liczba błędów bitowych.",
     "Transmisja była wolna od błędów lub wystąpiła nieparzysta liczba błędów bitowych.",
     "Transmisja była wolna od błędów.",
@@ -5698,21 +5698,21 @@
     "Zmiana amplitudy sygnału w woltach na sekundę"
   ],
   "AF636": [
-    "Jaki zakres częstotliwości (np. w odniesieniu do częstotliwości centralnej lub nośnej) może stanowić w cyfrowym strumieniu danych twierdzenie próby w sposób jak najbardziej jednoznaczny, składające się z komponentu I i Q o szybkości próbkowania &lt; u &gt; &lt; / u &gt; 10 milionów próbek na sekundę?",
+    "Zgodnie z twierdzeniem o próbkowaniu jaki najszerszy zakres częstotliwości względem częstotliwości środkowej lub nośnej można jednoznacznie odwzorować, jeśli <u>każda</u> ze składowych I i Q jest próbkowana z szybkością 10000000 próbek na sekundę? Zakres między …",
     "-5 MHz i + 5 MHz.",
     "-10 MHz i + 10 MHz.",
     "0 Hz i 512 kHz.",
     "0 Hz i 1024 kHz."
   ],
   "AF635": [
-    "Jaki zakres częstotliwości (np. w odniesieniu do częstotliwości centralnej lub nośnej) może stanowić cyfrowe źródło danych, które przedstawia twierdzenie dotyczące próby w sposób jak najbardziej jednoznaczny, składające się z komponentu I i komponentu Q o szybkości próbkowania &lt; u &gt;, każdy &lt; / u &gt;, z 96000 próbek na sekundę?",
+    "Zgodnie z twierdzeniem o próbkowaniu jaki najszerszy zakres częstotliwości względem częstotliwości środkowej lub nośnej można jednoznacznie odwzorować, jeśli <u>każda</u> ze składowych I i Q jest próbkowana z szybkością 96000 próbek na sekundę? Zakres między …",
     "-48 kHz i + 48 kHz.",
     "-24 kHz i + 24 kHz.",
     "0 Hz i 192 kHz.",
     "0 Hz i 9,6 kHz."
   ],
   "AF634": [
-    "Jaki zakres częstotliwości (np. w odniesieniu do częstotliwości centralnej lub nośnej) może stanowić, w przypadku cyfrowego strumienia danych, twierdzenie dotyczące próby w sposób jak najbardziej jednoznaczny, składające się z komponentu I i Q o wskaźniku próbkowania &lt; u &gt;, odpowiednio &lt; / u &gt; 48000 próbek na sekundę?",
+    "Zgodnie z twierdzeniem o próbkowaniu jaki najszerszy zakres częstotliwości względem częstotliwości środkowej lub nośnej można jednoznacznie odwzorować, jeśli <u>każda</u> ze składowych I i Q jest próbkowana z szybkością 48000 próbek na sekundę? Zakres między …",
     "-24 kHz i + 24 kHz.",
     "-48 kHz i + 48 kHz.",
     "0 Hz i 96 kHz.",
@@ -6342,7 +6342,7 @@
     "Antena z drutu długostrunowego"
   ],
   "NG109": [
-    "Która forma anteny jest używana przez radioamatorów zwykle tylko w krótkim zakresie fal i &lt; u &gt; nie &lt; / u &gt; w zakresie VHF / UHF?",
+    "Jakiej anteny krótkofalowcy używają zwykle tylko na falach krótkich, a <u>nie</u> w pasmach VHF/UHF?",
     "Antena z drutu długostrunowego",
     "Antena Yagi-Uda",
     "Antena czworokątna",
@@ -6678,7 +6678,7 @@
     ""
   ],
   "EG213": [
-    "Która antena należy &lt; u &gt; nie &lt; / u &gt; do anten symetrycznych?",
+    "Która antena <u>nie</u> jest symetryczna?",
     "",
     "Składany dipole",
     "",
@@ -7679,7 +7679,7 @@
     "Około 8000 km."
   ],
   "AH212": [
-    "Co ma wpływ &lt; u &gt; nie &lt; / u &gt; na odległość skoku?",
+    "Co <u>nie</u> wpływa na odległość skoku?",
     "Zmiana mocy promieniowania.",
     "Zmiana częstotliwości emitowanego sygnału.",
     "Godzina.",
@@ -8981,7 +8981,7 @@
     "Wygenerowano więcej harmonicznych częstotliwości transmisji, co powoduje rozpryski na sąsiednich częstotliwościach jako niepożądaną emisję."
   ],
   "AJ218": [
-    "W którym punkcie roboczym można uruchomić etap wyjściowy nadajnika SSB &lt; u &gt; nie &lt; / u &gt;?",
+    "Przy jakim ustawieniu punktu pracy <u>nie</u> wolno używać stopnia końcowego nadajnika SSB?",
     "C-operation",
     "Działanie typu A",
     "Operacje B",
@@ -9842,42 +9842,42 @@
     "Średnia częstotliwość (MF) lub średnia fala (MW)"
   ],
   "BC222": [
-    "Dlaczego nagrywanie na 439,200 MHz &lt; u &gt; nie &lt; / u &gt; bezpośrednie połączenie telefonii FM z amatorem radia, który jest w sąsiednim mieście?",
+    "Dlaczego <u>nie</u> należy nawiązywać bezpośredniej łączności głosowej FM na częstotliwości 439,200 MHz z krótkofalowcem z sąsiedniej miejscowości? Plan pasm IARU zaleca ten zakres dla …",
     "",
     "Radio satelitarne.",
     "Morsetelegraphy i wąskopasmowe cyfrowe metody transmisji.",
     "Przyciski."
   ],
   "BC221": [
-    "Dlaczego nagrywanie na 435,500 MHz &lt; u &gt; nie &lt; / u &gt; bezpośrednie połączenie telefonii FM z amatorem radia, który jest w sąsiednim mieście?",
+    "Dlaczego <u>nie</u> należy nawiązywać bezpośredniej łączności głosowej FM na częstotliwości 435,500 MHz z krótkofalowcem z sąsiedniej miejscowości? Plan pasm IARU zaleca ten zakres dla …",
     "Radio satelitarne.",
     "",
     "Morsetelegraphy i wąskopasmowe cyfrowe metody transmisji.",
     "Przyciski."
   ],
   "BC220": [
-    "Dlaczego nagrywasz na 432.450 MHz &lt; u &gt; nie &lt; / u &gt; bezpośrednie połączenie telefonii FM z amatorem radia, który jest w sąsiednim mieście?",
+    "Dlaczego <u>nie</u> należy nawiązywać bezpośredniej łączności głosowej FM na częstotliwości 432,450 MHz z krótkofalowcem z sąsiedniej miejscowości? Plan pasm IARU zaleca ten zakres wyłącznie dla …",
     "Przyciski.",
     "Radio satelitarne.",
     "",
     "Morsetelegraphy i wąskopasmowe cyfrowe metody transmisji."
   ],
   "BC219": [
-    "Dlaczego nagrywasz na 432,040 MHz &lt; u &gt; nie &lt; / u &gt; bezpośrednie połączenie telefonii FM z amatorem radia, który jest w sąsiednim mieście?",
+    "Dlaczego <u>nie</u> należy nawiązywać bezpośredniej łączności głosowej FM na częstotliwości 432,040 MHz z krótkofalowcem z sąsiedniej miejscowości? Plan pasm IARU zaleca ten zakres dla …",
     "Morsetelegraphy i wąskopasmowe cyfrowe metody transmisji.",
     "Radio satelitarne.",
     "Komunikacja kosmiczna.",
     "Przyciski."
   ],
   "BC218": [
-    "Dlaczego warto nagrywać na 145,800 MHz &lt; u &gt; nie &lt; / u &gt; bezpośrednie połączenie telefonii FM z amatorem radia, który jest w sąsiednim mieście?",
+    "Dlaczego <u>nie</u> należy nawiązywać bezpośredniej łączności głosowej FM na częstotliwości 145,800 MHz z krótkofalowcem z sąsiedniej miejscowości? Plan pasm IARU zaleca ten zakres dla …",
     "Komunikacja kosmiczna.",
     "",
     "Morsetelegraphy i wąskopasmowe cyfrowe metody transmisji.",
     "Przyciski."
   ],
   "BC217": [
-    "Dlaczego warto nagrywać na 145,600 MHz &lt; u &gt; nie &lt; / u &gt; bezpośrednie połączenie telefonii FM z amatorem radia, który jest w sąsiednim mieście?",
+    "Dlaczego <u>nie</u> należy nawiązywać bezpośredniej łączności głosowej FM na częstotliwości 145,600 MHz z krótkofalowcem z sąsiedniej miejscowości? Plan pasm IARU zaleca ten zakres dla …",
     "",
     "Komunikacja kosmiczna.",
     "Morsetelegraphy i wąskopasmowe cyfrowe metody transmisji.",
@@ -9891,21 +9891,21 @@
     "a channel grid of 5 kHz."
   ],
   "BC215": [
-    "Dlaczego należy nagrywać na 144,450 MHz &lt; u &gt; nie &lt; / u &gt; bezpośrednie połączenie w telefonii FM z amatorem radia, który jest w sąsiednim mieście?",
+    "Dlaczego <u>nie</u> należy nawiązywać bezpośredniej łączności głosowej FM na częstotliwości 144,450 MHz z krótkofalowcem z sąsiedniej miejscowości? Plan pasm IARU zaleca ten zakres wyłącznie dla …",
     "Baken jest na antenie.",
     "Powtarzacz.",
     "Komunikacja kosmiczna.",
     "Morsetelegraphy i wąskopasmowe cyfrowe metody transmisji."
   ],
   "BC214": [
-    "Dlaczego warto nagrywać na 144,125 MHz &lt; u &gt; nie &lt; / u &gt; bezpośrednie połączenie telefonii FM z amatorem radia, który jest w sąsiednim mieście?",
+    "Dlaczego <u>nie</u> należy nawiązywać bezpośredniej łączności głosowej FM na częstotliwości 144,125 MHz z krótkofalowcem z sąsiedniej miejscowości? Plan pasm IARU zaleca ten zakres dla …",
     "Morsetelegraphy i wąskopasmowe cyfrowe metody transmisji.",
     "",
     "Komunikacja kosmiczna.",
     "Przyciski."
   ],
   "BC213": [
-    "Dlaczego RTTY, PSK31 lub FT8 &lt; u &gt; nie &lt; / u &gt; na 144.075 MHz?",
+    "Dlaczego <u>nie</u> należy używać RTTY, PSK31 ani FT8 na częstotliwości 144,075 MHz? Plan pasm IARU zaleca …",
     "Obszar ten najlepiej stosować do budowy grafiki Morsetelesa.",
     "w tym obszarze, maksymalnie 500 Hz szerokości pasma, aby umożliwić lepsze wykorzystanie obszaru.",
     "unikanie korzystania z komputerów do generowania sygnałów.",
@@ -10787,7 +10787,7 @@
     "czasu lokalnego, a dodatkowo czasu lokalnego partnera radiowego, w celu przestrzegania przepisów niemieckich, jak również ułatwienia wyszukiwania w dzienniku dziennika pracy partnerów radiowych za granicą."
   ],
   "BG105": [
-    "Jakie informacje powinny zawierać karty QSL &lt; u &gt; co najmniej &lt; / u &gt;?",
+    "Jakie jest <u>minimum</u> informacji, które powinny zawierać karty QSL?",
     "Używany sygnał wywoławczy, sygnał wywoławczy przeciwnej stacji, data i godzina łącza radiowego w UTC, pasmo, metoda transmisji i raport sygnału",
     "Używany radiowy sygnał wywoławczy, data i godzina komunikacji radiowej w UTC, częstotliwość, metoda transmisji, raport sygnału i jego nazwa, położenie, lokalizator, moc transmisyjna oraz informacje na temat stosowanego wyposażenia technicznego",
     "sygnał wywoławczy przeciwnej stacji, data i godzina łącza radiowego w UTC, dokładna częstotliwość, metoda transmisji, sygnalizacja i inne zwykłe informacje, takie jak nazwa własna, lokalizacja, lokalizator i moc nadajnika",
@@ -11109,7 +11109,7 @@
     "Używając stacji innego rodzaju, osobisty znak wywoławczy właściciela stacji"
   ],
   "VC115": [
-    "W jakim celu amatorska stacja radiowa może być obsługiwana zgodnie z ustawą o radiofonii Amateur (AFuG) &lt; u &gt; nie &lt; / u &gt;?",
+    "Do jakiego celu <u>nie</u> wolno używać radiostacji amatorskiej zgodnie z ustawą AFuG?",
     "Do świadczenia usług telekomunikacyjnych przez przedsiębiorstwa",
     "do badań nad propagacją fal atmosferycznych",
     "do komunikacji ze stacjami kosmicznymi",
@@ -11123,7 +11123,7 @@
     "po zatwierdzeniu przez Federalną Agencję Sieci, do celów handlowych i ekonomicznych."
   ],
   "VC113": [
-    "Zgodnie z ustawą o radiofonii Amatorskiej, amator radiowy jest posiadaczem świadectwa radiowego amatora lub zharmonizowanego certyfikatu egzaminacyjnego, który opiera się na osobistych skłonnościach i &lt; u &gt; nie &lt; / u &gt;...",
+    "Zgodnie z ustawą o radiokomunikacji amatorskiej krótkofalowiec posiada świadectwo radioamatora lub zharmonizowane świadectwo egzaminacyjne i zajmuje się krótkofalarstwem z osobistego zamiłowania, a <u>nie</u> …",
     "dla celów komercyjnych i gospodarczych, usługi radiowe amatorów.",
     "dla politycznego lub religijnego zainteresowania, amatorskie usługi radiowe.",
     "dla technicznego i naukowego zainteresowania, amatorski radiotelefon.",
@@ -11326,7 +11326,7 @@
     "Treść dotycząca kwestii technicznych amatorskiej usługi radiowej godnej ochrony"
   ],
   "VD103": [
-    "W komunikacji radiowej amatorskiej można używać tylko języka otwartego. Co to jest &lt; u &gt; nie &lt; / u &gt; nie jest uważany za język otwarty i dlatego jest niedopuszczalny?",
+    "W łączności amatorskiej wolno używać tylko języka jawnego. Co <u>nie</u> jest uznawane za język jawny i dlatego jest zabronione?",
     "Szyfrowanie języka w celu ukrycia treści",
     "Grupy Q i skróty radiowe amatorów",
     "Cyfrowe metody transmisji, które wymagają dekodera",
@@ -11921,7 +11921,7 @@
     "Cyfrowe regeneratory dźwięku, które są również odpowiednie do nagrywania dźwięku"
   ],
   "VE203": [
-    "Jak powinien zachowywać się operator radiofonii amatorskiej, który otrzymuje wiadomości, które nie są przeznaczone dla operatorów radiowych, ogółu społeczeństwa lub grupy osób nieoznaczonych?",
+    "Jak powinien postąpić krótkofalowiec, który odebrał wiadomości <u>nie</u>przeznaczone dla krótkofalowców, ogółu społeczeństwa ani nieokreślonej grupy osób?",
     "Nie może on mówić innym o treści wiadomości ani o tym, że zostały one odebrane, z wyjątkiem przypadków nadzwyczajnych i katastrof.",
     "Może on przekazywać stronom trzecim informacje o fakcie przyjęcia, ale nie o treści i okolicznościach, w jakich ma być on odebrany, w tym w przypadkach nadzwyczajnych lub katastrof.",
     "Może on przekazywać innym amatorom radia informacje o przyjęciu, ale nie o treści.",

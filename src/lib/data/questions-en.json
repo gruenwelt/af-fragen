@@ -1547,7 +1547,7 @@
     "Rotor capacitor"
   ],
   "EC205": [
-    "On which of the following variables is the capacitance of a plate capacitor &lt;u&gt;not&lt;/u&gt; dependent?",
+    "Which of the following quantities does the capacitance of a parallel-plate capacitor <u>not</u> depend on?",
     "Voltage",
     "Plate spacing",
     "Plate surface",
@@ -4326,14 +4326,14 @@
     "Automatic adaptation of the transmission power"
   ],
   "AE413": [
-    "You use a data transmission method &lt;u&gt;without&lt;/u&gt;forward error correction. How can data packets be corrected despite checksum errors?",
+    "You use a data transmission method <u>without</u> forward error correction. How can packets be corrected despite checksum errors?",
     "Re-transmission",
     "Repeated testing",
     "Duplication of the checksum",
     "I/Q method"
   ],
   "AE412": [
-    "A digital transmission is protected by a single test bit (parity bit). The receiver detects no transmission errors during the parity check. What does this say about the absence of errors of the transmitted useful data and the test bit?",
+    "A digital transmission uses a single parity bit. The receiver’s parity check detects <u>no</u> transmission error. What can be concluded about errors in the payload and parity bit?",
     "The transmission was error-free or an even number of bit errors occurred.",
     "The transmission was error-free or an odd number of bit errors occurred.",
     "The transmission was error-free.",
@@ -5698,21 +5698,21 @@
     "Variation of the amplitude of a signal in volts per second"
   ],
   "AF636": [
-    "Which frequency range (e.g., with respect to a center or carrier frequency) can a digital data stream represent the sample theorem as unambiguously as possible, which consists of an I and a Q component with a sampling rate of &lt;u&gt;&lt;/u&gt; 10 million samples per second?",
+    "According to the sampling theorem, what is the widest frequency range relative to a centre or carrier frequency that a digital stream can represent unambiguously if its I and Q components are <u>each</u> sampled at 10000000 samples per second? The range between …",
     "-5 MHz and +5 MHz.",
     "-10 MHz and +10 MHz.",
     "0 Hz and 512 kHz.",
     "0 Hz and 1024 kHz."
   ],
   "AF635": [
-    "Which frequency range (e.g., with respect to a center or carrier frequency) can a digital data stream represent the sample theorem as unambiguous as possible, which consists of an I and a Q component with a sampling rate of &lt;u&gt;, each &lt;/u&gt;, of 96000 samples per second?",
+    "According to the sampling theorem, what is the widest frequency range relative to a centre or carrier frequency that a digital stream can represent unambiguously if its I and Q components are <u>each</u> sampled at 96000 samples per second? The range between …",
     "-48 kHz and +48 kHz.",
     "-24 kHz and +24 kHz.",
     "0 Hz and 192 kHz.",
     "0 Hz and 9.6 kHz."
   ],
   "AF634": [
-    "Which frequency range (e.g., with respect to a center or carrier frequency) can a digital data stream represent the sample theorem as unambiguous as possible, which consists of an I and a Q component with a sampling rate of &lt;u&gt;, respectively&lt;/u&gt; 48000 samples per second?",
+    "According to the sampling theorem, what is the widest frequency range relative to a centre or carrier frequency that a digital stream can represent unambiguously if its I and Q components are <u>each</u> sampled at 48000 samples per second? The range between …",
     "-24 kHz and +24 kHz.",
     "-48 kHz and +48 kHz.",
     "0 Hz and 96 kHz.",
@@ -6342,7 +6342,7 @@
     "Long wire antenna"
   ],
   "NG109": [
-    "Which antenna form is used by radio amateurs usually only in the short wave range and &lt;u&gt;not&lt;/u&gt; in the VHF/UHF range?",
+    "Which antenna type do radio amateurs generally use only on shortwave and <u>not</u> on VHF/UHF?",
     "Long wire antenna",
     "Yagi-Uda antenna",
     "Quad antenna",
@@ -6678,7 +6678,7 @@
     ""
   ],
   "EG213": [
-    "Which antenna belongs &lt;u&gt;not&lt;/u&gt; to the symmetrical antennas?",
+    "Which antenna is <u>not</u> a balanced antenna?",
     "",
     "Folding dipole",
     "",
@@ -7679,7 +7679,7 @@
     "About 8000 km."
   ],
   "AH212": [
-    "What has &lt;u&gt;no&lt;/u&gt; effects on the jump distance?",
+    "What has <u>no</u> effect on skip distance?",
     "The change in the radiant power.",
     "The change in the frequency of the emitted signal.",
     "The time of day.",
@@ -8981,7 +8981,7 @@
     "More harmonics of the transmission frequency are generated, which cause splatters on the adjacent frequencies as undesirable emission."
   ],
   "AJ218": [
-    "In which operating point setting may the output stage of an SSB transmitter &lt;u&gt;not&lt;/u&gt; be operated?",
+    "Which bias setting must <u>not</u> be used for the output stage of an SSB transmitter?",
     "C-operation",
     "A-type operation",
     "B-operation",
@@ -9842,42 +9842,42 @@
     "Medium frequency (MF) or medium wave (MW)"
   ],
   "BC222": [
-    "Why record on 439,200 MHz &lt;u&gt;no&lt;/u&gt; direct connection in FM telephony to a radio amateur who is in the neighboring town?",
+    "Why should you <u>not</u> make direct FM voice contact on 439.200 MHz with a radio amateur in a nearby town? The IARU band plan recommends this range for …",
     "",
     "Satellite radio.",
     "Morsetelegraphy and narrowband digital transmission methods.",
     "beacons."
   ],
   "BC221": [
-    "Why record on 435,500 MHz &lt;u&gt;no&lt;/u&gt; direct connection in FM telephony to a radio amateur who is in the neighboring town?",
+    "Why should you <u>not</u> make direct FM voice contact on 435.500 MHz with a radio amateur in a nearby town? The IARU band plan recommends this range for …",
     "Satellite radio.",
     "",
     "Morsetelegraphy and narrowband digital transmission methods.",
     "beacons."
   ],
   "BC220": [
-    "Why would you record on 432.450 MHz &lt;u&gt;no&lt;/u&gt; direct connection in FM telephony to a radio amateur who is in the neighboring town?",
+    "Why should you <u>not</u> make direct FM voice contact on 432.450 MHz with a radio amateur in a nearby town? The IARU band plan recommends this range exclusively for …",
     "beacons.",
     "Satellite radio.",
     "",
     "Morsetelegraphy and narrowband digital transmission methods."
   ],
   "BC219": [
-    "Why would you record on 432,040 MHz &lt;u&gt;no&lt;/u&gt; direct connection in FM telephony to a radio amateur who is in the neighboring town?",
+    "Why should you <u>not</u> make direct FM voice contact on 432.040 MHz with a radio amateur in a nearby town? The IARU band plan recommends this range for …",
     "Morsetelegraphy and narrowband digital transmission methods.",
     "Satellite radio.",
     "Space communications.",
     "beacons."
   ],
   "BC218": [
-    "Why should you record on 145,800 MHz &lt;u&gt;no&lt;/u&gt; direct connection in FM telephony to a radio amateur who is in the neighboring town?",
+    "Why should you <u>not</u> make direct FM voice contact on 145.800 MHz with a radio amateur in a nearby town? The IARU band plan recommends this range for …",
     "Space communications.",
     "",
     "Morsetelegraphy and narrowband digital transmission methods.",
     "beacons."
   ],
   "BC217": [
-    "Why should you record on 145,600 MHz &lt;u&gt;no&lt;/u&gt; direct connection in FM telephony to a radio amateur who is in the neighboring town?",
+    "Why should you <u>not</u> make direct FM voice contact on 145.600 MHz with a radio amateur in a nearby town? The IARU band plan recommends this range for …",
     "",
     "Space communications.",
     "Morsetelegraphy and narrowband digital transmission methods.",
@@ -9891,21 +9891,21 @@
     "a channel grid of 5 kHz."
   ],
   "BC215": [
-    "Why should you record on 144,450 MHz &lt;u&gt;no&lt;/u&gt; direct connection in FM telephony to a radio amateur who is in the neighboring town?",
+    "Why should you <u>not</u> make direct FM voice contact on 144.450 MHz with a radio amateur in a nearby town? The IARU band plan recommends this range exclusively for …",
     "Baken is on.",
     "Repeater.",
     "Space communication.",
     "Morsetelegraphy and narrowband digital transmission methods."
   ],
   "BC214": [
-    "Why should you record on 144,125 MHz &lt;u&gt;no&lt;/u&gt; direct connection in FM telephony to a radio amateur who is in the neighboring town?",
+    "Why should you <u>not</u> make direct FM voice contact on 144.125 MHz with a radio amateur in a nearby town? The IARU band plan recommends this range for …",
     "Morsetelegraphy and narrowband digital transmission methods.",
     "",
     "Space communications.",
     "beacons."
   ],
   "BC213": [
-    "Why use RTTY, PSK31 or FT8 &lt;u&gt;not&lt;/u&gt; on 144.075 MHz?",
+    "Why should you <u>not</u> use RTTY, PSK31 or FT8 on 144.075 MHz? The IARU band plan recommends …",
     "This area is preferably used for Morsetle graphy.",
     "in this area, a maximum of 500 Hz bandwidth to allow better use of the area.",
     "avoid the use of computers for signal generation.",
@@ -10787,7 +10787,7 @@
     "the local time and additionally in the local time of the radio partner, in order to comply with German regulations as well as to facilitate the finding in the logbook of radio partners abroad."
   ],
   "BG105": [
-    "What information should QSL cards contain &lt;u&gt;at least&lt;/u&gt;?",
+    "What information should QSL cards include <u>at a minimum</u>?",
     "Call sign used, call sign of the opposite station, date and time of the radio link in UTC, band, transmission method and signal rapport",
     "The radio call sign used, the date and time of the radio communication in UTC, frequency, transmission method, signal rapport and its name, location, locator, transmission power and information on the technical equipment used",
     "call sign of the opposite station, date and time of the radio link in UTC, exact frequency, transmission method, signal rapport and other usual information such as own name, location, locator and own transmitter power",
@@ -11109,7 +11109,7 @@
     "When using a station of another kind, the station owner&#039;s personal call sign"
   ],
   "VC115": [
-    "For what purpose may an amateur radio station be operated according to the Amateur Radio Act (AFuG) &lt;u&gt;not&lt;/u&gt;?",
+    "Under the Amateur Radio Act (AFuG), for what purpose may an amateur radio station <u>not</u> be operated?",
     "For the business provision of telecommunications services",
     "for atmospheric wave propagation research",
     "for communication with space stations",
@@ -11123,11 +11123,11 @@
     "after approval by the Federal Network Agency, for commercial-economic purposes."
   ],
   "VC113": [
-    "According to the Amateur Radio Act, a radio amateur is the holder of an amateur radio certificate or a harmonised examination certificate, which is based on personal inclination and &lt;u&gt;not&lt;/u&gt; ...",
-    "for commercial and economic interest, amateur radio services.",
-    "for political or religious interest, amateur radio service.",
-    "for technical and scientific interest, amateur radio service.",
-    "for social or cultural interest, amateur radio services."
+    "Under the Amateur Radio Act, a radio amateur holds an amateur radio certificate or a harmonised examination certificate and engages in amateur radio out of personal interest and <u>not</u> …",
+    "for commercial or economic reasons.",
+    "for political or religious reasons.",
+    "for technical or scientific reasons.",
+    "for social or cultural reasons."
   ],
   "VC112": [
     "Can an amateur radio operator transmit messages for and to third parties other than the amateur radio service?",
@@ -11326,7 +11326,7 @@
     "Contents relating to technical matters of amateur radio service worthy of protection"
   ],
   "VD103": [
-    "In amateur radio communications, only open language may be used. What is &lt;u&gt;not&lt;/u&gt; considered open language and is therefore inadmissible?",
+    "Only plain language is permitted in amateur radio communications. What does <u>not</u> count as plain language and is therefore prohibited?",
     "Language encryption to conceal the content",
     "Q-groups and amateur radio abbreviations",
     "Digital transmission methods that require a decoder",
@@ -11921,7 +11921,7 @@
     "Digital sound reproducers, which are also suitable for recording sound"
   ],
   "VE203": [
-    "How should an amateur radio operator behave who receives messages that are &lt;u&gt;not&lt;/u&gt; intended for amateur radio operators, the general public or an indefinite group of people?",
+    "How must a radio amateur handle messages that are <u>not</u> intended for radio amateurs, the general public or an unspecified group of people?",
     "He must not tell others the content of the messages or the fact that they have been received, except in emergency cases and disasters.",
     "He may communicate to third parties the fact of the reception, but not the content and the circumstances in which it is to be received, including in cases of emergency or disaster.",
     "He may communicate to other radio amateurs the fact of the reception, but not the content.",

@@ -1547,7 +1547,7 @@
     "Rotor kapasitoror"
   ],
   "EC205": [
-    "Aşağıdaki değişkenlerin hangisinde bir plaka kapasitör &lt;u&gt;not&lt;/u&gt; bağımlı?",
+    "Paralel levhalı bir kondansatörün kapasitesi aşağıdaki büyüklüklerden hangisine bağlı <u>değildir</u>?",
     "Geral",
     "Plak spacing",
     "Plak yüzeyi",
@@ -4326,14 +4326,14 @@
     "İlet gücü otomatik adaptasyon"
   ],
   "AE413": [
-    "Veri iletimi yöntemi &lt;u&gt;&lt;/u&gt; ileri hata düzeltmesi olmadan kullanılır. Kontrol hatalarına rağmen veri paketleri nasıl düzeltilebilir?",
+    "İleri hata düzeltmesi <u>olmayan</u> bir veri iletim yöntemi kullanıyorsunuz. Sağlama toplamı hatalarına rağmen paketler nasıl düzeltilebilir?",
     "Re-transmission",
     "Tekrarlanan test testleri",
     "Kontrollerin kontrolüne giriş",
     "I/Q yöntemi"
   ],
   "AE412": [
-    "Bir dijital iletim tek bir test bitiyle korunuyor (parity bit) Alıcı, parity check sırasında hiçbir iletiyi tespit ediyor. Bu, bu, bu verilerin ve testin hataları hakkında ne söylüyor?",
+    "Sayısal iletimde tek bir eşlik biti kullanılıyor. Alıcı eşlik denetiminde <u>hiçbir</u> iletim hatası bulmuyor. Veri ve eşlik bitinin hatasızlığı hakkında ne söylenebilir?",
     "İletim hatasız veya birkaç hata oluştu.",
     "İletim hatasız veya garip bir dizi hata meydana geldi.",
     "İletim hatasızdı.",
@@ -5698,21 +5698,21 @@
     "Bir sinyalin amplifünün ikincisinde ikinci olarak değişkenlik"
   ],
   "AF636": [
-    "Hangi frekans aralığı (örneğin, bir merkez veya taşıyıcı frekansına saygı ile) dijital veri akışı, örnek teoremi mümkün olduğunca belirsiz bir şekilde temsil edebilir, bu bir I ve Q bileşeni ile bir örnekleme oranı ile oluşur &lt;u&gt;&lt;/u&gt; 10 milyon örnek ikinci başına?",
+    "Örnekleme teoremine göre I ve Q bileşenlerinin <u>her biri</u> saniyede 10000000 örnekle örneklenen sayısal bir akış, merkez veya taşıyıcı frekansa göre en fazla hangi aralığı belirsizlik olmadan temsil edebilir?",
     "-5 MHz ve +5 MHz.",
     "-10 MHz ve +10 MHz.",
     "0 Hz ve 512 kHz.",
     "0 Hz ve 1024 kHz."
   ],
   "AF635": [
-    "Hangi frekans aralığı (örneğin, bir merkez veya taşıyıcı frekansına saygı ile) dijital veri akışı, örnek teoremi mümkün olduğunca belirsiz temsil edebilir, bu bir I ve Q bileşeni bir örnekleme oranı ile oluşur &lt;u&gt;, her &lt;/u&gt;, her biri ikinci başına 96000 örneği?",
+    "Örnekleme teoremine göre I ve Q bileşenlerinin <u>her biri</u> saniyede 96000 örnekle örneklenen sayısal bir akış, merkez veya taşıyıcı frekansa göre en fazla hangi aralığı belirsizlik olmadan temsil edebilir?",
     "-48 kHz ve +48 kHz.",
     "-24 kHz ve +24 kHz.",
     "0 Hz ve 192 kHz.",
     "0 Hz ve 9.6 kHz."
   ],
   "AF634": [
-    "Hangi frekans aralığı (örneğin, bir merkez veya taşıyıcı frekansına saygı ile) dijital veri akışı, örnek teoremi mümkün olduğunca belirsiz temsil edebilir, bu bir I ve Q bileşeni bir örnekleme oranı ile oluşur &lt;u&gt;, ikinci başına 48000 örneklerini gösterir?",
+    "Örnekleme teoremine göre I ve Q bileşenlerinin <u>her biri</u> saniyede 48000 örnekle örneklenen sayısal bir akış, merkez veya taşıyıcı frekansa göre en fazla hangi aralığı belirsizlik olmadan temsil edebilir?",
     "-24 kHz ve +24 kHz.",
     "-48 kHz ve +48 kHz.",
     "0 Hz ve 96 kHz.",
@@ -6342,7 +6342,7 @@
     "Uzun tel anten anten"
   ],
   "NG109": [
-    "Hangi anten formu radyo amatörleri tarafından kullanılır genellikle sadece kısa dalga aralığında ve &lt;u&gt;not&lt;/u&gt; VHF / UHF aralığında?",
+    "Radyo amatörleri hangi anten tipini genellikle yalnızca kısa dalgada kullanır ve VHF/UHF’de <u>kullanmaz</u>?",
     "Uzun tel anten anten",
     "Yagi-Uda anten",
     "Quad anten",
@@ -6678,7 +6678,7 @@
     ""
   ],
   "EG213": [
-    "Hangi anten &lt;u&gt;not&lt;/u&gt; simetrik antenlere ait?",
+    "Hangi anten simetrik <u>değildir</u>?",
     "",
     "Katalize dipol",
     "",
@@ -7679,7 +7679,7 @@
     "Yaklaşık 8000 km."
   ],
   "AH212": [
-    "Ne &lt;u&gt;no&lt;/u&gt; atlama mesafe üzerindeki etkiler?",
+    "Hangisi atlama mesafesini <u>etkilemez</u>?",
     "radiant gücündeki değişim.",
     "Frekansın frekansındaki değişim.The change in the frequency of the spread signal.",
     "Gün zamanı.",
@@ -8981,7 +8981,7 @@
     "İletim frekansının daha harmonikleri üretilir, bu da istenmeyen emisyon olarak bitişik frekanslarda splatters&#039;a neden olur."
   ],
   "AJ218": [
-    "Hangi işletim noktası ayar, SSB verici &lt;u&gt;not&lt;/u&gt;&#039;nin çıktı aşaması olabilir?",
+    "SSB vericisinin çıkış katı hangi çalışma noktasında <u>çalıştırılmamalıdır</u>?",
     "C- İşbirliği",
     "A-tip operasyonu",
     "B- İşbirliği",
@@ -9842,42 +9842,42 @@
     "Orta frekans (MF) veya orta dalga (MW)"
   ],
   "BC222": [
-    "439,200 MHz &lt;u&gt;no&lt;/u&gt; Komşu kasabada olan bir radyo amatörine FM telephony&#039;de doğrudan bağlantı?",
+    "Neden komşu yerleşimdeki bir radyo amatörüyle 439,200 MHz’de doğrudan FM ses bağlantısı <u>kurmamalısınız</u>? IARU bant planı bu aralığı … için önerir.",
     "",
     "Uydu radyo.",
     "Morsetelegraph ve darband dijital iletim yöntemleri.",
     "Beacons."
   ],
   "BC221": [
-    "435,500 MHz &lt;u&gt;no&lt;/u&gt; Komşu kasabada olan bir radyo amatörine FM telephony&#039;de doğrudan bağlantı?",
+    "Neden komşu yerleşimdeki bir radyo amatörüyle 435,500 MHz’de doğrudan FM ses bağlantısı <u>kurmamalısınız</u>? IARU bant planı bu aralığı … için önerir.",
     "Uydu radyo.",
     "",
     "Morsetelegraph ve darband dijital iletim yöntemleri.",
     "Beacons."
   ],
   "BC220": [
-    "Neden 432.450 MHz &lt;u&gt;no&lt;/u&gt; Komşu şehirde olan bir radyo amatörine doğrudan bağlantı?",
+    "Neden komşu yerleşimdeki bir radyo amatörüyle 432,450 MHz’de doğrudan FM ses bağlantısı <u>kurmamalısınız</u>? IARU bant planı bu aralığı yalnızca … için önerir.",
     "Beacons.",
     "Uydu radyo.",
     "",
     "Morsetelegraph ve darband dijital iletim yöntemleri."
   ],
   "BC219": [
-    "Neden 432,040 MHz &lt;u&gt;no&lt;/u&gt; FM telephony&#039;de komşu şehirde olan bir radyo amatörine doğrudan bağlantı?",
+    "Neden komşu yerleşimdeki bir radyo amatörüyle 432,040 MHz’de doğrudan FM ses bağlantısı <u>kurmamalısınız</u>? IARU bant planı bu aralığı … için önerir.",
     "Morsetelegraph ve darband dijital iletim yöntemleri.",
     "Uydu radyo.",
     "Uzay iletişim.",
     "Beacons."
   ],
   "BC218": [
-    "Neden 145,800 MHz &lt;u&gt;no&lt;/u&gt; komşu şehirde olan bir radyo amatörine doğrudan bağlantı kaydetmelisiniz?",
+    "Neden komşu yerleşimdeki bir radyo amatörüyle 145,800 MHz’de doğrudan FM ses bağlantısı <u>kurmamalısınız</u>? IARU bant planı bu aralığı … için önerir.",
     "Uzay iletişim.",
     "",
     "Morsetelegraph ve darband dijital iletim yöntemleri.",
     "Beacons."
   ],
   "BC217": [
-    "Neden 145,600 MHz &lt;u&gt;no&lt;/u&gt; komşu şehirde olan bir radyo amatörine doğrudan bağlantı kaydetmelisiniz?",
+    "Neden komşu yerleşimdeki bir radyo amatörüyle 145,600 MHz’de doğrudan FM ses bağlantısı <u>kurmamalısınız</u>? IARU bant planı bu aralığı … için önerir.",
     "",
     "Uzay iletişim.",
     "Morsetelegraph ve darband dijital iletim yöntemleri.",
@@ -9891,21 +9891,21 @@
     "5 kHz kanal ızgara."
   ],
   "BC215": [
-    "Neden 144,450 MHz &lt;u&gt;no&lt;/u&gt; komşu şehirde olan bir radyo amatörine doğrudan bağlantı kaydetmelisiniz?",
+    "Neden komşu yerleşimdeki bir radyo amatörüyle 144,450 MHz’de doğrudan FM ses bağlantısı <u>kurmamalısınız</u>? IARU bant planı bu aralığı yalnızca … için önerir.",
     "Baken devam ediyor.",
     "Tekrarlayıcı.",
     "Uzay iletişimi.",
     "Morsetelegraph ve darband dijital iletim yöntemleri."
   ],
   "BC214": [
-    "Neden 144,125 MHz &lt;u&gt;no&lt;/u&gt; komşu şehirde olan bir radyo amatörine doğrudan bağlantı kaydetmelisiniz?",
+    "Neden komşu yerleşimdeki bir radyo amatörüyle 144,125 MHz’de doğrudan FM ses bağlantısı <u>kurmamalısınız</u>? IARU bant planı bu aralığı … için önerir.",
     "Morsetelegraph ve darband dijital iletim yöntemleri.",
     "",
     "Uzay iletişim.",
     "Beacons."
   ],
   "BC213": [
-    "RTTY, PSK31 veya FT8 &lt;u&gt; Neden&lt;/u&gt; 144.075 MHz&#039;de?",
+    "144,075 MHz’de neden RTTY, PSK31 veya FT8 <u>kullanmamalısınız</u>? IARU bant planı … önerir.",
     "Bu alan, Morsetle graf için tercih edilir.",
     "Bu alanda, bölgenin daha iyi kullanımına izin vermek için maksimum 500 Hz bant genişliği.",
     "Sinyal nesli için bilgisayarların kullanımından kaçının.",
@@ -10787,7 +10787,7 @@
     "Yerel zaman ve ayrıca radyo partnerinin yerel zamanında, Alman yönetmeliklerine uymak için yurtdışındaki radyo partnerlerinin günlük defterine bulmasını kolaylaştırmak için."
   ],
   "BG105": [
-    "QSL kartlarının hangi bilgileri &lt;u&gt;en azından&lt;/u&gt; içerdiği?",
+    "QSL kartları <u>en az</u> hangi bilgileri içermelidir?",
     "Kayıt işareti kullanılmış, tam istasyon işareti, UTC, grup, iletim yöntemi ve sinyal raporlama yönteminin tarihi ve zamanı",
     "Radyo arama işareti kullanılır, UTC, frekansı, iletim yöntemi, sinyal raporlama ve adı, konum, locator, iletim gücü ve teknik ekipmanlarda kullanılan iletişim tarihi ve zamanı.",
     "Tam istasyon, UTC&#039;deki radyo bağlantının tarihi ve zamanı, tam frekans, iletim yöntemi, sinyal raporlama ve kendi adı, konum, locator ve kendi verici güç gücü gibi diğer her zamanki bilgiler",
@@ -11109,7 +11109,7 @@
     "Bir istasyon başka bir şekilde kullanırken, istasyon sahibinin kişisel çağrı işareti"
   ],
   "VC115": [
-    "amatör radyo istasyonu Amatör Radyo Yasası (AFuG) &lt;u&gt;not&lt;/u&gt;&#039;ya göre ne amaçla işletilebilir?",
+    "Amatör Telsiz Kanunu’na (AFuG) göre amatör telsiz istasyonu hangi amaçla <u>işletilemez</u>?",
     "Telekomünikasyon hizmetlerinin iş düzenlemesi için",
     "atmosferik dalga yayılımı araştırma için",
     "Uzay istasyonları ile iletişim için",
@@ -11123,7 +11123,7 @@
     "Federal Network Agency tarafından onay aldıktan sonra, ticari-ekonomik amaçlar için."
   ],
   "VC113": [
-    "Amatör Radyo Yasasına göre, bir radyo amatör radyo sertifikası sahibi veya kişisel eğime ve &lt;u&gt;not&lt;/u&gt;&#039;ye dayanan harmonik bir sınav sertifikasıdır.",
+    "Amatör Telsiz Kanunu’na göre radyo amatörü, amatör telsiz belgesi veya uyumlaştırılmış sınav belgesi sahibi olup amatör telsizcilikle kişisel ilgisi nedeniyle uğraşan, bunu … <u>yapmayan</u> kişidir.",
     "Ticari ve ekonomik ilgi için, amatör radyo hizmetleri.",
     "Siyasi veya dini ilgi için, amatör radyo servisi.",
     "Teknik ve bilimsel ilgi için, amatör radyo servisi.",
@@ -11326,7 +11326,7 @@
     "amatör radyo servisinin teknik konularıyla ilgili içerikler korumaya değer"
   ],
   "VD103": [
-    "amatör radyo iletişiminde, sadece açık dil kullanılabilir. &lt;u&gt;not&lt;/u&gt; açık dili kabul edilir ve bu nedenle izinsiz midir?",
+    "Amatör telsiz haberleşmesinde yalnızca açık dil kullanılabilir. Hangisi açık dil <u>sayılmaz</u> ve bu nedenle yasaktır?",
     "Dil şifrelemesi içeriği gizlemek için",
     "Q-gruplar ve amatör radyo kısaltmaları",
     "Bir decoder gerektiren dijital iletim yöntemleri",
@@ -11921,7 +11921,7 @@
     "Dijital ses yenidenlayıcıları, kayıt ses ses sesleri için de uygun"
   ],
   "VE203": [
-    "Bir amatör radyo operatörü &lt;u&gt;not&lt;/u&gt; amatör radyo operatörleri için tasarlanmış mesajları kimin aldığı, genel halk veya sonlu bir insan grubu?",
+    "Bir radyo amatörü, radyo amatörlerine, kamuya veya belirsiz bir kişi grubuna yönelik <u>olmayan</u> mesajlar aldığında nasıl davranmalıdır?",
     "Başkalarına mesaj veya aldıkları gerçeği söylememelidir, acil durumlarda ve afetler dışında.",
     "Resepsiyonun üçüncü taraflarına iletişim kurabilir, ancak acil veya felaket durumunda alınan içerik ve koşullar değil.",
     "Diğer radyo amatörleri resepsiyonun gerçeğini iletişim kurabilir, ancak içerik değil.",

@@ -33,3 +33,13 @@ for (const [locale, labels] of Object.entries(messages)) {
 		}
 	}
 }
+
+for (const locale of ['en', ...Object.keys(messages)]) {
+	const bank = locale === 'en' ? english : data('questions-' + locale);
+	for (const [id, lines] of Object.entries(bank)) {
+		assert.doesNotMatch(lines.join(' '), /&lt;\s*\/?\s*u\s*&gt;/i, locale + ' ' + id);
+		if (english[id][0].includes('<u>')) {
+			assert.match(lines[0], /<u>[^<]+<\/u>/, locale + ' ' + id);
+		}
+	}
+}

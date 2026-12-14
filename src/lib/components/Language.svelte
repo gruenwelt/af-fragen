@@ -4,18 +4,29 @@
 	let expanded = false;
 	let root: HTMLDivElement;
 	let trigger: HTMLButtonElement;
-	onMount(() => {
+	// The previous key also stored the automatic German default.
+	const preference = 'funkfragen-language-choice';
+	function systemLanguage() {
+		return [...(navigator.languages ?? []), navigator.language]
+			.map((locale) => locale.toLowerCase().split('-')[0])
+			.find(isLanguage) ?? 'de';
+	}
+	function selectLanguage(code: (typeof languages)[number]['code']) {
+		language.set(code);
 		try {
-			const stored = localStorage.getItem('funkfragen-preferred-language');
-			language.set(isLanguage(stored) ? stored : 'de');
-		} catch {
-			language.set('de');
-		}
-		return language.subscribe((value) => {
-			document.documentElement.lang = value;
-			try {
-				localStorage.setItem('funkfragen-preferred-language', document.documentElement.lang);
-			} catch {}
+			localStorage.setItem(preference, code);
+		} catch {}
+	}
+	onMount(() => {
+		let choice: string | null = null;
+		try {
+			choice = localStorage.getItem(preference);
+			const legacy = localStorage.getItem('funkfragen-preferred-language');
+			if (!choice && legacy !== 'de' && isLanguage(legacy)) choice = legacy;
+		} catch {}
+		language.set(isLanguage(choice) ? choice : systemLanguage());
+		return language.subscribe((code) => {
+			document.documentElement.lang = code;
 		});
 	});
 	function close() {
@@ -47,13 +58,13 @@
 		>
 	</button>
 	{#if expanded}
-		<section class="rounded-xl bg-white shadow-lg dark:bg-[#1e1e1e]">
+		<section class="rounded-xl bg-white shadow-lg">
 			{#each languages as item}
 				<button
 					lang={item.code}
 					aria-pressed={$language === item.code}
 					on:click={() => {
-						language.set(item.code);
+						selectLanguage(item.code);
 						close();
 					}}>{item.name}</button
 				>
