@@ -113,6 +113,7 @@ if (typeof navigator !== 'undefined') {
 	@media (min-width: 861px) {
 		main:has(:global(.pdfpanel-overlay)) {
 			--pdf-width: min(48vw, 960px);
+			&:has(:global(footer.fixed)) { padding-inline: 40px; }
 			max-width: none;
 			width: calc(100% - var(--pdf-width));
 			margin-right: var(--pdf-width);

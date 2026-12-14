@@ -53,7 +53,7 @@
 {#if sessionActive}
   <!-- Fixed Previous Button -->
   <button
-    class={`fixed left-4 top-[66%] md:top-1/2 transform -translate-y-1/2 w-20 h-20 rounded-full ${isDarkMode ? 'bg-[#1e1e1e]' : 'bg-[rgba(255,255,255,0.7)]'} shadow-lg z-50 text-4xl cursor-pointer`}
+    class={`previous fixed left-4 top-[66%] md:top-1/2 transform -translate-y-1/2 w-20 h-20 rounded-full ${isDarkMode ? 'bg-[#1e1e1e]' : 'bg-[rgba(255,255,255,0.7)]'} shadow-lg z-50 text-4xl cursor-pointer`}
     on:click={() => dispatch('prev')}
     disabled={currentIndex === 0}
   >
@@ -62,7 +62,7 @@
 
   <!-- Fixed Next Button -->
   <button
-    class={`fixed right-4 top-[66%] md:top-1/2 transform -translate-y-1/2 w-20 h-20 rounded-full ${isDarkMode ? 'bg-[#1e1e1e]' : 'bg-[rgba(255,255,255,0.7)]'} shadow-lg z-50 text-4xl cursor-pointer`}
+    class={`next fixed right-4 top-[66%] md:top-1/2 transform -translate-y-1/2 w-20 h-20 rounded-full ${isDarkMode ? 'bg-[#1e1e1e]' : 'bg-[rgba(255,255,255,0.7)]'} shadow-lg z-50 text-4xl cursor-pointer`}
     on:click={() => dispatch('next')}
     disabled={!allowNextAtEnd && currentIndex >= questionLimit - 1}
   >
@@ -79,3 +79,15 @@
     </button>
   {/if}
 {/if}
+<style>
+  @media (min-width: 861px) {
+    .previous, .next {
+      --pane: calc(100vw - var(--pdf-width, 0px));
+      --gutter: max(56px, (var(--pane) - 40rem) / 2);
+      width: 44px;
+      height: 44px;
+    }
+    .previous { left: calc(var(--gutter) - 50px); }
+    .next { right: calc(var(--pdf-width, 0px) + var(--gutter) - 50px); }
+  }
+</style>
