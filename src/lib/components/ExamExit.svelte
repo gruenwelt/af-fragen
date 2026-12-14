@@ -1,4 +1,5 @@
 <script lang="ts">
+ import { english } from '$lib/stores/language';
 	export let last: boolean;
 	export let title: string;
 	export let total: number;
@@ -24,17 +25,17 @@
 >
 	<div class="flex min-h-[368px] flex-col items-center justify-center">
 		<h2 bind:this={heading} tabindex="-1" id="exit-title" class="outline-none mb-6 text-lg font-bold">{title}</h2>
-		<p class="text-3xl leading-snug font-bold">{answered} von {total} beantwortet</p>
-		<p class="my-5 text-sm">Beim Abbruch der gesamten Prüfung gehen alle Antworten verloren.</p>
+		<p class="text-3xl leading-snug font-bold">{answered}{$english ? " of " : " von "}{total} {$english ? "answered" : "beantwortet"}</p>
+		<p class="my-5 text-sm">{$english ? "Quitting the exam will discard all your answers." : "Beim Abbruch der gesamten Prüfung gehen alle Antworten verloren."}</p>
 		<div class="flex w-full max-w-xs flex-col gap-3">
 			<button class="bg-blue-600" on:click={() => dialog.close()}
-				>Weiterprüfen</button
+				>{$english ? "Continue exam" : "Weiterprüfen"}</button
 			>
 			<button class="bg-green-600" on:click={submit}>
-				{last ? 'Abgeben und Ergebnis ansehen' : 'Abgeben und zum nächsten Teil →'}
+				{$english ? (last ? 'Submit and view results' : 'Submit and continue →') : last ? 'Abgeben und Ergebnis ansehen' : 'Abgeben und zum nächsten Teil →'}
 			</button>
 			<button class="bg-[color:var(--color-theme-1)]" on:click={onQuit}
-				>Gesamte Prüfung abbrechen</button
+				>{$english ? "Quit exam" : "Gesamte Prüfung abbrechen"}</button
 			>
 		</div>
 	</div>

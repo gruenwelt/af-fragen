@@ -1,4 +1,6 @@
 <script lang="ts">
+ import Language from '$lib/components/Language.svelte';
+ import { english } from '$lib/stores/language';
 import { exams, selectedExam } from '$lib/exams';
 import { base, page } from '$lib/routing';
 import { browser } from '$app/env';
@@ -7,10 +9,7 @@ import { isDarkMode } from '$lib/stores/theme';
 import { isMobile } from '$lib/stores/device';
 import { onMount } from 'svelte';
 
-let github = '';
-let githubWhite = '';
-$: github = `${base}/github.svg`;
-$: githubWhite = `${base}/github-white.png`;
+
 
 // Shape-based nav background controls
 let gap = 1.25;   // em, spacing between nav items
@@ -71,11 +70,7 @@ const practice = [
 {:else if isDesktop}
 <header>
 	<div class="corner">
-		<a href="https://github.com/gruenwelt">
-			<div class="w-8 h-8 flex items-center justify-center">
-				<img src={$isDarkMode ? githubWhite : github} alt="GitHub" aria-label="GitHub Profil" class="w-full h-full object-contain" />
-			</div>
-		</a>
+		<Language />
 	</div>
 
 	{#if !isInfoPage}
@@ -92,13 +87,13 @@ const practice = [
 		<div class="shape" style="--sz:{sz}px; --r:{r}px; --h:{navMainH}px;" bind:clientHeight={navMainH}></div>
 		<ul style="--gap:{gap}em">
 			<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
-				<a href={`${base}/${currentSearch}`}>Üben</a>
+				<a href={`${base}/${currentSearch}`}>{$english ? "Practice" : "Üben"}</a>
 			</li>
 			<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
-				<a href={`${base}/fragen${currentSearch}`}>Fragen</a>
+				<a href={`${base}/fragen${currentSearch}`}>{$english ? "Questions" : "Fragen"}</a>
 			</li>
 			<li aria-current={isExam ? 'page' : undefined}>
-				<a href={isExam ? $page.url.href : base + '/pruefung'}>Prüfung</a>
+				<a href={isExam ? $page.url.href : base + '/pruefung'}>{$english ? "Exam" : "Prüfung"}</a>
 			</li>
 			<li aria-current={browser && currentPath === base + '/info' ? 'page' : undefined}>
 				<a href={`${base}/info${currentSearch}`}>Info</a>
@@ -118,11 +113,7 @@ const practice = [
 {:else}
 <header>
 	<div class="corner">
-		<a href="https://github.com/gruenwelt">
-			<div class="w-8 h-8 flex items-center justify-center">
-				<img src={$isDarkMode ? githubWhite : github} alt="GitHub" aria-label="GitHub Profil" class="w-full h-full object-contain" />
-			</div>
-		</a>
+		<Language />
 	</div>
 
 	<div style="display: flex; flex-direction: column; align-items: center;">
@@ -140,13 +131,13 @@ const practice = [
 						</li>
 					{/if}
 					<li aria-current={browser && currentPath === base + '/' ? 'page' : undefined}>
-						<a href={`${base}/${currentSearch}`}>Üben</a>
+						<a href={`${base}/${currentSearch}`}>{$english ? "Practice" : "Üben"}</a>
 					</li>
 					<li aria-current={browser && currentPath === base + '/fragen' ? 'page' : undefined}>
-						<a href={`${base}/fragen${currentSearch}`}>Fragen</a>
+						<a href={`${base}/fragen${currentSearch}`}>{$english ? "Questions" : "Fragen"}</a>
 					</li>
 					<li aria-current={isExam ? 'page' : undefined}>
-						<a href={isExam ? $page.url.href : base + '/pruefung'}>Prüfung</a>
+						<a href={isExam ? $page.url.href : base + '/pruefung'}>{$english ? "Exam" : "Prüfung"}</a>
 					</li>
 					<li aria-current={browser && currentPath === base + '/info' ? 'page' : undefined}>
 						<a href={`${base}/info${currentSearch}`}>Info</a>
@@ -182,13 +173,12 @@ const practice = [
 		position: relative;
 		display: flex;
 		justify-content: center;
-		--background: rgba(255, 255, 255, 0.7);
 	}
 
 	.shape {
 		position: absolute;
 		inset: 0;
-		background: var(--background);
+		background: var(--nav-background);
 		/* extend width by sz on both sides and recenter */
 		width: calc(100% + 2 * var(--sz));
 		height: 100%;
@@ -210,6 +200,7 @@ const practice = [
 	}
 
 	header {
+		--nav-background: rgba(255, 255, 255, 0.7);
 		display: flex;
 		justify-content: space-between;
 	}
@@ -219,19 +210,7 @@ const practice = [
 		height: 3em;
 	}
 
-	.corner a {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 100%;
-		height: 100%;
-	}
-
-	.corner img {
-		width: 2em;
-		height: 2em;
-		object-fit: contain;
-	}
+	.corner:first-child { display: grid; place-items: center; }
 
 	ul {
 		position: relative;
@@ -318,8 +297,8 @@ const practice = [
 	nav ul > li:first-of-type > *:first-child { padding-left: 0 !important; }
 	nav ul > li:last-of-type > *:last-child { padding-right: 0 !important; }
 
-:global(.dark) nav {
-	--background: rgba(30, 30, 30, 0.7);
+:global(.dark) header {
+	--nav-background: rgba(30, 30, 30, 0.7);
 }
 
 
@@ -339,7 +318,6 @@ const practice = [
   nav ul {gap: 2.3vw; padding-inline: 0;}
   nav a {font-size: clamp(10px, 3vw, 12.8px); letter-spacing: .04em;}
   .shape {--sz: 10px !important;}
-  .corner img {width: 25px; height: 25px;}
   .corner-toggle {padding: 0; transform: scale(.8);}
   button.hamburger {font-size: 1.1rem;}
 }

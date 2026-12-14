@@ -1,4 +1,5 @@
 <script lang="ts">
+ import { english } from '$lib/stores/language';
   import { createEventDispatcher } from 'svelte';
   import { isDarkMode } from '$lib/stores/theme';
   import { browser } from '$app/env';
@@ -66,18 +67,18 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
 
 {#if open}
   <div class="pdfpanel-overlay">
-    <button type="button" class="pdfpanel-backdrop" aria-label="Schließen" on:click={close}></button>
+    <button type="button" class="pdfpanel-backdrop" aria-label={$english ? "Close" : "Schließen"} on:click={close}></button>
 
     <div
       class={`pdfpanel ${panelTone}`}
       role="dialog"
-      aria-label={title}
+      aria-label={$english?'Reference sheets':title}
     >
       <button
         type="button"
         class="pdfpanel-close absolute top-3 right-3 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none cursor-pointer"
         on:click={close}
-        aria-label="Schließen"
+        aria-label={$english ? "Close" : "Schließen"}
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="#374151" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -86,7 +87,7 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
 
       <div class="pdfpanel-body">
         {#if mLoading}
-          <div class="pdfpanel-empty">Lade Seiten…</div>
+          <div class="pdfpanel-empty">{$english ? "Loading pages…" : "Lade Seiten…"}</div>
         {:else if mError}
           <div class="pdfpanel-empty">{mError}</div>
         {:else if mImages && mImages.length}
@@ -110,7 +111,7 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
             {/each}
           {/if}
         {:else}
-          <div class="pdfpanel-empty">Keine Bilder gefunden.</div>
+          <div class="pdfpanel-empty">{$english ? "No images found." : "Keine Bilder gefunden."}</div>
         {/if}
       </div>
     </div>
@@ -128,7 +129,7 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
            : 'bg-white text-gray-700 hover:bg-gray-50'}
          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-sky-500`}
     on:click={() => { open = true; dispatch('toggle'); }}
-    aria-label="PDF öffnen"
+    aria-label={$english ? "Open PDF" : "PDF öffnen"}
   >
     <svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.5" style="transform: translateX(2px)" aria-hidden="true">
       <rect x="2" y="3" width="18" height="18" rx="3" />

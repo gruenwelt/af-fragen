@@ -1,4 +1,9 @@
 <script lang="ts">
+ import { english } from '$lib/stores/language';
+  import topics from '$lib/data/topics-en.json';
+  import { translations } from '$lib/stores/language';
+  $: lines = $translations[q.number];
+  const topic = (name:string, en:boolean) => en ? (topics as Record<string,string>)[name] ?? name : name;
   // Environment and routing imports
   import { browser } from '$app/env';
   import { page } from '$lib/routing';
@@ -30,7 +35,7 @@
   onMount(() => {
     if (!shuffledAnswers || shuffledAnswers.length === 0) {
       const answers = ['a', 'b', 'c', 'd'].map((key) => ({
-        html: q[`answer${key.toUpperCase()}Html`],
+        answer: key, html: q[`answer${key.toUpperCase()}Html`],
         picture: q[`picture_${key}`]
       }));
       shuffledAnswers = shuffleAnswers
@@ -59,7 +64,7 @@
   }
 </script>
 
-<article
+<article lang="de"
   data-question-id={q.number}
   class={`bg-white shadow-md rounded-lg p-4 border ${
     isHighlighted && isDesktop ? 'border-[color:var(--color-theme-1)]' : 'border-gray-200'
@@ -80,14 +85,17 @@
     <div class="text-center">{@html decodeHtmlEntities(q.questionHtml ?? '')}</div>
   {/if}
 
+  {#if $english && lines?.[0]}<div lang="en" class="translation">{@html lines[0]}</div>{/if}
   <div class="h-4"></div>
 
   <div class={
-    (q && isLongAnswer(q)) || (!isDesktop && shuffledAnswers.some(ans => ans.picture))
+    $english || (q && isLongAnswer(q)) || (!isDesktop && shuffledAnswers.some(ans => ans.picture))
       ? "grid grid-cols-1 gap-3"
       : "grid grid-cols-2 gap-3"
   }>
     {#each shuffledAnswers as ans, idx}
+      {@const answerIndex = ans.originalIndex ?? 'abcd'.indexOf(ans.answer)}
+      {@const translated = answerIndex >= 0 ? lines?.[answerIndex + 1] : ''}
       <button
         type="button"
         class={[
@@ -138,17 +146,22 @@
         {:else}
           <div class="text-center">{@html decodeHtmlEntities(ans.html ?? '')}</div>
         {/if}
+        {#if $english && translated}
+          <div lang="en" class="translation">{@html translated}</div>
+        {/if}
       </button>
     {/each}
   </div>
 
-  <footer class="mt-4 text-[0.6rem] text-gray-500 italic text-center">
-    {q.number} – {q.section1}; {q.section2}; {q.section3}
+  <footer lang={$english ? 'en':'de'} class="mt-4 text-[0.6rem] text-gray-500 italic text-center">
+    {q.number} – {topic(q.section1, $english)}; {topic(q.section2, $english)}; {topic(q.section3, $english)}
   </footer>
 </article>
 
 <style>
+  .translation {font-size:0.88em;line-height:1.45;opacity:.82;margin-top:.32rem;text-align:center;overflow-wrap:anywhere}
   .answer-box {
+    flex-direction:column;
     border-radius: 0.5rem;
     padding: 0.75rem;
     min-height: 1rem;

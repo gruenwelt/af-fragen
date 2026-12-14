@@ -1,4 +1,5 @@
 <script lang="ts">
+ import { english } from '$lib/stores/language';
   export let reviewLabel = 'Rückblick';
   export let onReview: (() => void) | undefined;
   export let onFinish: () => void;
@@ -10,13 +11,13 @@
       class="px-2 sm:px-4 py-3 min-w-0 flex-1 max-w-[12rem] rounded-full text-base font-medium shadow transition-all cursor-pointer bg-blue-600 text-white"
       on:click={onReview}
     >
-      {reviewLabel}
+      { $english ? (reviewLabel === 'Rückblick' ? 'Review' : 'Retry mistakes') : reviewLabel }
     </button>
   {/if}
   <button
     class="px-2 sm:px-4 py-3 min-w-0 flex-1 max-w-[12rem] rounded-full text-base font-medium shadow transition-all cursor-pointer bg-[color:var(--color-theme-1)] text-white"
     on:click={onFinish}
   >
-    Beenden
+    {$english ? "Finish" : "Beenden"}
   </button>
 </div>

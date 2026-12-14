@@ -1,4 +1,5 @@
 <script lang="ts">
+ import { english } from '$lib/stores/language';
 	import { tick } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { isDarkMode } from '$lib/stores/theme';
@@ -130,7 +131,7 @@
 		bind:this={panel}
 		role="dialog"
 		tabindex="-1"
-		aria-label="Taschenrechner"
+		aria-label={$english ? "Calculator" : "Taschenrechner"}
 		class:night={$isDarkMode}
 		style:left={x + 'px'}
 		style:top={y + 'px'}
@@ -141,23 +142,23 @@
 			<button
 				class="handle"
 				bind:this={handle}
-				title="Zum Verschieben ziehen oder Pfeiltasten verwenden"
+				title={$english ? "Drag or use the arrow keys to move" : "Zum Verschieben ziehen oder Pfeiltasten verwenden"}
 				on:pointerdown={start}
 				on:pointermove={(e) => {
 					if (handle.hasPointerCapture(e.pointerId)) move(e.clientX - dx, e.clientY - dy);
 				}}
 			>
-				<span aria-hidden="true">⠿</span> Rechner
+				<span aria-hidden="true">⠿</span> {$english ? "Calculator" : "Rechner"}
 			</button>
-			<button aria-label="Rechner schließen" on:click={toggle}>×</button>
+			<button aria-label={$english ? "Close calculator" : "Rechner schließen"} on:click={toggle}>×</button>
 		</div>
 		<output
-			><small>{operator ? String(left).replace('.', ',') + ' ' + operator : ''}</small
-			>{display.replace('.', ',')}</output
+			><small>{operator ? String(left).replace('.', $english ? '.' : ',') + ' ' + operator : ''}</small
+			>{$english ? (display === 'Fehler' ? 'Error' : display) : display.replace('.', ',')}</output
 		>
 		<div class="keys">
 			{#each keys as key}
-				<button class:equals={key === '='} on:click={() => press(key)}>{key}</button>
+				<button class:equals={key === '='} on:click={() => press(key)}>{$english && key === ',' ? '.' : key}</button>
 			{/each}
 		</div>
 	</div>
@@ -166,8 +167,8 @@
 		bind:this={launcher}
 		class="launch"
 		class:night={$isDarkMode}
-		aria-label="Rechner öffnen"
-		title="Rechner"
+		aria-label={$english ? "Open calculator" : "Rechner öffnen"}
+		title={$english ? "Calculator" : "Rechner"}
 		on:click={toggle}
 	>
 		<svg

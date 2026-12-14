@@ -1,0 +1,116 @@
+<script lang="ts">
+	import { english } from '$lib/stores/language';
+	import { onMount } from 'svelte';
+	let expanded = false;
+	let root: HTMLDivElement;
+	let trigger: HTMLButtonElement;
+	onMount(() => {
+		try {
+			english.set(localStorage.getItem('funkfragen-preferred-language') === 'en');
+		} catch {
+			english.set(false);
+		}
+		return english.subscribe((value) => {
+			document.documentElement.lang = value ? 'en' : 'de';
+			try {
+				localStorage.setItem('funkfragen-preferred-language', document.documentElement.lang);
+			} catch {}
+		});
+	});
+	function close() {
+		expanded = false;
+		trigger.focus();
+	}
+</script>
+
+<svelte:window
+	on:pointerdown={(e) => {
+		if (!root.contains(e.target as Node)) expanded = false;
+	}}
+	on:keydown={(e) => {
+		if (expanded && e.key === 'Escape') close();
+	}}
+/>
+<div bind:this={root}>
+	<button
+		bind:this={trigger}
+		aria-label="Sprache / Language"
+		title="Deutsch / English"
+		aria-expanded={expanded}
+		on:click={() => (expanded = !expanded)}
+	>
+		<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
+			><path
+				d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17A15.65 15.65 0 0 1 9 11.35 15.56 15.56 0 0 1 6.69 8h-2a17.56 17.56 0 0 0 2.98 4.56L2.58 17.58 4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"
+			/></svg
+		>
+	</button>
+	{#if expanded}
+		<section class="rounded-xl bg-white shadow-lg dark:bg-[#1e1e1e]">
+			{#each ['Deutsch', 'English'] as label, index}
+				<button
+					lang={index ? 'en' : 'de'}
+					aria-pressed={$english === Boolean(index)}
+					on:click={() => {
+						english.set(Boolean(index));
+						close();
+					}}>{label}</button
+				>
+			{/each}
+		</section>
+	{/if}
+</div>
+
+<style>
+	div {
+		position: relative;
+		z-index: 90;
+	}
+	button {
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 40px;
+		width: 34px;
+		color: inherit;
+	}
+	button[aria-expanded] {
+		width: 40px;
+	}
+	button svg {
+		width: 32px;
+		height: 32px;
+		padding: 5px;
+		border-radius: 50%;
+		background: var(--nav-background);
+	}
+	@media (max-width: 500px) {
+		button svg {
+			width: 25px;
+			height: 25px;
+			padding: 4px;
+		}
+	}
+	button:hover,
+	button[aria-expanded='true'],
+	button[aria-pressed='true'] {
+		color: var(--color-theme-1);
+	}
+	section {
+		position: absolute;
+		left: 0;
+		top: 100%;
+		padding: 6px;
+		width: 148px;
+	}
+	section button {
+		width: 100%;
+		justify-content: space-between;
+		padding: 0 10px;
+		font-size: 15px;
+	}
+	button[aria-pressed='true']::after {
+		content: '✓';
+	}
+</style>

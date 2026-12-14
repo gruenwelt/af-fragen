@@ -1,6 +1,7 @@
 
 
 <script lang="ts">
+ import { english } from '$lib/stores/language';
   import StartButton from "./StartButton.svelte";
   export let questionLimit: number;
   export let onSetLimit: (limit: number) => void;
@@ -20,13 +21,13 @@
           on:click={() => onSetLimit(limit)}
         >
           <span aria-hidden="true">{limit}</span>
-          <span class="sr-only">Teste {limit} Fragen</span>
+          <span class="sr-only">{$english ? "Practise" : "Teste"} {limit} {$english ? "questions" : "Fragen"}</span>
         </button>
       {/each}
     </div>
     <StartButton {onStartSession}>
-      <span class="sr-only">Los geht’s! (Test starten)</span>
-      <span aria-hidden="true">Los geht’s!</span>
+      <span class="sr-only">{$english ? "Start" : "Los geht’s!"} {$english ? "(Start practice)" : "(Test starten)"}</span>
+      <span aria-hidden="true">{$english ? "Start" : "Los geht’s!"}</span>
     </StartButton>
   </div>
 </div>

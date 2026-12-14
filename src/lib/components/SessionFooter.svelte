@@ -1,4 +1,5 @@
 <script lang="ts">
+ import { english } from '$lib/stores/language';
   import { createEventDispatcher } from 'svelte';
   export let currentIndex: number;
   export let limitedQuestions: any[] = [];
@@ -44,8 +45,8 @@
       <button
         class="w-12 h-12 rounded-full bg-red-500 text-lg font-bold cursor-pointer text-white flex items-center justify-center"
         on:click={() => dispatch('showResults')}
-        aria-label={part ? 'Prüfungsoptionen' : 'Show results'}
-        title={part ? 'Prüfungsoptionen' : undefined}
+        aria-label={part ? ($english?'Exam options':'Prüfungsoptionen') : 'Show results'}
+        title={part ? ($english?'Exam options':'Prüfungsoptionen') : undefined}
       >
         <svg xmlns="http://www.w3.org/2000/svg" 
              fill="none" 

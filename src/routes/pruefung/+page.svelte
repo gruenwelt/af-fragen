@@ -1,4 +1,5 @@
 <script lang="ts">
+ import { english, translations } from '$lib/stores/language';
 	import { browser } from '$app/env';
 	import { isMobile } from '$lib/stores/device';
 	import ExamExit from '$lib/components/ExamExit.svelte';
@@ -16,7 +17,8 @@
 	import { getShuffledAnswers } from '$lib/utils/shufflingAnswers';
 	import 'katex/dist/katex.min.css';
 
-	const names: Record<string, string> = {
+	let names: Record<string,string>;
+ $: names = $english ? {V:'Regulations', B:'Operating procedures', N:'Technical N', E:'Technical E', A:'Technical A'} : {
 		V: 'Vorschriften',
 		B: 'Betriebliche Kenntnisse',
 		N: 'Technik N',
@@ -27,7 +29,7 @@
 	import { beforeNavigate } from '$app/navigation';
 	import { selectedExam } from '$lib/exams';
 	$: exam = selectedExam(browser ? $page.url.searchParams.get('exam') : null);
-	$: title = (exam.key.length === 1 ? 'Klasse ' : 'Zusatzprüfung ') + exam.label;
+	$: title = ($english ? (exam.key.length === 1 ? 'Class ' : 'Upgrade ') : exam.key.length === 1 ? 'Klasse ' : 'Zusatzprüfung ') + exam.label;
 	beforeNavigate(({ from, to, cancel }) => {
 		if (
 			from?.url.href !== to?.url.href &&
@@ -173,21 +175,21 @@
 	{#if mode === 'setup'}
 		<div class="intro">
 			<h1>{title}</h1>
-			<p>{plan.length * 25} Fragen · {plan.reduce((sum, key) => sum + minutes(key), 0)} Minuten</p>
+			<p>{plan.length * 25} {$english ? "questions" : "Fragen"} · {plan.reduce((sum, key) => sum + minutes(key), 0)}{$english ? " minutes" : " Minuten"}</p>
 		</div>
 		<article class="my-5 rounded-lg border border-gray-200 bg-white p-4 shadow-md">
 			{#each plan as key}
 				<div class="row">
-					<i>{key}</i><span class="flex-1">{names[key]}</span><span class="count">25 Fragen</span><span>{minutes(key)} min</span>
+					<i>{key}</i><span class="flex-1">{names[key]}</span><span class="count">25 {$english ? "questions" : "Fragen"}</span><span>{minutes(key)} min</span>
 				</div>
 			{/each}
-			<p>Mindestens 19 von 25 richtig pro Teil. Die Auswertung folgt am Schluss.</p>
+			<p>{$english ? "You need at least 19 out of 25 correct in each section. Results appear at the end." : "Mindestens 19 von 25 richtig pro Teil. Die Auswertung folgt am Schluss."}</p>
 		</article>
 		<StartButton
 			onStartSession={() => {
 				results = [];
 				start(plan);
-			}}>Prüfung starten</StartButton
+			}}>{$english ? "Start exam" : "Prüfung starten"}</StartButton
 		>
 	{:else if mode === 'exam'}
 		{#key current.number}
@@ -238,33 +240,33 @@
 		/>
 	{:else if mode === 'pause'}
 		<section>
-			<h2>{remaining === 0 ? 'Zeit abgelaufen · ' : ''}{names[id]} abgegeben</h2>
+			<h2>{remaining === 0 ? ($english ? 'Time is up · ' : 'Zeit abgelaufen · ') : ''}{names[id]}{$english ? " submitted" : " abgegeben"}</h2>
 			<p>
-				Als Nächstes folgt {names[parts[step + 1]]} mit {retries.find(r => r.id === parts[step + 1])?.items.length ?? 25} Fragen in {minutes(parts[step + 1])} Minuten.
+				{$english ? "Next up" : "Als Nächstes folgt"} {names[parts[step + 1]]} {$english ? "with" : "mit"} {retries.find(r => r.id === parts[step + 1])?.items.length ?? 25} {$english ? "questions" : "Fragen"} in {minutes(parts[step + 1])}{$english ? " minutes" : " Minuten"}.
 			</p>
 		</section>
 		<StartButton
 			onStartSession={() => {
 				step++;
 				begin();
-			}}>Nächsten Teil starten →</StartButton
+			}}>{$english ? "Start next section" : "Nächsten Teil starten"} →</StartButton
 		>
 	{:else if mode === 'results'}
-		<h1>{title} · {failed.length ? 'Nicht bestanden' : 'Bestanden'}</h1>
+		<h1>{title} · {failed.length ? ($english ? 'Failed' : 'Nicht bestanden') : ($english ? 'Passed' : 'Bestanden')}</h1>
 		{#if failed.length === 1 && failed[0].score >= 17}<p>
-				Eine mündliche Nachprüfung ist nach Entscheidung des Vorsitzes möglich.
+				{$english ? "The chair may allow an oral re-examination." : "Eine mündliche Nachprüfung ist nach Entscheidung des Vorsitzes möglich."}
 			</p>{/if}
 		<article class="my-5 rounded-lg border border-gray-200 bg-white p-4 shadow-md">
 			{#each results as r}
 				<details>
 					<summary
 						>{names[r.id]} · {r.score}/25 · {r.score >= 19
-							? 'Bestanden'
-							: 'Nicht bestanden'}</summary
+							? ($english ? 'Passed' : 'Bestanden')
+							: ($english ? 'Failed' : 'Nicht bestanden')}</summary
 					>
 					{#each r.items as q}
 						{#if missed(q)}
-							<h3>{q.number} · {@html q.questionHtml}</h3>
+							<h3>{q.number} · {@html q.questionHtml}</h3>{#if $english}<p>{@html $translations[q.number]?.[0] ?? ""}</p>{/if}
 							{#if q.picture_question}<img
 									src={'/svgs-2x/' + q.picture_question + '.svg'}
 									alt="Abbildung"
@@ -272,7 +274,7 @@
 							{#each q.answers as a, j}
 								{#if j === q.pick || a.originalIndex === 0}
 									<p>
-										{j !== q.pick ? 'Richtig' : a.originalIndex === 0 ? 'Deine Antwort (richtig)' : 'Deine Antwort'} — {@html a.html ?? ''}
+										{j !== q.pick ? ($english ? 'Correct' : 'Richtig') : a.originalIndex === 0 ? ($english ? 'Your answer (correct)' : 'Deine Antwort (richtig)') : ($english ? 'Your answer' : 'Deine Antwort')} — {@html a.html ?? ''}{#if $english}<br/>{@html $translations[q.number]?.[a.originalIndex+1] ?? ''}{/if}
 									</p>
 									{#if a.picture}<img src={'/svgs-2x/' + a.picture + '.svg'} alt="Antwort" />{/if}
 								{/if}
@@ -287,9 +289,9 @@
 				onFinish={quitExam}
 			/>
 		</article>
-	{:else if mode === 'error'}<p>Fragen konnten nicht geladen werden.</p>
-		<button on:click={() => (mode = 'setup')}>Zurück</button>
-	{:else}<p>Fragen werden geladen …</p>{/if}
+	{:else if mode === 'error'}<p>{$english ? "Could not load questions." : "Fragen konnten nicht geladen werden."}</p>
+		<button on:click={() => (mode = 'setup')}>{$english ? "Back" : "Zurück"}</button>
+	{:else}<p>{$english ? "Loading questions…" : "Fragen werden geladen …"}</p>{/if}
 </div>
 
 <style>

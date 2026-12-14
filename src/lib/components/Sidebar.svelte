@@ -1,6 +1,9 @@
 <script lang="ts">
+ import { english } from '$lib/stores/language';
   import { createEventDispatcher, onMount } from 'svelte';
   import { isDarkMode } from '$lib/stores/theme';
+  import topics from '$lib/data/topics-en.json';
+  const names: Record<string,string> = topics;
   export let treeData;
   export let mobile = false;
   export let visible = true;
@@ -47,12 +50,12 @@
         <ul class="mt-[-0.7rem]">
           {#each treeData as node}
             <li class="mt-4 break-words">
-              <div>{node.title}</div>
+              <div>{$english ? names[node.title] ?? node.title : node.title}</div>
               {#if node.sections}
                 <ul class="ml-4 text-sm">
                   {#each node.sections as child}
                     <li class="mt-4 break-words">
-                      <div>{child.title}</div>
+                      <div>{$english ? names[child.title] ?? child.title : child.title}</div>
                       {#if child.sections}
                         <ul class="ml-6 text-xs">
                           {#each child.sections as grandchild}
@@ -66,7 +69,7 @@
                                   dispatch('sectionclick', grandchild);
                                 }}
                               >
-                                - {grandchild.title}
+                                - {$english ? names[grandchild.title] ?? grandchild.title : grandchild.title}
                               </button>
                             </li>
                           {/each}
@@ -100,12 +103,12 @@
     <ul class="mt-[-0.7rem]">
       {#each treeData as node}
         <li class="mt-4 break-words">
-          <div>{node.title}</div>
+          <div>{$english ? names[node.title] ?? node.title : node.title}</div>
           {#if node.sections}
             <ul class="ml-4 text-sm">
               {#each node.sections as child}
                 <li class="mt-4 break-words">
-                  <div>{child.title}</div>
+                  <div>{$english ? names[child.title] ?? child.title : child.title}</div>
                   {#if child.sections}
                     <ul class="ml-6 text-xs">
                       {#each child.sections as grandchild}
@@ -119,7 +122,7 @@
                               dispatch('sectionclick', grandchild);
                             }}
                           >
-                            - {grandchild.title}
+                            - {$english ? names[grandchild.title] ?? grandchild.title : grandchild.title}
                           </button>
                         </li>
                       {/each}
