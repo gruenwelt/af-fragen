@@ -1,5 +1,43 @@
 <script module lang="ts">
 	let playing: HTMLAudioElement | undefined;
+
+	// Share one observer per list. Native media controls are expensive to
+	// construct and remove during momentum scrolling.
+	const lists = new WeakMap<Element, ReturnType<typeof watchList>>();
+	function watchList(root: Element) {
+		const listeners = new Map<Element, (visible: boolean) => void>();
+		const pending = new Map<Element, boolean>();
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		function flush() {
+			timer = undefined;
+			for (const [node, visible] of pending) listeners.get(node)?.(visible);
+			pending.clear();
+		}
+		function onScroll() {
+			clearTimeout(timer);
+			timer = setTimeout(flush, 120);
+		}
+		const observer = new IntersectionObserver(entries => {
+			for (const entry of entries) pending.set(entry.target, entry.isIntersecting);
+			if (timer === undefined) flush();
+		}, { root, rootMargin: '1200px 0px' });
+		root.addEventListener('scroll', onScroll, { passive: true });
+		return (node: Element, update: (visible: boolean) => void) => {
+			listeners.set(node, update);
+			observer.observe(node);
+			return { destroy() {
+				observer.unobserve(node);
+				listeners.delete(node);
+				pending.delete(node);
+				if (!listeners.size) {
+					clearTimeout(timer);
+					root.removeEventListener('scroll', onScroll);
+					observer.disconnect();
+					lists.delete(root);
+				}
+			} };
+		};
+	}
 </script>
 
 <script lang="ts">
@@ -31,15 +69,17 @@
 
 	// Limit native media players on long catalog pages, keeping playback alive offscreen.
 	function observe(node: HTMLElement) {
-		if (!('IntersectionObserver' in window)) {
+		const root = node.closest('section');
+		if (!root || !('IntersectionObserver' in window)) {
 			nearby = true;
 			return;
 		}
-		const observer = new IntersectionObserver(([entry]) => {
-			nearby = entry.isIntersecting;
-		}, { rootMargin: '400px' });
-		observer.observe(node);
-		return { destroy: () => observer.disconnect() };
+		let subscribe = lists.get(root);
+		if (!subscribe) {
+			subscribe = watchList(root);
+			lists.set(root, subscribe);
+		}
+		return subscribe(node, visible => nearby = visible);
 	}
 
 	function start() {
@@ -77,6 +117,8 @@
 			on:pause={stop}
 			on:error={() => { stop(); failed = true; }}
 		></audio>
+	{:else}
+		<div class="min-w-0 flex-1"></div>
 	{/if}
 	<button type="button" class="ml-1 grid size-11 shrink-0 place-items-center rounded-full hover:text-[var(--color-theme-1)]"
 		title={label} aria-label={label} on:click={listen}>

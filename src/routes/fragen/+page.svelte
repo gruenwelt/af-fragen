@@ -194,7 +194,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 	<Calculator />
 	<PdfPanel title="Hilfsmittel" bind:open={pdfOpen} />
 	{#if !$isMobile && mobileReady}
-		<div class="flex max-w-5xl mx-auto p-4 gap-4 overflow-x-hidden flex-grow overflow-auto">
+		<div class="flex max-w-5xl mx-auto p-4 gap-4 min-h-0 min-w-0 flex-grow overflow-hidden">
 			{#if Sidebar && showSidebar}
 				<svelte:component
 					this={Sidebar}
@@ -212,7 +212,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 
 			<section
 				bind:this={questionsContainer}
-				class="w-[65%] space-y-6 max-h-[90vh] overflow-y-auto overflow-x-hidden scroll-smooth"
+				class="w-[65%] space-y-6 h-full overflow-y-auto overflow-x-hidden overscroll-y-contain"
 				aria-label="Scrollable questions container"
 			>
 				{#if QuestionCard}
@@ -230,7 +230,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 			</section>
 		</div>
 	{:else if mobileReady}
-		<div class="relative max-w-5xl mx-auto px-0 pt-0 pb-0 overflow-x-hidden overflow-hidden h-screen">
+		<div class="relative max-w-5xl mx-auto px-0 pt-0 pb-0 min-h-0 min-w-0 w-full overflow-hidden">
 			{#if Sidebar}
 				<svelte:component
 					this={Sidebar}
@@ -245,7 +245,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 
 			<section
 				bind:this={questionsContainer}
-				class="w-full space-y-6 max-h-[90vh] overflow-y-auto overflow-x-hidden scroll-smooth px-1 pt-1 flex-grow"
+				class="w-full space-y-6 h-full overflow-y-auto overflow-x-hidden overscroll-y-contain px-1 pt-1 flex-grow"
 				aria-label="Scrollable questions container"
 			>
 				{#each filteredQuestions as q}

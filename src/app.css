@@ -243,12 +243,12 @@ article details[open] > summary::before {
     height: 2.5rem;
     border-radius: 50%;
     background: var(--nav-background);
-    backdrop-filter: blur(10px);
     box-shadow: 0 1px 5px rgb(0 0 0 / 18%);
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
   }
+  .pdf-controls .reference-control { backdrop-filter: blur(10px); }
   .reference-control[aria-pressed="true"] {
     box-shadow: inset 0 0 0 2px var(--color-theme-1);
     color: var(--color-theme-1);
