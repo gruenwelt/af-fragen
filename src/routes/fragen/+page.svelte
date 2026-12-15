@@ -2,6 +2,7 @@
 	let headerReady = false;
 	// --- External Imports ---
 import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
+import AudioDownloads from '$lib/components/AudioDownloads.svelte';
 import Audiobook from '$lib/components/Audiobook.svelte';
 import { setContext, onMount, tick } from 'svelte';
 import { base, page } from '$lib/routing';
@@ -186,6 +187,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 </script>
 
 <SeoHead />
+<AudioDownloads />
 <Audiobook bind:voice={$voice} ready={headerReady && !isLoading} bind:this={book} {questions} {selectedClass} {scrollToQuestion} />
 
 {#if isLoading}

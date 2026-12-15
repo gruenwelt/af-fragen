@@ -14,9 +14,9 @@ Der deutsche Fragenkatalog ist die Grundlage. Übersetzungen in elf weitere Spra
 
 Hörprobe zur Frage VA104 auf [Deutsch](https://audio.funkfragen.de/study/de/VA104-de.mp3) und [Englisch](https://audio.funkfragen.de/study/en/VA104-en.mp3).
 
-## Audiodateien in Cloudflare R2
+## Streaming und Offline-Audio
 
-Die MP3-Dateien liegen in Cloudflare R2 und werden bei Bedarf über `audio.funkfragen.de` abgerufen. Sie sind weder im Repository noch im Installationspaket der Web-App enthalten. Für die Wiedergabe sollten Sie eine Internetverbindung einplanen.
+Die MP3-Dateien liegen in Cloudflare R2 und werden bei Bedarf über `audio.funkfragen.de` abgerufen. Über den Downloadpfeil bei einer Frage können Sie eine Aufnahme oder alle Aufnahmen der ausgewählten Sprache (rund 95 MB) für die Offline-Wiedergabe speichern. Die Aufnahmen bleiben im jeweiligen Browser oder in der installierten App. Beim Löschen der Websitedaten gehen sie verloren.
 
 Für die lokale Entwicklung ist kein R2-Zugang erforderlich. Die App verwendet dieselben öffentlichen Audiodateien wie die Website. Wer eigene Aufnahmen bereitstellt, verwendet folgende Pfade im Bucket.
 
@@ -26,6 +26,8 @@ Für die lokale Entwicklung ist kein R2-Zugang erforderlich. Die App verwendet d
 | Themenüberschrift | `titles/de/thorsten/<clip>.mp3` | `titles/en/heart/<clip>.mp3` |
 
 Ersetzen Sie `VA104` durch die jeweilige Fragenummer. Die Kennungen für `<clip>` stehen in [titleAudio.json](src/lib/data/titleAudio.json). Änderungen an den Textübersetzungen aktualisieren die Aufnahmen nicht automatisch. Bei inhaltlichen Korrekturen müssen Sie die betroffenen MP3-Dateien separat neu erzeugen und in R2 hochladen.
+
+Für aktualisierte Offline-Pakete vor dem Build `node scripts/audio-packs.js /pfad/zur/r2-kopie` ausführen. Die Kopie muss die Ordner `study/` und `titles/` enthalten. Die Pakete unter `docs/offline-audio/` werden über GitHub Pages bereitgestellt. Die App lädt die Audiodaten nur auf Wunsch herunter.
 
 ## 🛠️ Lokale Installation
 
@@ -77,7 +79,7 @@ npm run preview
 
 3. **GitHub Pages vorbereiten**
 
-`npm run deploy` prüft den Build und ersetzt den generierten Ordner `docs/`. Nur `CNAME` wird übernommen. Dauerhafte Dateien gehören nach `static/`. Erst ein Push von `docs/` auf `main` veröffentlicht die Seite. Der CI-Test veröffentlicht nichts.
+`npm run deploy` prüft den Build und ersetzt den generierten Ordner `docs/`. Die Domain in `CNAME` bleibt erhalten. Wenn neue Offline-Pakete fehlen, übernimmt das Skript die bisherigen Pakete. Dauerhafte Dateien gehören nach `static/`. Erst ein Push von `docs/` auf `main` veröffentlicht die Seite. Der CI-Test veröffentlicht nichts.
 
 ### Optionale Einstellungen bei aktiviertem Cloudflare-Proxy
 

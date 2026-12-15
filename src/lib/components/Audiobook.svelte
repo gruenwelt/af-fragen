@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { playAudio, releaseAudio } from '$lib/utils/studyAudio';
 	import titleAudio from '$lib/data/titleAudio.json';
 	import { onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -128,6 +129,7 @@
 	function reset() {
 		cancel();
 		index = -1;
+		releaseAudio(audio);
 		audio?.removeAttribute('src');
 		audio?.load();
 	}
@@ -144,7 +146,7 @@
 	function play() {
 		const token = revision;
 		paused = failed = false;
-		audio.play().catch(error => {
+		playAudio(audio).catch(error => {
 			if (token !== revision) return;
 			if (playingTitle && error.name !== 'NotAllowedError') {
 				revision++;

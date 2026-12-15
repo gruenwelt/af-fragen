@@ -190,7 +190,7 @@ html {
 	}
 
 	/* Filled controls keep a contrasting label, including the exam actions. */
-	body button:is(.rounded-full, .rounded-l-full, .rounded-r-full, dialog button):enabled:hover {
+	body button:is(.rounded-full, .rounded-l-full, .rounded-r-full, dialog:not(.audio-downloads) button):enabled:hover {
 		outline: 2px solid var(--color-theme-1);
 		outline-offset: 2px;
 		background-color: var(--color-theme-1);
