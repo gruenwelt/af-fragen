@@ -148,7 +148,7 @@ async function initializeState() {
 	// let isMobile = false;
 	let mobileReady = false;
 
-let pdfOpen = false;
+let pdfOpen = browser && ['en', 'de'].includes(new URL(location.href).searchParams.get('reference') ?? '');
 let drawerOpen = false;
 $: if (!pdfOpen || $isMobile) drawerOpen = false;
 

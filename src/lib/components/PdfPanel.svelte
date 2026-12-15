@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { cacheOffline } from '$lib/utils/cacheOffline';
+  import ReferenceAid from './ReferenceAid.svelte';
   import { language, t } from '$lib/stores/language';
   import { createEventDispatcher } from 'svelte';
   import { isDarkMode } from '$lib/stores/theme';
-  import { browser } from '$app/env';
 import { onDestroy, onMount } from 'svelte';
 
   const dispatch = createEventDispatcher();
@@ -14,46 +13,9 @@ import { onDestroy, onMount } from 'svelte';
 
   let pdfLanguage: 'en' | 'de';
   $: pdfLanguage = $language === 'en' ? 'en' : 'de';
-  $: manifest = pdfLanguage === 'en'
-    ? '/pdf-images/Hilfsmittel_12062024_en/manifest.json'
-    : '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
-  $: pageLabel = pdfLanguage === 'en' ? 'Page' : 'Seite';
-  $: if (browser && open) void fetchManifest(manifest);
-
-
-  // —— Manifest: single consolidated state & helpers ——
-  type PagesManifest = { pages?: string[] };
-  let mImages: string[] = [];
-  let mLoading = false;
-  let mError = '';
-
   $: panelTone = $isDarkMode
     ? 'bg-[#1e1e1e] border-l border-gray-600 text-gray-200'
     : 'bg-white border-l border-gray-200 text-gray-700';
-
-  // —— Manifest fetcher ——
-  async function fetchManifest(path: string) {
-    if (!path) return;
-    mLoading = true;
-    mError = '';
-    try {
-      const res = await fetch(path);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data: PagesManifest = await res.json();
-      if (path !== manifest) return;
-      const pages = Array.isArray(data?.pages) ? data.pages : [];
-      mImages = (pages as (string | undefined)[]).filter(Boolean) as string[];
-      if (!mImages.length) throw new Error('Ungültiges Manifest');
-      cacheOffline(mImages);
-    } catch (e: any) {
-      if (path !== manifest) return;
-      mImages = [];
-      mError = e?.message || 'Manifest konnte nicht geladen werden';
-    } finally {
-      if (path === manifest) mLoading = false;
-    }
-  }
-
 
   onMount(() => {
     window.addEventListener('keydown', onKey);
@@ -102,33 +64,9 @@ import { onDestroy, onMount } from 'svelte';
       </div>
 
       <div class="pdfpanel-body">
-        {#if mLoading}
-          <div class="pdfpanel-empty">{$t("Loading pages…", "Lade Seiten…")}</div>
-        {:else if mError}
-          <div class="pdfpanel-empty">{mError}</div>
-        {:else if mImages && mImages.length}
-          {#if mImages.length > 0}
-            <!-- Render first page without lazy loading -->
-            <img
-              class="panel-image"
-              src={mImages[0]}
-              alt={pageLabel + " 1"}
-              decoding="async"
-            />
-            <!-- Render remaining pages lazily -->
-            {#each mImages.slice(1) as imgSrc, i}
-              <img
-                class="panel-image"
-                src={imgSrc}
-                alt={`${pageLabel} ${i + 2}`}
-                loading="lazy"
-                decoding="async"
-              />
-            {/each}
-          {/if}
-        {:else}
-          <div class="pdfpanel-empty">{$t("No images found.", "Keine Bilder gefunden.")}</div>
-        {/if}
+        {#key pdfLanguage}
+          <ReferenceAid lang={pdfLanguage} />
+        {/key}
       </div>
     </div>
   </div>
@@ -160,10 +98,7 @@ import { onDestroy, onMount } from 'svelte';
   .pdfpanel { position: absolute; right: 0; top: 0; height: 100%; width: 100%; max-width: 960px; display: flex; flex-direction: column; }
   .pdfpanel-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
 
-  .panel-image { display: block; width: 100%; height: auto; margin: 0 0 1px 0; }
-  img.panel-image { max-width: 100%; height: auto; -webkit-user-drag: none; user-select: none; }
 
-  :global(.pdfpanel-empty) { padding: 1rem; font-size: 0.9rem; opacity: 0.7; }
 
   @media (min-width: 861px) {
     .pdfpanel-overlay { z-index: 40; inset: 3rem 0 0 auto; width: var(--pdf-width); }
