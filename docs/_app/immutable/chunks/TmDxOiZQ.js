@@ -1,0 +1,1 @@
+import{N as e,R as t,q as n,z as r}from"./D1rkrmgp.js";function i(i,a){var o=r(),s=n(o);e(s,()=>a.children),t(i,o)}export{i as t};

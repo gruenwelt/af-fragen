@@ -1,4 +1,5 @@
 <script lang="ts">
+ import KeepAwake from '$lib/components/KeepAwake.svelte';
  import SeoHead from "$lib/components/SeoHead.svelte";
 
  import { language, t, translations } from '$lib/stores/language';
@@ -194,6 +195,7 @@
 			}}>{$t("Start exam", "Prüfung starten")}</StartButton
 		>
 	{:else if mode === 'exam'}
+		<KeepAwake />
 		{#key current.number}
 			<QuestionCard
 				q={current}

@@ -1,1 +1,0 @@
-import{K as e,L as t,M as n,R as r}from"./BWYZN09h.js";function i(i,a){var o=r(),s=e(o);n(s,()=>a.children),t(i,o)}export{i as t};

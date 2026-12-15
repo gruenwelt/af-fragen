@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, readdirSync } from 'node:fs';
 
 const read = file => readFileSync('build/' + file, 'utf8');
 const worker = read('sw.js');
@@ -19,7 +19,7 @@ for (const suffix of ['-2', '_en']) {
 	if (suffix === '_en') assert.equal(pages.length, 20);
 	for (const page of pages) {
 		assert(statSync('build' + page).isFile());
-		if (suffix === '_en') assert(worker.includes(page.slice(1)), page);
+		assert(!worker.includes(page.slice(1)), page);
 	}
 }
 
@@ -54,7 +54,14 @@ for (const locale of ['en', ...Object.keys(messages)]) {
 
 const sitemap = read('sitemap.xml');
 const locales = ['de', 'en', ...Object.keys(messages)];
+const assets = readdirSync('build/_app/immutable/assets');
 for (const code of locales) {
+	if (code !== 'de') {
+		for (const type of ['questions', 'topics']) {
+			const file = assets.find(name => name.startsWith(type + '-' + code + '.') && name.endsWith('.json'));
+			assert(file && !worker.includes(file), type + '-' + code);
+		}
+	}
 	for (const route of ['/', '/fragen', '/pruefung', '/info']) {
 		const path = (code === 'de' ? '' : '/' + code) + route;
 		const url = 'https://funkfragen.de' + path;

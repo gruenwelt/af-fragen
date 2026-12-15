@@ -6,6 +6,7 @@
 	import type { Question } from '$lib/types';
 
 	type Track = Question & { section1?: string; section2?: string; section3?: string };
+	export let voice: 'en' | 'de';
 	export let questions: Track[];
 	export let selectedClass: string;
 	export let scrollToQuestion: (id: string) => Promise<void>;
@@ -20,6 +21,10 @@
 	let timer: ReturnType<typeof setTimeout>;
 	let revision = 0;
 	let expectedClass = '';
+	let currentVoice = '';
+	$: if (index >= 0 && locale === $language && voice !== currentVoice) {
+		select(index, paused);
+	}
 	let locale = '';
 	let title = '';
 	let playingTitle = false;
@@ -27,7 +32,78 @@
 	$: english = $language === 'en';
 	$: checkNavigation(selectedClass, $language);
 	function checkNavigation(group: string, languageCode: string) {
-		if (index >= 0 && (locale !== languageCode || group !== expectedClass)) stop();
+		if (index >= 0 && (locale !== languageCode || group !== expectedClass)) { save(); reset(); }
+	}
+
+	export let ready: boolean;
+	let restored = false;
+	let lastSecond = -1;
+	const bookmark = 'funkfragen.reader.v1';
+
+	function save() {
+		if (index < 0 || !audio) return;
+		const time = playingTitle || speaking ? 0 : audio.currentTime;
+		lastSecond = Math.floor(time);
+		try {
+			localStorage.setItem(bookmark, JSON.stringify({
+				id: tracks[index].number, voice: currentVoice, locale, time
+			}));
+		} catch { /* Playback is independent of storage access. */ }
+	}
+
+	$: if (ready && tracks.length && audio && !restored) {
+		restored = true;
+		restore();
+	}
+
+	function restore() {
+		try {
+			const saved = JSON.parse(localStorage.getItem(bookmark) || 'null');
+			if (!saved || saved.locale !== $language || !['en', 'de'].includes(saved.voice)) return;
+			const next = tracks.findIndex(q => q.number === saved.id && q.topLevelClass === selectedClass);
+			if (next < 0 || !Number.isFinite(saved.time) || saved.time < 0) return;
+			locale = $language;
+			expectedClass = selectedClass;
+			voice = saved.voice;
+			select(next, true);
+			audio.currentTime = saved.time;
+		} catch { /* Ignore unavailable or invalid bookmarks. */ }
+	}
+
+	function mediaControls(_node: HTMLElement) {
+		const session = navigator.mediaSession;
+		if (!session) return;
+		const actions: Partial<Record<MediaSessionAction, () => void>> = {
+			play: () => { if (paused) toggle(); },
+			pause: () => { if (!paused) toggle(); },
+			previoustrack: () => { if (index > 0) select(index - 1); },
+			nexttrack: () => select(index + 1),
+			stop
+		};
+		const keys = Object.keys(actions) as MediaSessionAction[];
+		function register(enabled: boolean) {
+			for (const key of keys) {
+				try { session.setActionHandler(key, enabled ? actions[key]! : null); }
+				catch { /* Some browsers implement only a subset of controls. */ }
+			}
+		}
+		register(true);
+		return { destroy() {
+			register(false);
+			session.metadata = null;
+			session.playbackState = 'none';
+		} };
+	}
+
+	$: if (index >= 0 && navigator.mediaSession && typeof MediaMetadata !== 'undefined') {
+		navigator.mediaSession.metadata = new MediaMetadata({
+			title: tracks[index].number + (title ? ' · ' + title : ''),
+			artist: 'Funkfragen',
+			artwork: [{ src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' }]
+		});
+	}
+	$: if (index >= 0 && navigator.mediaSession) {
+		navigator.mediaSession.playbackState = paused ? 'paused' : 'playing';
 	}
 
 	export function follow() {
@@ -43,13 +119,20 @@
 	}
 
 	export function stop() {
+		if (index >= 0) {
+			try { localStorage.removeItem(bookmark); } catch { /* Storage unavailable. */ }
+		}
+		reset();
+	}
+
+	function reset() {
 		cancel();
 		index = -1;
 		audio?.removeAttribute('src');
 		audio?.load();
 	}
 
-	onDestroy(stop);
+	onDestroy(() => { save(); reset(); });
 
 	export function start(id: string) {
 		locale = $language;
@@ -74,14 +157,14 @@
 		});
 	}
 
-	function select(next: number) {
+	function select(next: number, stayPaused = false) {
 		if (!tracks[next]) return stop();
 		cancel();
 		const token = revision;
 		index = next;
 		paused = failed = false;
 		const q = tracks[index];
-		const lang = english ? 'en' : 'de';
+		const lang = currentVoice = voice;
 		playingTitle = false;
 		questionUrl = `https://audio.funkfragen.de/study/${lang}/${q.number}-${lang}.mp3`;
 		audio.src = questionUrl;
@@ -95,16 +178,21 @@
 			});
 		} else follow();
 
+		if (!stayPaused) save();
 		const previous = title;
 		title = [q.section2, q.section3].filter(Boolean).map(part =>
 			english ? $topics[part!] ?? part : part
 		).join(' · ') || q.section1 || '';
+		if (stayPaused) {
+			paused = true;
+			return;
+		}
 		if (!title || title === previous) return play();
 		const key = [q.section2, q.section3].filter(Boolean).join(' · ') || q.section1 || '';
 		const clip = titleAudio[key as keyof typeof titleAudio];
 		if (clip) {
 			playingTitle = true;
-			audio.src = `https://audio.funkfragen.de/titles/${english ? 'en/heart' : 'de/thorsten'}/${clip}.mp3`;
+			audio.src = `https://audio.funkfragen.de/titles/${voice === 'en' ? 'en/heart' : 'de/thorsten'}/${clip}.mp3`;
 			return play();
 		}
 		announce(!previous);
@@ -126,8 +214,9 @@
 		}
 
 		// Keep one media element for the entire reading session, including class changes.
-		const intro = new SpeechSynthesisUtterance(title);
-		intro.lang = english ? 'en-GB' : 'de-DE';
+		const intro = new SpeechSynthesisUtterance(voice === 'en' ? title :
+			[tracks[index].section2, tracks[index].section3].filter(Boolean).join(' · ') || tracks[index].section1);
+		intro.lang = voice === 'en' ? 'en-GB' : 'de-DE';
 		speaking = true;
 		function finish() {
 			if (token !== revision || !speaking) return;
@@ -155,16 +244,19 @@
 	}
 </script>
 
-<audio bind:this={audio} preload="none" on:ended={() => {
+<svelte:window on:pagehide={save} />
+<audio bind:this={audio} on:timeupdate={() => {
+	if (!playingTitle && Math.floor(audio.currentTime) !== lastSecond) save();
+}} preload="none" on:ended={() => {
 	if (index >= 0 && audio.ended && !paused) {
 		if (playingTitle) question();
 		else select(index + 1);
 	}
 }} on:pause={() => {
-	if (audio.paused && !audio.ended && !speaking && audio.currentTime > 0) paused = true;
+	if (audio.paused && !audio.ended && !speaking && audio.currentTime > 0) { paused = true; save(); }
 }} on:play={() => paused = false}></audio>
 {#if index >= 0}
-	<div class="reader" lang={english ? 'en' : 'de'}>
+	<div use:mediaControls class="reader" lang={english ? 'en' : 'de'}>
 		<button disabled={!index} aria-label={english ? 'Previous' : 'Zurück'} on:click={() => select(index - 1)}>←</button>
 		<button class="play" aria-label={paused ? (english ? 'Resume' : 'Fortsetzen') : 'Pause'} on:click={toggle}>
 			{paused ? '▶' : 'Ⅱ'}

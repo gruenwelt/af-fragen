@@ -1,4 +1,5 @@
 import { derived, writable } from 'svelte/store';
+import { cacheOffline } from '$lib/utils/cacheOffline';
 import messages from '$lib/data/messages.json';
 
 export const languages = [
@@ -30,12 +31,18 @@ export const t = derived(language, (code) => {
 });
 
 // Keep the original German available while loading and ignore late responses after a switch.
-function dictionary<T>(files: Record<string, () => Promise<Record<string, T>>>, prefix: string) {
+function dictionary<T>(files: Record<string, string>, prefix: string) {
 	return derived<typeof language, Record<string, T>>(language, (code, set) => {
 		let active = true;
 		set({});
 		if (code !== 'de') {
-			files[`../data/${prefix}-${code}.json`]()
+			const url = files[`../data/${prefix}-${code}.json`];
+			const firstVisit = !navigator.serviceWorker?.controller;
+			fetch(url).then(response => {
+				if (!response.ok) throw new Error(response.statusText);
+				if (firstVisit) cacheOffline([url]);
+				return response.json();
+			})
 				.then((data) => { if (active) set(data); })
 				.catch(() => { if (active) language.set('de'); });
 		}
@@ -44,8 +51,8 @@ function dictionary<T>(files: Record<string, () => Promise<Record<string, T>>>, 
 }
 
 export const translations = dictionary<string[]>(
-	import.meta.glob<Record<string, string[]>>('../data/questions-*.json', { import: 'default' }), 'questions'
+	import.meta.glob<string>('../data/questions-*.json', { query: '?url&no-inline', eager: true, import: 'default' }), 'questions'
 );
 export const topics = dictionary<string>(
-	import.meta.glob<Record<string, string>>('../data/topics-*.json', { import: 'default' }), 'topics'
+	import.meta.glob<string>('../data/topics-*.json', { query: '?url&no-inline', eager: true, import: 'default' }), 'topics'
 );

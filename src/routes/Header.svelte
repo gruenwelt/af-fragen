@@ -202,7 +202,6 @@ const practice = [
 	}
 
 	header {
-		--nav-background: rgba(255, 255, 255, 0.7);
 		display: flex;
 		justify-content: space-between;
 	}
@@ -299,9 +298,6 @@ const practice = [
 	nav ul > li:first-of-type > *:first-child { padding-left: 0 !important; }
 	nav ul > li:last-of-type > *:last-child { padding-right: 0 !important; }
 
-:global(.dark) header {
-	--nav-background: rgba(30, 30, 30, 0.7);
-}
 
 
 

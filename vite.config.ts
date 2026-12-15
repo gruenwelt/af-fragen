@@ -19,7 +19,8 @@ export default defineConfig({
 			registerType: 'autoUpdate',
 			workbox: {
 				maximumFileSizeToCacheInBytes: 3145728,
-				globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}', 'pdf-images/Hilfsmittel_12062024_en/*.webp'],
+				globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}'],
+				globIgnores: ['**/assets/questions-*.json', '**/assets/topics-*.json', '**/node_modules/**', 'sw.js', 'workbox-*.js'],
 				navigateFallback: '/offline.html',
 				// SvelteKit emits route HTML after Workbox scans the assets.
 				additionalManifestEntries: codes.flatMap(code =>
@@ -27,6 +28,18 @@ export default defineConfig({
 				),
 				ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^exam$/, /^class$/],
 				runtimeCaching: [
+					{
+						urlPattern: ({ sameOrigin, url }) => sameOrigin &&
+							/^\/_app\/immutable\/assets\/(questions|topics)-.*\.json$/.test(url.pathname),
+						handler: 'CacheFirst',
+						options: { cacheName: 'translations', expiration: { maxEntries: 44 } }
+					},
+					{
+						urlPattern: ({ sameOrigin, url }) => sameOrigin &&
+							/^\/pdf-images\/[^/]+\/page-\d+\.(jpg|webp)$/.test(url.pathname),
+						handler: 'CacheFirst',
+						options: { cacheName: 'reference-pages' }
+					},
 					{
 						urlPattern: ({ sameOrigin, request }) => sameOrigin && request.destination === 'image',
 						handler: 'CacheFirst',

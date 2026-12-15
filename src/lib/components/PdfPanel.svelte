@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cacheOffline } from '$lib/utils/cacheOffline';
   import { language, t } from '$lib/stores/language';
   import { createEventDispatcher } from 'svelte';
   import { isDarkMode } from '$lib/stores/theme';
@@ -11,11 +12,13 @@ import { onDestroy, onMount } from 'svelte';
   export let open: boolean = false;
   export let title: string = 'Dokument';
 
-  $: manifest = $language === 'en'
+  let pdfLanguage: 'en' | 'de';
+  $: pdfLanguage = $language === 'en' ? 'en' : 'de';
+  $: manifest = pdfLanguage === 'en'
     ? '/pdf-images/Hilfsmittel_12062024_en/manifest.json'
     : '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
-  $: pageLabel = $language === 'en' ? 'Page' : 'Seite';
-  $: if (browser) void fetchManifest(manifest);
+  $: pageLabel = pdfLanguage === 'en' ? 'Page' : 'Seite';
+  $: if (browser && open) void fetchManifest(manifest);
 
 
   // —— Manifest: single consolidated state & helpers ——
@@ -41,6 +44,7 @@ import { onDestroy, onMount } from 'svelte';
       const pages = Array.isArray(data?.pages) ? data.pages : [];
       mImages = (pages as (string | undefined)[]).filter(Boolean) as string[];
       if (!mImages.length) throw new Error('Ungültiges Manifest');
+      cacheOffline(mImages);
     } catch (e: any) {
       if (path !== manifest) return;
       mImages = [];
@@ -79,16 +83,23 @@ import { onDestroy, onMount } from 'svelte';
       role="dialog"
       aria-label={$t("Reference sheets", title)}
     >
-      <button
-        type="button"
-        class="pdfpanel-close absolute top-3 right-3 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none cursor-pointer"
-        on:click={close}
-        aria-label={$t("Close", "Schließen")}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="#374151" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <div class="pdf-controls absolute top-3 right-3 flex gap-2">
+        {#if $language === 'en'}
+          {#each ['en', 'de'] as code}
+            <button
+              class="reference-control" type="button"
+              aria-label={code === 'en' ? 'English PDF' : 'German PDF'}
+              aria-pressed={pdfLanguage === code}
+              on:click={() => pdfLanguage = code === 'en' ? 'en' : 'de'}
+            >{code.toUpperCase()}</button>
+          {/each}
+        {/if}
+        <button type="button" class="pdfpanel-close reference-control" on:click={close} aria-label={$t("Close", "Schließen")}>
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
       <div class="pdfpanel-body">
         {#if mLoading}

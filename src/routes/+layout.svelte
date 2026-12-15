@@ -1,5 +1,25 @@
 <script lang="ts">
 
+	import { translations, topics } from '$lib/stores/language';
+	import { onMount } from 'svelte';
+	onMount(() => {
+		// Ask once on an interaction, so a browser prompt never interrupts first load.
+		async function persist() {
+			try {
+				if (navigator.storage?.persist && !(await navigator.storage.persisted())) {
+					await navigator.storage.persist();
+				}
+			} catch { /* Storage may be restricted in private browsing. */ }
+		}
+		window.addEventListener('click', persist, { once: true });
+		// Prepare the selected language even when the first visit is to the home page.
+		const unsubscribe = [translations.subscribe(() => {}), topics.subscribe(() => {})];
+		return () => {
+			window.removeEventListener('click', persist);
+			unsubscribe.forEach(stop => stop());
+		};
+	});
+
 	import Header from './Header.svelte';
 	import '../app.css';
 	import '@fontsource/inter';

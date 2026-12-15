@@ -5,7 +5,8 @@ import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
 import Audiobook from '$lib/components/Audiobook.svelte';
 import { setContext, onMount, tick } from 'svelte';
 import { base, page } from '$lib/routing';
-import { derived } from 'svelte/store';
+import { language } from '$lib/stores/language';
+import { writable, derived } from 'svelte/store';
 import { browser } from '$app/env';
 const showNoIndex = derived(page, ($page) => {
   // Guard: don't access searchParams when not in browser (e.g. during prerender)
@@ -81,7 +82,10 @@ async function initializeState() {
 
 	let questions: Question[] = [];
 	let book: Audiobook;
+	const voice = writable<'en' | 'de'>('de');
+	$: $voice = $language === 'en' ? 'en' : 'de';
 	setContext('audiobook', {
+		voice,
 		start: (id: string) => book.start(id),
 		stop: () => book.stop()
 	});
@@ -182,7 +186,7 @@ $: if (!showSidebar && questionsContainer && filteredQuestions.length > 0 && !$i
 </script>
 
 <SeoHead />
-<Audiobook bind:this={book} {questions} {selectedClass} {scrollToQuestion} />
+<Audiobook bind:voice={$voice} ready={headerReady && !isLoading} bind:this={book} {questions} {selectedClass} {scrollToQuestion} />
 
 {#if isLoading}
 	<LoadingSpinner />

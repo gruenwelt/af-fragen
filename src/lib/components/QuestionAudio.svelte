@@ -3,12 +3,23 @@
 </script>
 
 <script lang="ts">
-	import { onDestroy, getContext } from 'svelte';
+	import type { Writable } from 'svelte/store';
+	import { onDestroy, getContext, tick } from 'svelte';
 
 	export let id: string;
 	export let lang: 'de' | 'en';
 	let player: HTMLAudioElement | undefined;
-	const book = getContext<{start(id:string):void; stop():void}>('audiobook');
+	const book = getContext<{voice: Writable<'de' | 'en'>; start(id:string):void; stop():void}>('audiobook');
+	const { voice } = book;
+	async function changeVoice(code: 'en' | 'de') {
+		if ($voice === code) return;
+		const resume = playing;
+		$voice = code;
+		await tick();
+		if (resume?.isConnected) void resume.play().catch(() => {});
+	}
+	$: if ($voice) failed = false;
+
 	function listen() {
 		playing?.pause();
 		book.start(id);
@@ -49,7 +60,7 @@
 	});
 </script>
 
-<div use:observe {lang} class="mx-auto mt-3 flex h-[54px] w-full max-w-sm items-center justify-center">
+<div use:observe {lang} class="mx-auto mt-3 flex h-[54px] w-full max-w-md items-center justify-center">
 	{#if failed}
 		<button type="button" class="text-sm underline" on:click={() => failed = false}>
 			{lang === 'de' ? 'Audio nicht verfügbar. Erneut versuchen' : 'Audio unavailable. Try again'}
@@ -57,7 +68,7 @@
 	{:else if nearby || active}
 		<audio
 			bind:this={player}
-			src={`https://audio.funkfragen.de/study/${lang}/${id}-${lang}.mp3`}
+			src={`https://audio.funkfragen.de/study/${$voice}/${id}-${$voice}.mp3`}
 			controls
 			preload="none"
 			class="min-w-0 flex-1"
@@ -75,4 +86,12 @@
 			<rect x="16" y="13" width="5" height="8" rx="2"/>
 		</svg>
 	</button>
+	{#if lang === 'en'}
+		{#each ['en', 'de'] as code}
+			<button type="button" class="reference-control ml-1 shrink-0"
+				aria-label={code === 'en' ? 'English audio' : 'German audio'}
+				aria-pressed={$voice === code}
+				on:click={() => changeVoice(code === 'en' ? 'en' : 'de')}>{code.toUpperCase()}</button>
+		{/each}
+	{/if}
 </div>

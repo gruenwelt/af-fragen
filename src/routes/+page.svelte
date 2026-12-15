@@ -1,4 +1,5 @@
 <script lang="ts">
+ import KeepAwake from '$lib/components/KeepAwake.svelte';
 // ==============================
 // Imports
 // ==============================
@@ -233,6 +234,7 @@ $: {
       onStartSession={handleStartSession}
     />
   {:else if sessionStarted && !sessionEnded}
+    {#if !showResults}<KeepAwake />{/if}
     <Session
       {limitedQuestions}
       {currentIndex}
