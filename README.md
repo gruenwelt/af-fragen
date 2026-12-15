@@ -85,14 +85,27 @@ npm run preview
 - Für HTML-Antworten `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` und `Permissions-Policy: camera=(), microphone=(), geolocation=()` setzen.
 - Nur für `/_app/immutable/*` mit Status 200 den Header `Cache-Control: public, max-age=31536000, immutable` setzen. HTML und `/sw.js` bei jedem Abruf revalidieren. Nach einer Veröffentlichung zuerst die HTML-Seiten und danach den Service Worker im Proxy aktualisieren.
 
-## Übersetzungen
+## Übersetzungen und Quellen
 
-Deutsch bleibt die Ausgangssprache. Die Lernhilfen in Türkisch, Arabisch, Ukrainisch,
-Russisch, Polnisch, Spanisch, Italienisch, Rumänisch, Französisch und vereinfachtem Chinesisch wurden aus der englischen Fassung mit lokalen Modellen von
-[Argos Translate](https://github.com/argosopentech/argospm-index) erstellt und teilweise
-manuell korrigiert. Maßgeblich ist der deutsche Fragenkatalog. Für Polnisch, Französisch, Rumänisch und Chinesisch wurde jeweils ein
-[OPUS-MT-Modell](https://github.com/Helsinki-NLP/Opus-MT) von Jörg Tiedemann und
-Santhosh Thottingal ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) verwendet.
+### Fragenkatalog und Textübersetzungen
+
+Die Fragen stammen aus dem deutschen Fragenkatalog der [Bundesnetzagentur](https://www.bundesnetzagentur.de/amateurfunk) (3. Auflage, März 2024). Es gilt die [Datenlizenz Deutschland – Namensnennung 2.0](https://www.govdata.de/dl-de/by-2-0). Funkfragen ergänzt den Katalog um Übersetzungen und optionale Hörfassungen. Beide dienen als Lernhilfen. Bei Abweichungen ist der deutsche Originaltext maßgeblich.
+
+Die englische Fassung bildet die Grundlage für zehn weitere Übersetzungen. Dafür kamen lokale Modelle aus dem [Modellverzeichnis von Argos Translate](https://github.com/argosopentech/argospm-index) zum Einsatz. Die Texte wurden teilweise von Hand korrigiert.
+
+- **Arabisch, Italienisch, Russisch, Spanisch, Türkisch und Ukrainisch** – [Argos Translate](https://github.com/argosopentech/argos-translate).
+- **Französisch, Polnisch, Rumänisch und vereinfachtes Chinesisch** – [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) von Jörg Tiedemann und Santhosh Thottingal ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+### Stimmen der optionalen Hörfassungen
+
+Vielen Dank an die Teams von [Piper](https://huggingface.co/rhasspy/piper-voices) und [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) für die Sprachmodelle und Stimmen. Die Aufnahmen wurden lokal erzeugt.
+
+| Sprache | Sprachmodell | Frage und richtige Antwort | Themenüberschrift |
+| --- | --- | --- | --- |
+| Deutsch | Piper | Kerstin | Thorsten |
+| Englisch | Kokoro | Alice (`bf_alice`) | Heart (`af_heart`) |
+
+### Übersetzungen korrigieren
 
 In `src/lib/data/questions-*.json` steht pro Fragenummer zuerst die Frage, dann
 folgen die Antworten A bis D in Originalreihenfolge. Ein leerer Eintrag steht für
