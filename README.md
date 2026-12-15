@@ -1,6 +1,31 @@
-# amateurfunk-fragenkatalog
+# Funkfragen – für die Amateurfunkprüfung lernen
 
-Prüfungsfragen zum Erwerb von Amateurfunkprüfungsbescheinigungen
+Mit [Funkfragen](https://funkfragen.de/) bereiten Sie sich kostenlos auf die deutsche Amateurfunkprüfung der Klassen N, E und A vor. Sie können einzelne Themen nachschlagen, zufällige Fragen üben oder eine Prüfung mit Zeitlimit simulieren.
+
+Der deutsche Fragenkatalog ist die Grundlage. Übersetzungen in elf weitere Sprachen helfen beim Lernen. Die Prüfungshilfen lassen sich auf Deutsch und Englisch öffnen.
+
+## Optionales Audio auf Deutsch und Englisch
+
+**Sie können die App vollständig ohne Ton nutzen.** Im Fragenkatalog stehen zusätzlich synthetisch erzeugte Aufnahmen auf Deutsch und Englisch zur Verfügung. Jede Aufnahme enthält die Frage und die richtige Antwort. Die falschen Antwortmöglichkeiten bleiben zum Nachlesen sichtbar.
+
+- **Einzeln anhören** – Drücken Sie bei einer Frage auf ▶.
+- **Fortlaufend hören** – Über das Kopfhörersymbol starten Sie ab der gewählten Frage. Die App liest die Themenüberschriften vor und scrollt zur aktuellen Frage. Sie können jederzeit pausieren.
+- **Sprache wechseln** – Im [englischen Fragenkatalog](https://funkfragen.de/en/fragen) wählen Sie mit **EN** oder **DE** die Audiosprache, während die Übersetzung sichtbar bleibt. In den übrigen Sprachversionen hören Sie die deutsche Aufnahme.
+
+Hörprobe zur Frage VA104 auf [Deutsch](https://audio.funkfragen.de/study/de/VA104-de.mp3) und [Englisch](https://audio.funkfragen.de/study/en/VA104-en.mp3).
+
+## Audiodateien in Cloudflare R2
+
+Die MP3-Dateien liegen in Cloudflare R2 und werden bei Bedarf über `audio.funkfragen.de` abgerufen. Sie sind weder im Repository noch im Installationspaket der Web-App enthalten. Für die Wiedergabe sollten Sie eine Internetverbindung einplanen.
+
+Für die lokale Entwicklung ist kein R2-Zugang erforderlich. Die App verwendet dieselben öffentlichen Audiodateien wie die Website. Wer eigene Aufnahmen bereitstellt, verwendet folgende Pfade im Bucket.
+
+| Inhalt | Deutsch | Englisch |
+| --- | --- | --- |
+| Frage und richtige Antwort | `study/de/VA104-de.mp3` | `study/en/VA104-en.mp3` |
+| Themenüberschrift | `titles/de/thorsten/<clip>.mp3` | `titles/en/heart/<clip>.mp3` |
+
+Ersetzen Sie `VA104` durch die jeweilige Fragenummer. Die Kennungen für `<clip>` stehen in [titleAudio.json](src/lib/data/titleAudio.json). Änderungen an den Textübersetzungen aktualisieren die Aufnahmen nicht automatisch. Bei inhaltlichen Korrekturen müssen Sie die betroffenen MP3-Dateien separat neu erzeugen und in R2 hochladen.
 
 ## 🛠️ Lokale Installation
 
@@ -8,7 +33,7 @@ Prüfungsfragen zum Erwerb von Amateurfunkprüfungsbescheinigungen
 
 - [Node.js](https://nodejs.org/) (Version 24)
 - [Git](https://git-scm.com/)
-- `pdftoppm` aus Poppler (poppler-utils) wird für das PDF-zu-Bilder-Skript benötigt
+- Nur zum Erzeugen neuer PDF-Bilder werden Poppler (`pdftoppm`) und ImageMagick benötigt
 
 ### Schritte
 
@@ -28,32 +53,33 @@ npm ci
 3. **Lokalen Entwicklungsserver starten**
 
 ```bash
-npm run dev -- --host 0.0.0.0
+npm run dev
 ```
 
-> Die Anwendung ist dann erreichbar unter: [http://localhost:5173](http://localhost:5173)
+Die App läuft standardmäßig auf [http://localhost:5173](http://localhost:5173).
 
 ### Weitere Befehle
 
-1. **Build für Produktion erzeugen:**
+1. **Code prüfen und Produktionsversion erstellen**
 
 ```bash
+npm run check
 npm run build
 ```
 
 Die PDF-Bilder liegen im Repository. Nach Änderungen an der PDF mit Poppler und ImageMagick `npm run generate-pdf` ausführen und die aktualisierten Bilder mit dem Manifest einchecken.
 
-2. **Generierte Seite lokal ansehen (nach Build):**
+2. **Produktionsversion lokal ansehen**
 
 ```bash
-npm run preview -- --host 0.0.0.0
+npm run preview
 ```
 
 3. **GitHub Pages vorbereiten**
 
 `npm run deploy` prüft den Build und ersetzt den generierten Ordner `docs/`. Nur `CNAME` wird übernommen. Dauerhafte Dateien gehören nach `static/`. Erst ein Push von `docs/` auf `main` veröffentlicht die Seite. Der CI-Test veröffentlicht nichts.
 
-### Einstellungen am Cloudflare-Proxy
+### Optionale Einstellungen bei aktiviertem Cloudflare-Proxy
 
 - HTTPS zum Ursprung mit gültigem Zertifikat prüfen und „Full (strict)“ verwenden. Dann „Always Use HTTPS“ aktivieren. Vor HSTS die Weiterleitung und die Zertifikatserneuerung prüfen.
 - Für HTML-Antworten `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` und `Permissions-Policy: camera=(), microphone=(), geolocation=()` setzen.
