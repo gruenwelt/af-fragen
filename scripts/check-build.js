@@ -11,10 +11,17 @@ for (const route of ['', 'fragen', 'pruefung', 'info']) {
 		assert(statSync('build/' + file).isFile());
 	}
 }
-const pdf = 'pdf-images/Hilfsmittel_12062024-2';
-const { pages } = JSON.parse(read(pdf + '/manifest.json'));
-assert(pages.length > 0);
-for (const page of pages) assert(statSync('build' + page).isFile());
+for (const suffix of ['-2', '_en']) {
+	const manifest = 'pdf-images/Hilfsmittel_12062024' + suffix + '/manifest.json';
+	const { pages } = JSON.parse(read(manifest));
+	assert(worker.includes(manifest), manifest);
+	assert(pages.length > 0);
+	if (suffix === '_en') assert.equal(pages.length, 20);
+	for (const page of pages) {
+		assert(statSync('build' + page).isFile());
+		if (suffix === '_en') assert(worker.includes(page.slice(1)), page);
+	}
+}
 
 const data = (name) => JSON.parse(readFileSync('src/lib/data/' + name + '.json', 'utf8'));
 const messages = data('messages');

@@ -1,5 +1,5 @@
 <script lang="ts">
- import { t } from '$lib/stores/language';
+  import { language, t } from '$lib/stores/language';
   import { createEventDispatcher } from 'svelte';
   import { isDarkMode } from '$lib/stores/theme';
   import { browser } from '$app/env';
@@ -11,7 +11,11 @@ import { onDestroy, onMount } from 'svelte';
   export let open: boolean = false;
   export let title: string = 'Dokument';
 
-const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
+  $: manifest = $language === 'en'
+    ? '/pdf-images/Hilfsmittel_12062024_en/manifest.json'
+    : '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
+  $: pageLabel = $language === 'en' ? 'Page' : 'Seite';
+  $: if (browser) void fetchManifest(manifest);
 
 
   // —— Manifest: single consolidated state & helpers ——
@@ -33,20 +37,21 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
       const res = await fetch(path);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: PagesManifest = await res.json();
+      if (path !== manifest) return;
       const pages = Array.isArray(data?.pages) ? data.pages : [];
       mImages = (pages as (string | undefined)[]).filter(Boolean) as string[];
       if (!mImages.length) throw new Error('Ungültiges Manifest');
     } catch (e: any) {
+      if (path !== manifest) return;
       mImages = [];
       mError = e?.message || 'Manifest konnte nicht geladen werden';
     } finally {
-      mLoading = false;
+      if (path === manifest) mLoading = false;
     }
   }
 
 
   onMount(() => {
-    void fetchManifest(manifest);
     window.addEventListener('keydown', onKey);
   });
 
@@ -96,7 +101,7 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
             <img
               class="panel-image"
               src={mImages[0]}
-              alt="Seite 1"
+              alt={pageLabel + " 1"}
               decoding="async"
             />
             <!-- Render remaining pages lazily -->
@@ -104,7 +109,7 @@ const manifest: string = '/pdf-images/Hilfsmittel_12062024-2/manifest.json';
               <img
                 class="panel-image"
                 src={imgSrc}
-                alt={`Seite ${i + 2}`}
+                alt={`${pageLabel} ${i + 2}`}
                 loading="lazy"
                 decoding="async"
               />

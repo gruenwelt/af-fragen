@@ -19,7 +19,7 @@ export default defineConfig({
 			registerType: 'autoUpdate',
 			workbox: {
 				maximumFileSizeToCacheInBytes: 3145728,
-				globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}'],
+				globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}', 'pdf-images/Hilfsmittel_12062024_en/*.webp'],
 				navigateFallback: '/offline.html',
 				// SvelteKit emits route HTML after Workbox scans the assets.
 				additionalManifestEntries: codes.flatMap(code =>
