@@ -12,7 +12,7 @@ const out = "static/offline-audio";
 mkdirSync(out, { recursive: true });
 for (const lang of ['en', 'de']) {
 	const paths = ids.map(id => `study/${lang}/${id}-${lang}.mp3`).concat(
-		titles.map(id => `titles/${lang}/${lang === 'en' ? 'heart' : 'thorsten'}/${id}.mp3`)
+		titles.map(id => `titles/${lang}/${id}.mp3`)
 	);
 	const packs = [];
 	for (let i = 0; i < paths.length; i += 40) {

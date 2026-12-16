@@ -23,7 +23,7 @@ Für die lokale Entwicklung ist kein R2-Zugang erforderlich. Die App verwendet d
 | Inhalt | Deutsch | Englisch |
 | --- | --- | --- |
 | Frage und richtige Antwort | `study/de/VA104-de.mp3` | `study/en/VA104-en.mp3` |
-| Themenüberschrift | `titles/de/thorsten/<clip>.mp3` | `titles/en/heart/<clip>.mp3` |
+| Themenüberschrift | `titles/de/<clip>.mp3` | `titles/en/<clip>.mp3` |
 
 Ersetzen Sie `VA104` durch die jeweilige Fragenummer. Die Kennungen für `<clip>` stehen in [titleAudio.json](src/lib/data/titleAudio.json). Änderungen an den Textübersetzungen aktualisieren die Aufnahmen nicht automatisch. Bei inhaltlichen Korrekturen müssen Sie die betroffenen MP3-Dateien separat neu erzeugen und in R2 hochladen.
 
@@ -104,8 +104,8 @@ Vielen Dank an die Teams von [Piper](https://huggingface.co/rhasspy/piper-voices
 
 | Sprache | Sprachmodell | Frage und richtige Antwort | Themenüberschrift |
 | --- | --- | --- | --- |
-| Deutsch | Piper | Kerstin | Thorsten |
-| Englisch | Kokoro | Alice (`bf_alice`) | Heart (`af_heart`) |
+| Deutsch | Piper | Kerstin | Kerstin |
+| Englisch | Kokoro | Alice (`bf_alice`) | Emma (`bf_emma`) |
 
 ### Übersetzungen korrigieren
 

@@ -14,7 +14,11 @@ export async function playAudio(player: HTMLAudioElement) {
 	const remote = player.src;
 	if (remote.startsWith('blob:') || !window.caches) return player.play();
 	releaseAudio(player);
+	// Older offline downloads used voice-specific title keys.
+	const legacy = remote.replace('/titles/de/', '/titles/de/thorsten/')
+		.replace('/titles/en/', '/titles/en/heart/');
 	const saved = await caches.match(remote, { cacheName: audioCache })
+		.then(hit => hit ?? (legacy !== remote ? caches.match(legacy, { cacheName: audioCache }) : undefined))
 		.then(response => response?.blob()).catch(() => undefined);
 	if (player.src !== remote || !player.isConnected) return;
 	if (saved) {

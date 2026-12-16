@@ -143,12 +143,16 @@
 		select(tracks.findIndex(q => q.number === id));
 	}
 
-	function play() {
+	function play(fallbackTitle?: string) {
 		const token = revision;
 		paused = failed = false;
 		playAudio(audio).catch(error => {
 			if (token !== revision) return;
 			if (playingTitle && error.name !== 'NotAllowedError') {
+				if (fallbackTitle) {
+					audio.src = fallbackTitle;
+					return play();
+				}
 				revision++;
 				playingTitle = false;
 				audio.src = questionUrl;
@@ -194,8 +198,10 @@
 		const clip = titleAudio[key as keyof typeof titleAudio];
 		if (clip) {
 			playingTitle = true;
-			audio.src = `https://audio.funkfragen.de/titles/${voice === 'en' ? 'en/heart' : 'de/thorsten'}/${clip}.mp3`;
-			return play();
+			audio.src = `https://audio.funkfragen.de/titles/${lang}/${clip}.mp3`;
+			// Some titles may still be in the voice folders during migration.
+			const folder = lang === 'en' ? 'emma' : 'kerstin';
+			return play(`https://audio.funkfragen.de/titles/${lang}/${folder}/${clip}.mp3`);
 		}
 		announce(!previous);
 	}
